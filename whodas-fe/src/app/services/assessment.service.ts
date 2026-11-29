@@ -33,6 +33,38 @@ export interface Assessment {
   missingItems?: number;
   interpretation?: string;
   compileTypeId?: number;
+  
+  // Branching question response
+  worksOrStudies?: boolean;
+  
+  // Metadata for Proxy mode (flat fields from backend)
+  proxyFirstName?: string;
+  proxyLastName?: string;
+  proxyFiscalCode?: string;
+  proxyRelationship?: string;
+  proxyLegalDecree?: string;
+  
+  // Metadata for Interviewer mode (flat fields from backend)
+  interviewerFirstName?: string;
+  interviewerLastName?: string;
+  interviewerQualification?: string;
+  interviewerFamilyMembers?: string;
+  
+  // Legacy nested objects (for backward compatibility)
+  proxyRespondent?: {
+    firstName?: string;
+    lastName?: string;
+    fiscalCode?: string;
+    relationship?: string;
+    legalDecree?: string;
+  };
+  
+  interviewerInfo?: {
+    firstName?: string;
+    lastName?: string;
+    qualification?: string;
+    familyMembersPresent?: string;
+  };
 }
 
 export interface DomainScore {

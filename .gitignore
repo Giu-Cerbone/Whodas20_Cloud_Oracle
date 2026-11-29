@@ -21,3 +21,8 @@ docker-compose.override.yml
 # Environment
 .env
 .env.local
+
+# Angular build artifacts
+.angular/
+dist/
+node_modules/

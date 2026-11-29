@@ -174,3 +174,19 @@
     transition: none !important;
   }
 }
+
+/* Equal width action buttons in assessments table */
+.assessment-actions .btn-group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.assessment-actions .btn-group .btn {
+  flex: 1 1 auto;
+  min-width: 90px;
+  max-width: 120px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

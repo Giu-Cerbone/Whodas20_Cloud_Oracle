@@ -7,60 +7,210 @@
   <div *ngIf="showTypeSelector" class="card shadow-lg border-0" style="max-width: 900px; margin: 0 auto;">
     <div class="card-header bg-gradient-primary text-white py-3">
       <div class="d-flex align-items-center justify-content-between">
-        <h5 class="mb-0"><i class="fas fa-user-check me-2"></i>Tipo di Compilazione</h5>
+        <h5 class="mb-0">
+          <i class="fas fa-user-check me-2"></i>
+          {{ typeSelectorStep === 1 ? 'Tipo di Compilazione' : 'Numero Domande' }}
+        </h5>
         <span class="badge bg-warning text-dark"><i class="fas fa-exclamation-triangle me-1"></i>Obbligatorio</span>
       </div>
     </div>
     <div class="card-body p-4">
       <div class="alert alert-info mb-4">
         <i class="fas fa-info-circle me-2"></i>
-        Seleziona la modalità con cui verrà compilato il questionario per <strong>{{ selectedPatient?.firstName }} {{ selectedPatient?.lastName }}</strong>.
-        La scelta è obbligatoria per poter proseguire.
+        <span [innerHTML]="typeSelectorAlertMessage"></span>
       </div>
 
-      <div class="row g-4">
-        <div *ngFor="let type of typeCompileQuests" class="col-lg-4">
-          <div class="card h-100 cursor-pointer border-3 transition-all"
-               [class.border-primary]="selectedType?.id === type.id"
-               [class.border-secondary]="selectedType?.id !== type.id"
-               [class.shadow-lg]="selectedType?.id === type.id"
-               [class.bg-primary]="selectedType?.id === type.id"
-               [class.bg-white]="selectedType?.id !== type.id"
-               (click)="selectType(type)"
-               style="min-height: 250px;">
-            <div class="card-body text-center p-3 d-flex flex-column">
-              <div class="mb-3">
-                <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
-                     style="width: 80px; height: 80px;"
-                     [class.bg-primary]="selectedType?.id === type.id"
-                     [class.bg-secondary]="selectedType?.id !== type.id">
-                  <i class="fas fa-user-check fa-3x" [class.text-white]="selectedType?.id === type.id || selectedType?.id !== type.id"></i>
+      @if (typeSelectorStep === 1) {
+        <!-- Step 1: Select Mode -->
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all"
+                 [class.border-primary]="selectedMode === 'self'"
+                 [class.border-secondary]="selectedMode !== 'self'"
+                 [class.shadow-lg]="selectedMode === 'self'"
+                 [class.bg-primary]="selectedMode === 'self'"
+                 [class.bg-white]="selectedMode !== 'self'"
+                 (click)="selectMode('self')"
+                 style="min-height: 250px;">
+              <div class="card-body text-center p-3 d-flex flex-column">
+                <div class="mb-3">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 80px; height: 80px;"
+                       [class.bg-primary]="selectedMode === 'self'"
+                       [class.bg-secondary]="selectedMode !== 'self'">
+                    <i class="fas fa-user-edit fa-3x" [class.text-white]="selectedMode === 'self' || selectedMode !== 'self'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-3 fw-bold" [class.text-white]="selectedMode === 'self'">Autosomministrato</h6>
+                <p class="small mb-2" [class.text-white]="selectedMode === 'self'" [class.text-muted]="selectedMode !== 'self'">Il paziente compila autonomamente il questionario</p>
+                <div class="mt-auto">
+                  <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Disponibile:</strong></small>
+                  <small class="d-block" [class.text-white]="selectedMode === 'self'" [class.text-muted]="selectedMode !== 'self'">12 o 36 domande</small>
                 </div>
               </div>
-              <h6 class="mb-3 fw-bold" [class.text-white]="selectedType?.id === type.id">{{ type.descType }}</h6>
-              <p class="small mb-2" [class.text-white]="selectedType?.id === type.id" [class.text-muted]="selectedType?.id !== type.id">{{ type.specificDesc }}</p>
-              <div class="mt-auto">
-                <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Note:</strong></small>
-                <small class="d-block" [class.text-white]="selectedType?.id === type.id" [class.text-muted]="selectedType?.id !== type.id">{{ type.additionalNotes }}</small>
+              <div class="card-footer text-center py-2 border-0" *ngIf="selectedMode === 'self'" [class.bg-primary]="selectedMode === 'self'">
+                <i class="fas fa-check-circle fa-2x text-white"></i>
               </div>
             </div>
-            <div class="card-footer text-center py-2 border-0" *ngIf="selectedType?.id === type.id" [class.bg-primary]="selectedType?.id === type.id">
-              <i class="fas fa-check-circle fa-2x text-white"></i>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all"
+                 [class.border-primary]="selectedMode === 'interviewer'"
+                 [class.border-secondary]="selectedMode !== 'interviewer'"
+                 [class.shadow-lg]="selectedMode === 'interviewer'"
+                 [class.bg-primary]="selectedMode === 'interviewer'"
+                 [class.bg-white]="selectedMode !== 'interviewer'"
+                 (click)="selectMode('interviewer')"
+                 style="min-height: 250px;">
+              <div class="card-body text-center p-3 d-flex flex-column">
+                <div class="mb-3">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 80px; height: 80px;"
+                       [class.bg-primary]="selectedMode === 'interviewer'"
+                       [class.bg-secondary]="selectedMode !== 'interviewer'">
+                    <i class="fas fa-user-tie fa-3x" [class.text-white]="selectedMode === 'interviewer' || selectedMode !== 'interviewer'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-3 fw-bold" [class.text-white]="selectedMode === 'interviewer'">Somministrato da un intervistatore</h6>
+                <p class="small mb-2" [class.text-white]="selectedMode === 'interviewer'" [class.text-muted]="selectedMode !== 'interviewer'">Un operatore qualificato somministra il questionario</p>
+                <div class="mt-auto">
+                  <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Disponibile:</strong></small>
+                  <small class="d-block" [class.text-white]="selectedMode === 'interviewer'" [class.text-muted]="selectedMode !== 'interviewer'">12 o 36 domande (12+24)</small>
+                </div>
+              </div>
+              <div class="card-footer text-center py-2 border-0" *ngIf="selectedMode === 'interviewer'" [class.bg-primary]="selectedMode === 'interviewer'">
+                <i class="fas fa-check-circle fa-2x text-white"></i>
+              </div>
             </div>
-              <div class="card-footer text-center py-2 border-0" *ngIf="selectedType?.id !== type.id">
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all"
+                 [class.border-primary]="selectedMode === 'proxy'"
+                 [class.border-secondary]="selectedMode !== 'proxy'"
+                 [class.shadow-lg]="selectedMode === 'proxy'"
+                 [class.bg-primary]="selectedMode === 'proxy'"
+                 [class.bg-white]="selectedMode !== 'proxy'"
+                 (click)="selectMode('proxy')"
+                 style="min-height: 250px;">
+              <div class="card-body text-center p-3 d-flex flex-column">
+                <div class="mb-3">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 80px; height: 80px;"
+                       [class.bg-primary]="selectedMode === 'proxy'"
+                       [class.bg-secondary]="selectedMode !== 'proxy'">
+                    <i class="fas fa-user-friends fa-3x" [class.text-white]="selectedMode === 'proxy' || selectedMode !== 'proxy'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-3 fw-bold" [class.text-white]="selectedMode === 'proxy'">Proxy (Familiare/Caregiver)</h6>
+                <p class="small mb-2" [class.text-white]="selectedMode === 'proxy'" [class.text-muted]="selectedMode !== 'proxy'">Un familiare o caregiver compila per conto del paziente</p>
+                <div class="mt-auto">
+                  <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Disponibile:</strong></small>
+                  <small class="d-block" [class.text-white]="selectedMode === 'proxy'" [class.text-muted]="selectedMode !== 'proxy'">Solo 36 domande</small>
+                </div>
+              </div>
+              <div class="card-footer text-center py-2 border-0" *ngIf="selectedMode === 'proxy'" [class.bg-primary]="selectedMode === 'proxy'">
+                <i class="fas fa-check-circle fa-2x text-white"></i>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="d-flex gap-2 justify-content-between mt-4">
-        <button class="btn btn-outline-secondary btn-lg" type="button" (click)="cancelTypeSelector()">
-          <i class="fas fa-arrow-left me-2"></i> Indietro
-        </button>
-        <button class="btn btn-primary btn-lg px-5" type="button" (click)="confirmStartAssessment()" [disabled]="!selectedType">
-          <i class="fas fa-play me-2"></i> Inizia Valutazione
-        </button>
-      </div>
+        <div class="d-flex gap-2 justify-content-end mt-4">
+          <button class="btn btn-outline-secondary btn-lg" type="button" (click)="cancelTypeSelector()">
+            <i class="fas fa-arrow-left me-2"></i> Indietro
+          </button>
+          <button class="btn btn-primary btn-lg px-5" type="button" (click)="confirmStartAssessment()" [disabled]="!selectedMode">
+            <i class="fas fa-arrow-right me-2"></i> Avanti
+          </button>
+        </div>
+} @else {
+        <!-- Step 2: Select Item Count -->
+        <div *ngIf="selectedMode !== 'proxy'">
+          <div class="row g-4 justify-content-center">
+            <div class="col-lg-4">
+              <div class="card h-100 cursor-pointer border-3 transition-all"
+                   [class.border-primary]="selectedItemCount === 12"
+                   [class.border-secondary]="selectedItemCount !== 12"
+                   [class.shadow-lg]="selectedItemCount === 12"
+                   [class.bg-primary]="selectedItemCount === 12"
+                   [class.bg-white]="selectedItemCount !== 12"
+                   (click)="selectItemCount(12)"
+                   style="min-height: 250px;">
+                <div class="card-body text-center p-3 d-flex flex-column">
+                  <div class="mb-3">
+                    <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                         style="width: 80px; height: 80px;"
+                         [class.bg-primary]="selectedItemCount === 12"
+                         [class.bg-secondary]="selectedItemCount !== 12">
+                      <i class="fas fa-list-ol fa-3x" [class.text-white]="selectedItemCount === 12 || selectedItemCount !== 12"></i>
+                    </div>
+                  </div>
+                  <h6 class="mb-3 fw-bold" [class.text-white]="selectedItemCount === 12">12 Domande</h6>
+                  <p class="small mb-2" [class.text-white]="selectedItemCount === 12" [class.text-muted]="selectedItemCount !== 12">Versione breve WHODAS 2.0</p>
+                  <div class="mt-auto">
+                    <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Modello PDF:</strong></small>
+                    <small class="d-block" [class.text-white]="selectedItemCount === 12" [class.text-muted]="selectedItemCount !== 12">
+                      {{ get12ItemPdfLabel(selectedMode!) }}
+                    </small>
+                  </div>
+                </div>
+                <div class="card-footer text-center py-2 border-0" *ngIf="selectedItemCount === 12" [class.bg-primary]="selectedItemCount === 12">
+                  <i class="fas fa-check-circle fa-2x text-white"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="card h-100 cursor-pointer border-3 transition-all"
+                   [class.border-primary]="selectedItemCount === 36"
+                   [class.border-secondary]="selectedItemCount !== 36"
+                   [class.shadow-lg]="selectedItemCount === 36"
+                   [class.bg-primary]="selectedItemCount === 36"
+                   [class.bg-white]="selectedItemCount !== 36"
+                   (click)="selectItemCount(36)"
+                   style="min-height: 250px;">
+                <div class="card-body text-center p-3 d-flex flex-column">
+                  <div class="mb-3">
+                    <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                         style="width: 80px; height: 80px;"
+                         [class.bg-primary]="selectedItemCount === 36"
+                         [class.bg-secondary]="selectedItemCount !== 36">
+                      <i class="fas fa-file-alt fa-3x" [class.text-white]="selectedItemCount === 36 || selectedItemCount !== 36"></i>
+                    </div>
+                  </div>
+                  <h6 class="mb-3 fw-bold" [class.text-white]="selectedItemCount === 36">36 Domande</h6>
+                  <p class="small mb-2" [class.text-white]="selectedItemCount === 36" [class.text-muted]="selectedItemCount !== 36">Versione completa WHODAS 2.0</p>
+                  <div class="mt-auto">
+                    <small class="d-block mb-1"><i class="fas fa-info-circle me-1"></i><strong>Modello PDF:</strong></small>
+                    <small class="d-block" [class.text-white]="selectedItemCount === 36" [class.text-muted]="selectedItemCount !== 36">
+                      {{ get36ItemPdfLabel(selectedMode!) }}
+                    </small>
+                  </div>
+                </div>
+                <div class="card-footer text-center py-2 border-0" *ngIf="selectedItemCount === 36" [class.bg-primary]="selectedItemCount === 36">
+                  <i class="fas fa-check-circle fa-2x text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="selectedMode === 'proxy'" class="alert alert-info text-center">
+          <i class="fas fa-info-circle me-2"></i>
+          La modalità <strong>Proxy</strong> prevede solo la versione a <strong>36 domande</strong>.
+        </div>
+
+        <div class="d-flex gap-2 justify-content-between mt-4">
+          <button class="btn btn-outline-secondary btn-lg" type="button" (click)="goBackToModeSelection()">
+            <i class="fas fa-arrow-left me-2"></i> Indietro
+          </button>
+          <button class="btn btn-primary btn-lg px-5" type="button" (click)="confirmStartAssessment()" [disabled]="!selectedItemCount">
+            <i class="fas fa-play me-2"></i> Inizia Valutazione
+          </button>
+</div>
+      }
     </div>
   </div>
 
@@ -218,35 +368,66 @@
                 <thead class="table-light">
                   <tr>
                     <th scope="col">ID</th>
-                    <th scope="col">Data</th>
-                    <th scope="col">Stato</th>
-                    <th scope="col">Versione</th>
-                    <th scope="col">Punteggio Totale</th>
-                    <th scope="col">Disabilità %</th>
+                    <th scope="col" (click)="onAssessmentSort('date')" class="sortable">
+                      Data <i class="fas ms-1" [class]="getAssessmentSortIcon('date')"></i>
+                    </th>
+                    <th scope="col" (click)="onAssessmentSort('status')" class="sortable">
+                      Stato <i class="fas ms-1" [class]="getAssessmentSortIcon('status')"></i>
+                    </th>
+                    <th scope="col" (click)="onAssessmentSort('version')" class="sortable">
+                      Versione <i class="fas ms-1" [class]="getAssessmentSortIcon('version')"></i>
+                    </th>
+                    <th scope="col" (click)="onAssessmentSort('compileType')" class="sortable">
+                      Tipo Compilazione <i class="fas ms-1" [class]="getAssessmentSortIcon('compileType')"></i>
+                    </th>
+                    <th scope="col">
+                      Ramificazione (D5.5/S12)
+                    </th>
+                    <th scope="col">
+                      Intervistatore
+                    </th>
+                    <th scope="col" (click)="onAssessmentSort('totalScore')" class="sortable">
+                      Punteggio Totale <i class="fas ms-1" [class]="getAssessmentSortIcon('totalScore')"></i>
+                    </th>
+                    <th scope="col" (click)="onAssessmentSort('disability')" class="sortable">
+                      Disabilità % <i class="fas ms-1" [class]="getAssessmentSortIcon('disability')"></i>
+                    </th>
                     <th scope="col" class="text-center">Azioni</th>
                   </tr>
                 </thead>
                 <tbody>
-                  @for (assessment of patientAssessments; track trackByAssessmentId($index, assessment)) {
+                  @for (assessment of sortedPatientAssessments; track trackByAssessmentId($index, assessment)) {
                     <tr>
                       <td class="fw-bold font-monospace">{{ assessment.id }}</td>
                       <td>{{ formatDate(assessment.updatedAt) || formatDate(assessment.createdAt) }}</td>
                       <td>
                         <span class="badge" [class]="getStatusBadgeClass(assessment.status)">
-                          {{ assessment.status }}
+                          {{ getStatusLabel(assessment.status) }}
                         </span>
                       </td>
-                      <td>{{ assessment.version }}</td>
+                      <td>{{ getAssessmentItemCount(assessment) }}</td>
+                      <td>{{ getAssessmentCompileType(assessment) }}</td>
+                      <td>{{ getBranchingLabel(assessment) }}</td>
+                      <td>{{ getInterviewerLabel(assessment) }}</td>
                       <td>{{ assessment.totalScore !== null && assessment.totalScore !== undefined ? (assessment.totalScore | ceilValue) : '-' }}</td>
                       <td>{{ assessment.overallPercentDisability !== null && assessment.overallPercentDisability !== undefined ? (assessment.overallPercentDisability | ceilValue) + '%' : '-' }}</td>
-                      <td class="text-center">
+                      <td class="text-center assessment-actions">
                         <div class="btn-group btn-group-sm" role="group">
-                          <button class="btn btn-outline-primary" type="button" (click)="onViewPdf(assessment)" data-tooltip="Visualizza e Stampa PDF">
-                            <i class="fas fa-eye me-1"></i> Visualizza
-                          </button>
-                          <button class="btn btn-outline-success" type="button" (click)="onDownloadPdf(assessment)" data-tooltip="Scarica PDF">
-                            <i class="fas fa-download me-1"></i> Scarica
-                          </button>
+                          @if (isDraft(assessment)) {
+                            <button class="btn btn-outline-primary" type="button" (click)="onResumeDraft(assessment)" data-tooltip="Riprendi compilazione">
+                              <i class="fas fa-edit me-1"></i> Riprendi
+                            </button>
+                            <button class="btn btn-outline-danger" type="button" (click)="onDeleteDraft(assessment)" data-tooltip="Elimina bozza">
+                              <i class="fas fa-trash me-1"></i> Elimina
+                            </button>
+                          } @else {
+                            <button class="btn btn-outline-primary" type="button" (click)="onViewPdf(assessment)" data-tooltip="Visualizza e Stampa PDF">
+                              <i class="fas fa-eye me-1"></i> Visualizza
+                            </button>
+                            <button class="btn btn-outline-success" type="button" (click)="onDownloadPdf(assessment)" data-tooltip="Scarica PDF">
+                              <i class="fas fa-download me-1"></i> Scarica
+                            </button>
+                          }
                         </div>
                       </td>
                     </tr>
@@ -269,10 +450,118 @@
         <i class="fas fa-clipboard-question fa-4x text-primary mb-3"></i>
         <h4>Questionario WHODAS 2.0</h4>
         <p class="text-muted mb-4">Avvia una nuova valutazione per questo paziente</p>
-        <button class="btn btn-primary btn-lg" type="button" (click)="onStartAssessment()">
-          <i class="fas fa-play me-2"></i> Inizia Valutazione
-        </button>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <button class="btn btn-primary btn-lg" type="button" (click)="onStartAssessment()">
+            <i class="fas fa-play me-2"></i> Inizia Valutazione
+          </button>
+          <button class="btn btn-outline-primary btn-lg" type="button" (click)="openTemplateDownloadModal()">
+            <i class="fas fa-file-download me-2"></i> Scarica modello vuoto
+          </button>
+        </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Template Download Modal -->
+@if (showTemplateDownloadModal) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" (click)="closeTemplateDownloadModal()">
+    <div class="modal-dialog modal-xl modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-header bg-primary-subtle border-0">
+          <h5 class="modal-title text-dark"><i class="fas fa-file-download me-2 text-primary"></i>Scarica Modello Vuoto WHODAS 2.0</h5>
+          <button type="button" class="btn-close" (click)="closeTemplateDownloadModal()" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info mb-4">
+            <i class="fas fa-info-circle me-2"></i>
+            Seleziona il tipo di questionario per <strong>{{ selectedPatient?.firstName }} {{ selectedPatient?.lastName }}</strong> e scarica il modello PDF vuoto da compilare manualmente.
+          </div>
+
+          <div class="row g-4">
+            @for (version of questionnaireVersions; track version.id) {
+              <div class="col-lg-4">
+                <div class="card h-100 cursor-pointer border-3 transition-all"
+                     [class.border-primary]="selectedVersionForDownload?.id === version.id"
+                     [class.border-secondary]="selectedVersionForDownload?.id !== version.id"
+                     [class.shadow-lg]="selectedVersionForDownload?.id === version.id"
+                     [class.bg-primary]="selectedVersionForDownload?.id === version.id"
+                     [class.bg-white]="selectedVersionForDownload?.id !== version.id"
+                     (click)="selectVersionForDownload(version)"
+                     style="min-height: 220px;">
+                  <div class="card-body text-center p-3 d-flex flex-column">
+                    <div class="mb-3">
+                      <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                           style="width: 80px; height: 80px;"
+                           [class.bg-primary]="selectedVersionForDownload?.id === version.id"
+                           [class.bg-secondary]="selectedVersionForDownload?.id !== version.id">
+                        <i class="fas fa-file-alt fa-3x" [class.text-white]="selectedVersionForDownload?.id === version.id || selectedVersionForDownload?.id !== version.id"></i>
+                      </div>
+                    </div>
+                    <h6 class="mb-3 fw-bold" [class.text-white]="selectedVersionForDownload?.id === version.id">{{ version.name }}</h6>
+                    <p class="small mb-2" [class.text-white]="selectedVersionForDownload?.id === version.id" [class.text-muted]="selectedVersionForDownload?.id !== version.id">{{ version.description }}</p>
+                    <div class="mt-auto">
+                      <span class="badge" [class.bg-primary]="selectedVersionForDownload?.id === version.id" [class.bg-secondary]="selectedVersionForDownload?.id !== version.id">
+                        {{ version.itemCount }} item - {{ getVersionModeLabel(version.mode) }}
+                      </span>
+                    </div>
+                  </div>
+                  <div class="card-footer text-center py-2 border-0" *ngIf="selectedVersionForDownload?.id === version.id" [class.bg-primary]="selectedVersionForDownload?.id === version.id">
+                    <i class="fas fa-check-circle fa-2x text-white"></i>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeTemplateDownloadModal()">
+            <i class="fas fa-times me-1"></i> Annulla
+          </button>
+          <button type="button" class="btn btn-primary" (click)="downloadEmptyTemplate()" [disabled]="!selectedVersionForDownload || isDownloadingTemplate">
+            <span *ngIf="isDownloadingTemplate" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i class="fas fa-download me-1" *ngIf="!isDownloadingTemplate"></i> Scarica
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Delete Confirmation Modal -->
+@if (showDeleteConfirmModal) {
+  <div class="modal-backdrop fade show"></div>
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" (click)="cancelDeleteDraft()">
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content border-danger shadow-lg">
+        <div class="modal-header bg-danger text-white border-0">
+          <h5 class="modal-title mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Conferma Eliminazione</h5>
+          <button type="button" class="btn-close btn-close-white" (click)="cancelDeleteDraft()" aria-label="Chiudi"></button>
+        </div>
+        <div class="modal-body text-center py-4">
+          <div class="mb-3">
+            <i class="fas fa-trash-alt fa-4x text-danger opacity-75"></i>
+          </div>
+          <h6 class="fw-bold mb-2">Eliminare la bozza?</h6>
+          <p class="text-muted mb-1">ID Valutazione: <strong class="text-dark">{{ assessmentToDelete?.id }}</strong></p>
+          <p class="text-muted mb-1">Data: <strong class="text-dark">{{ formatDate(assessmentToDelete?.updatedAt) || formatDate(assessmentToDelete?.createdAt) }}</strong></p>
+          <p class="text-muted mb-0">Stato: <span class="badge" [class]="getStatusBadgeClass(assessmentToDelete?.status)">{{ getStatusLabel(assessmentToDelete?.status) }}</span></p>
+          <div class="alert alert-warning mt-3 mb-0 small">
+            <i class="fas fa-exclamation-circle me-1"></i>
+            <strong>Attenzione:</strong> Questa azione non può essere annullata. La bozza e tutte le risposte associate verranno eliminate definitivamente.
+          </div>
+        </div>
+        <div class="modal-footer border-0 justify-content-center gap-2">
+          <button type="button" class="btn btn-outline-secondary px-4" (click)="cancelDeleteDraft()">
+            <i class="fas fa-times me-1"></i> Annulla
+          </button>
+          <button type="button" class="btn btn-danger px-4" (click)="confirmDeleteDraft()" [disabled]="isDeleting">
+            <span *ngIf="isDeleting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            <i class="fas fa-trash me-1" *ngIf="!isDeleting"></i> Elimina definitivamente
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

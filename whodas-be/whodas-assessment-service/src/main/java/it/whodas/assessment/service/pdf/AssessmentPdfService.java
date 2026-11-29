@@ -172,21 +172,70 @@ public class AssessmentPdfService {
         table.addCell(labelCell).addCell(valueCell);
     }
 
-    private void addAssessmentInfo(Document document, PdfFont font, PdfFont fontBold, Assessment assessment) {
+private void addAssessmentInfo(Document document, PdfFont font, PdfFont fontBold, Assessment assessment) {
         Table table = new Table(UnitValue.createPercentArray(new float[]{1, 3, 1, 3}))
                 .useAllAvailableWidth();
 
-        addInfoRow(table, font, fontBold, "Data compilazione:", assessment.getCreatedAt() != null 
+        addInfoRow(table, font, fontBold, "Data compilazione:", assessment.getCreatedAt() != null
                 ? assessment.getCreatedAt().format(DATE_FORMATTER) : "");
-        addInfoRow(table, font, fontBold, "Ultimo salvataggio:", assessment.getUpdatedAt() != null 
+        addInfoRow(table, font, fontBold, "Ultimo salvataggio:", assessment.getUpdatedAt() != null
                 ? assessment.getUpdatedAt().format(DATETIME_FORMATTER) : "");
         addInfoRow(table, font, fontBold, "Stato:", assessment.getStatus());
         addInfoRow(table, font, fontBold, "Modalità:", assessment.getMode());
-        addInfoRow(table, font, fontBold, "Intervistatore:", assessment.getInterviewer() != null ? assessment.getInterviewer() : "");
         addInfoRow(table, font, fontBold, "Versione:", assessment.getVersion());
+
+        // Legacy interviewer field
+        if (assessment.getInterviewer() != null && !assessment.getInterviewer().isBlank()) {
+            addInfoRow(table, font, fontBold, "Intervistatore:", assessment.getInterviewer());
+        }
+
+        // Proxy metadata (vademecum INPS)
+        if (assessment.getProxyFirstName() != null || assessment.getProxyLastName() != null) {
+            addInfoRow(table, font, fontBold, "Compilatore (Proxy):", buildProxyInfo(assessment));
+        }
+
+        // Interviewer metadata (vademecum INPS)
+        if (assessment.getInterviewerFirstName() != null || assessment.getInterviewerLastName() != null) {
+            addInfoRow(table, font, fontBold, "Intervistatore:", buildInterviewerInfo(assessment));
+        }
 
         document.add(table);
         document.add(new Paragraph("\n"));
+    }
+
+    private String buildProxyInfo(Assessment assessment) {
+        StringBuilder sb = new StringBuilder();
+        if (assessment.getProxyFirstName() != null || assessment.getProxyLastName() != null) {
+            sb.append(assessment.getProxyFirstName() != null ? assessment.getProxyFirstName() : "");
+            sb.append(" ");
+            sb.append(assessment.getProxyLastName() != null ? assessment.getProxyLastName() : "");
+        }
+        if (assessment.getProxyFiscalCode() != null) {
+            sb.append(" (CF: ").append(assessment.getProxyFiscalCode()).append(")");
+        }
+        if (assessment.getProxyRelationship() != null) {
+            sb.append(" - Legame: ").append(assessment.getProxyRelationship());
+        }
+        if (assessment.getProxyLegalDecree() != null) {
+            sb.append(" - Decreto: ").append(assessment.getProxyLegalDecree());
+        }
+        return sb.toString().trim();
+    }
+
+    private String buildInterviewerInfo(Assessment assessment) {
+        StringBuilder sb = new StringBuilder();
+        if (assessment.getInterviewerFirstName() != null || assessment.getInterviewerLastName() != null) {
+            sb.append(assessment.getInterviewerFirstName() != null ? assessment.getInterviewerFirstName() : "");
+            sb.append(" ");
+            sb.append(assessment.getInterviewerLastName() != null ? assessment.getInterviewerLastName() : "");
+        }
+        if (assessment.getInterviewerQualification() != null) {
+            sb.append(" (").append(assessment.getInterviewerQualification()).append(")");
+        }
+        if (assessment.getInterviewerFamilyMembers() != null) {
+            sb.append(" - Familiari presenti: ").append(assessment.getInterviewerFamilyMembers());
+        }
+        return sb.toString().trim();
     }
 
     private void addResponsesTable(Document document, PdfFont font, PdfFont fontBold, Assessment assessment) {

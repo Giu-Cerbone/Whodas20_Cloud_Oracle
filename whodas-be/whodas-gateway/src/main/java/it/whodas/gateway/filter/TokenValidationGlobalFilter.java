@@ -28,6 +28,8 @@ public class TokenValidationGlobalFilter implements GlobalFilter, Ordered {
             "/api/v1/auth/validate",
             "/api/v1/registration",
             "/api/v1/registration/**",
+            "/api/v1/whodas-reports",
+            "/api/v1/whodas-reports/**",
             "/actuator",
             "/v3/api-docs",
             "/v3/api-docs/**",

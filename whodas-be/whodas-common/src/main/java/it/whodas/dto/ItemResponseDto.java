@@ -24,9 +24,9 @@ public class ItemResponseDto {
     @Schema(description = "Domain code", example = "MOBILITY")
     private String domain;
 
-    @Min(value = 0, message = "Score must be between 0 and 4")
-    @Max(value = 4, message = "Score must be between 0 and 4")
-    @Schema(description = "Score (0-4)", example = "2", minimum = "0", maximum = "4")
+    @Min(value = 1, message = "Score must be between 1 and 5")
+    @Max(value = 5, message = "Score must be between 1 and 5")
+    @Schema(description = "Score (1-5)", example = "3", minimum = "1", maximum = "5")
     private Integer score;
 
     @Schema(description = "Number of days", example = "5")

@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { AssessmentService, AssessmentResult } from '../../services/assessment.service';
-import { CertificateService, Certificate } from '../../services/certificate.service';
+import { WhodasReportService, WhodasReport } from '../../services/whodas-report.service';
 import { PatientService, Patient } from '../../services/patient.service';
 
 @Component({
@@ -17,15 +17,15 @@ import { PatientService, Patient } from '../../services/patient.service';
 export class DashboardComponent implements OnInit {
   totalPatients = 0;
   totalAssessments = 0;
-  totalCertificates = 0;
+  totalReports = 0;
   recentPatients: Patient[] = [];
   recentAssessments: AssessmentResult[] = [];
-  recentCertificates: Certificate[] = [];
+  recentReports: WhodasReport[] = [];
 
   constructor(
     private patientService: PatientService,
     private assessmentService: AssessmentService,
-    private certificateService: CertificateService
+    private reportService: WhodasReportService
   ) {}
 
   ngOnInit(): void {
@@ -36,9 +36,9 @@ export class DashboardComponent implements OnInit {
     this.assessmentService.getAll().subscribe(assessments => {
       this.totalAssessments = assessments.length;
     });
-    this.certificateService.getAll().subscribe(certs => {
-      this.totalCertificates = certs.length;
-      this.recentCertificates = certs.slice(-5);
+    this.reportService.getAll().subscribe(reports => {
+      this.totalReports = reports.length;
+      this.recentReports = reports.slice(-5);
     });
   }
 }

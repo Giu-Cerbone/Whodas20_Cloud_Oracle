@@ -92,7 +92,7 @@ textarea:focus,
 
 /* Tooltip generico (stesso stile del tooltip dell'orologio) */
 [data-tooltip] { position: relative; }
-[data-tooltip]::after { display: none; content: attr(data-tooltip); position: absolute; bottom: 100%; right: 0; transform: none; background: #fff3e0; color: #1b5e20; padding: 4px 8px; border-radius: 6px; font-size: 11px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); z-index: 9999; pointer-events: none; }
+[data-tooltip]::after { display: none; content: attr(data-tooltip); position: absolute; top: 100%; left: 0; transform: none; background: #fff3e0; color: #1b5e20; padding: 4px 8px; border-radius: 6px; font-size: 11px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.2); z-index: 9999; pointer-events: none; }
 [data-tooltip]:hover::after { display: block; }
 
 .sidebar .analog-clock .hour, .sidebar .analog-clock .minute { background: #fff; }

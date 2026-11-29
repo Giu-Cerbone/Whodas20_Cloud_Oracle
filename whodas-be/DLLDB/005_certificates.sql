@@ -22,9 +22,3 @@ CREATE INDEX IF NOT EXISTS idx_certificates_assessment_id ON certificates (asses
 CREATE INDEX IF NOT EXISTS idx_certificates_patient_id ON certificates (patient_id);
 CREATE INDEX IF NOT EXISTS idx_certificates_status ON certificates (status);
 CREATE INDEX IF NOT EXISTS idx_certificates_registered_user_uid ON certificates (registered_user_uid);
-
-ALTER TABLE certificates
-    DROP CONSTRAINT IF EXISTS fk_certificates_registered_user;
-ALTER TABLE certificates
-    ADD CONSTRAINT fk_certificates_registered_user
-    FOREIGN KEY (registered_user_uid) REFERENCES registered_users(ldap_uid);
