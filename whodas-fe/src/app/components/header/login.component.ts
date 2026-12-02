@@ -115,7 +115,12 @@ export class HeaderComponent implements OnInit, OnDestroy {
             if (p.passwordTemporary) {
               this.showUserProfile = true;
             } else {
-              this.router.navigate(['/dashboard'], { replaceUrl: true });
+              // Redirect based on user type
+              if (p.userType === 'UTENTE_AUTONOMO') {
+                this.router.navigate(['/questionnaire'], { replaceUrl: true });
+              } else {
+                this.router.navigate(['/dashboard'], { replaceUrl: true });
+              }
             }
           },
           error: () => this.router.navigate(['/dashboard'], { replaceUrl: true })

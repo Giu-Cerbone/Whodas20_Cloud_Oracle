@@ -18,6 +18,7 @@ export interface WhodasReport {
   overallComplexScore?: number;
   notes?: string;
   domainScores?: DomainScore[];
+  registeredUserUid?: string;
 }
 
 @Injectable({ providedIn: 'root' })

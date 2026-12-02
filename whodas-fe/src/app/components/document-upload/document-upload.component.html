@@ -51,7 +51,7 @@
           <div class="card-body">
             <div class="row g-3">
               <div class="col-md-6">
-                <label class="form-label">ID paziente</label>
+                <label class="form-label">ID {{ getPatientLabel() }}</label>
                 <input type="number" min="1" class="form-control" formControlName="patientId" placeholder="Lascia vuoto per crearlo">
               </div>
               <div class="col-md-6">
@@ -72,7 +72,7 @@
             <hr>
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="createPatientIfMissing" formControlName="createPatientIfMissing">
-              <label class="form-check-label" for="createPatientIfMissing">Crea il paziente se non esiste</label>
+              <label class="form-check-label" for="createPatientIfMissing">Crea il {{ getPatientLabel().toLowerCase() }} se non esiste</label>
             </div>
             <div class="form-check">
               <input class="form-check-input" type="checkbox" id="saveAssessment" formControlName="saveAssessment">
@@ -124,7 +124,7 @@
               @if (result.patient) {
                 <div class="card mb-3 result-card">
                   <div class="card-body py-2">
-                    <h6 class="mb-1"><i class="fas fa-user me-2 text-primary"></i>Paziente
+                    <h6 class="mb-1"><i class="fas fa-user me-2 text-primary"></i>{{ getPatientLabel() }}
                       @if (result.patient.created) {
                         <span class="badge bg-info ms-2">creato</span>
                       }

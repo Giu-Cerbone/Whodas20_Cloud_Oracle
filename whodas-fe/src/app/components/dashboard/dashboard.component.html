@@ -8,11 +8,11 @@
   <div class="row g-4 mb-4">
     <div class="col-md-4">
       <div class="card shadow-sm h-100">
-        <div class="card-body text-center">
-          <i class="fas fa-users fa-3x text-primary mb-3"></i>
-          <h3 class="display-4">{{ totalPatients }}</h3>
-          <p class="text-muted mb-0">Pazienti Totali</p>
-        </div>
+         <div class="card-body text-center">
+           <i class="fas fa-users fa-3x text-primary mb-3"></i>
+           <h3 class="display-4">{{ totalPatients }}</h3>
+           <p class="text-muted mb-0">{{ getPatientLabelPlural() }} Totali</p>
+         </div>
       </div>
     </div>
     <div class="col-md-4">
@@ -38,9 +38,9 @@
   <div class="row g-4">
     <div class="col-md-6">
       <div class="card shadow-sm h-100">
-        <div class="card-header bg-light">
-          <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>Pazienti Recenti</h5>
-        </div>
+         <div class="card-header bg-light">
+           <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>{{ getPatientLabelPlural() }} Recenti</h5>
+         </div>
         <div class="card-body p-0">
           <div class="list-group list-group-flush">
             <ng-container *ngFor="let patient of recentPatients">
@@ -51,9 +51,9 @@
                 </div>
               </div>
             </ng-container>
-            <div *ngIf="recentPatients.length === 0" class="list-group-item text-center text-muted py-4">
-              Nessun paziente registrato
-            </div>
+             <div *ngIf="recentPatients.length === 0" class="list-group-item text-center text-muted py-4">
+               Nessun {{ getPatientLabel().toLowerCase() }} registrato
+             </div>
           </div>
         </div>
       </div>
@@ -67,7 +67,7 @@
           <div class="list-group list-group-flush">
             <div *ngFor="let report of recentReports" class="list-group-item">
               <div class="d-flex w-100 justify-content-between">
-                <h6 class="mb-1">{{ report.patientName || 'Paziente' }}</h6>
+                 <h6 class="mb-1">{{ report.patientName || getPatientLabel() }}</h6>
                 <small class="text-muted">{{ (report.administrationDate | date:'dd/MM/yyyy') || '-' }}</small>
               </div>
               <small>Disabilità: {{ (report.overallPercentDisability | ceilValue) ?? '-' }}%</small>

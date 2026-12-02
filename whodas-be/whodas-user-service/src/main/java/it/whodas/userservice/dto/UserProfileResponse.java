@@ -30,4 +30,7 @@ public class UserProfileResponse {
     private String status;
     private LocalDateTime registeredAt;
     private Boolean passwordTemporary = false;
+    private String userType;
+    private String interviewerType;
+    private String proxyType;
 }

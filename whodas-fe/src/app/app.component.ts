@@ -9,7 +9,7 @@ import { NotificationPanelComponent } from './components/notification-panel/noti
 import { GuidelineModalComponent } from './components/guideline-modal/guideline-modal.component';
 import { UserProfileModalComponent } from './components/user-profile-modal/user-profile-modal.component';
 import { ErrorModalService } from './services/error-modal.service';
-import { AuthService } from './services/auth.service';
+import { AuthService, AuthUser } from './services/auth.service';
 import { NotificationService } from './services/notification.service';
 
 @Component({
@@ -124,6 +124,63 @@ export class AppComponent implements OnInit, OnDestroy {
   canSeeUsers(): boolean {
     const u = this.authService.getCurrentUser()?.username;
     return u === 'whodas_user' || u === 'testuser';
+  }
+
+  isAutonomo(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_AUTONOMO';
+  }
+
+  isIntervistatore(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_INTERVISTATORE';
+  }
+
+  isProxy(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY';
+  }
+
+  getMenuLabel(key: string): string {
+    const isProxyUser = this.isProxy();
+    const labels: { [key: string]: { normal: string; proxy: string } } = {
+      'patients': { normal: 'Pazienti', proxy: 'Richiedenti' },
+      'questionnaire': { normal: 'Questionario', proxy: 'Questionario' },
+      'documents': { normal: 'Documenti', proxy: 'Documenti' },
+      'reports': { normal: 'Certificati', proxy: 'Certificati' },
+      'users': { normal: 'Utenti', proxy: 'Utenti' }
+    };
+    const label = labels[key];
+    return label ? (isProxyUser ? label.proxy : label.normal) : key;
+  }
+
+  getUserTypeLabel(): string {
+    const user = this.authService.getCurrentUser();
+    if (!user || !user.userType) return 'N/D';
+    switch (user.userType) {
+      case 'UTENTE_AUTONOMO': return 'Autonomo';
+      case 'UTENTE_INTERVISTATORE': {
+        if (user.interviewerType) {
+          return `Intervistatore (${user.interviewerType})`;
+        }
+        return 'Intervistatore';
+      }
+      case 'UTENTE_PROXY': {
+        if (user.proxyType) {
+          return `Proxy (${user.proxyType})`;
+        }
+        return 'Proxy';
+      }
+      default: return user.userType;
+    }
+  }
+
+  getUserTypeBadgeClass(): string {
+    const user = this.authService.getCurrentUser();
+    if (!user || !user.userType) return 'badge bg-secondary';
+    switch (user.userType) {
+      case 'UTENTE_AUTONOMO': return 'badge bg-custom-user-type';
+      case 'UTENTE_INTERVISTATORE': return 'badge bg-custom-user-type';
+      case 'UTENTE_PROXY': return 'badge bg-custom-user-type';
+      default: return 'badge bg-secondary';
+    }
   }
 
   openGuideline(): void {

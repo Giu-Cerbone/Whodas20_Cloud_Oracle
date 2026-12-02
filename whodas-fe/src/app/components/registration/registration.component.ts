@@ -30,6 +30,37 @@ export class RegistrationComponent implements OnInit, OnDestroy {
   phone = '';
   email = '';
 
+  // User type selection
+  userType = '';
+  interviewerType = '';
+  proxyType = '';
+  showInterviewerType = false;
+  showProxyType = false;
+
+  interviewerTypes = [
+    'Medico (Commissione INPS)',
+    'Operatore Patronato',
+    'Medico di Medicina Generale',
+    'Medico Specialista',
+    'Psicologo',
+    'Assistente Sociale',
+    'Operatore Sanitario',
+    'Altro'
+  ];
+
+  proxyTypes = [
+    'Coniuge/Partner',
+    'Figlio/Figlia',
+    'Genitore',
+    'Fratello/Sorella',
+    'Tutore',
+    'Amministratore di Sostegno',
+    'Altro parente',
+    'Caregiver convivente',
+    'Assistente professionale',
+    'Altro'
+  ];
+
   loading = false;
   emailBlocked = false;
   cfBlocked = false;
@@ -162,6 +193,21 @@ export class RegistrationComponent implements OnInit, OnDestroy {
     delete this.fieldErrors[field];
   }
 
+  onUserTypeChange(): void {
+    this.showInterviewerType = this.userType === 'UTENTE_INTERVISTATORE';
+    this.showProxyType = this.userType === 'UTENTE_PROXY';
+    
+    // Reset sub-type fields when user type changes
+    if (!this.showInterviewerType) {
+      this.interviewerType = '';
+      delete this.fieldErrors['interviewerType'];
+    }
+    if (!this.showProxyType) {
+      this.proxyType = '';
+      delete this.fieldErrors['proxyType'];
+    }
+  }
+
   onSubmit(form: NgForm): void {
     this.fieldErrors = {};
 
@@ -222,6 +268,15 @@ export class RegistrationComponent implements OnInit, OnDestroy {
       this.fieldErrors['fiscalCode'] = "Codice Fiscale gia' esistente";
     }
 
+    // Validate user type
+    if (!this.userType) {
+      this.fieldErrors['userType'] = 'Seleziona il tipo di utenza';
+    } else if (this.userType === 'UTENTE_INTERVISTATORE' && !this.interviewerType) {
+      this.fieldErrors['interviewerType'] = 'Seleziona il tipo di intervistatore';
+    } else if (this.userType === 'UTENTE_PROXY' && !this.proxyType) {
+      this.fieldErrors['proxyType'] = 'Seleziona il tipo di proxy';
+    }
+
     if (Object.keys(this.fieldErrors).length > 0) {
       if (this.cfBlocked) {
         this.alertModalService.showWarning("Codice Fiscale gia' esistente");
@@ -244,7 +299,10 @@ export class RegistrationComponent implements OnInit, OnDestroy {
       comune: this.comune.trim(),
       city: this.city.trim(),
       phone: this.phone.trim(),
-      email: this.email.trim()
+      email: this.email.trim(),
+      userType: this.userType,
+      interviewerType: this.interviewerType || undefined,
+      proxyType: this.proxyType || undefined
     };
 
     this.registrationService.register(req).subscribe({

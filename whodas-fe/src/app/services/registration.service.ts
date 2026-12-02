@@ -22,6 +22,9 @@ export interface RegistrationRequest {
   city: string;
   phone: string;
   email: string;
+  userType: string;
+  interviewerType?: string;
+  proxyType?: string;
 }
 
 export interface RegistrationResponse {

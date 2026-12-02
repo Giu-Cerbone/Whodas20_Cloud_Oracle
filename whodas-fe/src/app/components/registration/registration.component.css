@@ -78,6 +78,10 @@
   font-size: 14px;
 }
 
+.user-type-card {
+  min-height: 140px;
+}
+
 @media (max-width: 768px) {
   .form-grid {
     grid-template-columns: 1fr;

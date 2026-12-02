@@ -16,10 +16,17 @@ export class AuthInterceptor implements HttpInterceptor {
     // Unico header di autenticazione ammesso: Authorization in Basic, con il
     // token di accesso ricevuto dalla risposta di login.
     const credential = this.authService.getBasicCredential();
+    const currentUser = this.authService.getCurrentUser();
+    const headers: { [key: string]: string } = {};
     if (credential) {
-      req = req.clone({
-        setHeaders: { Authorization: `Basic ${credential}` }
-      });
+      headers['Authorization'] = `Basic ${credential}`;
+    }
+    // Only send X-Username for UTENTE_AUTONOMO to scope data visibility
+    if (currentUser?.username && currentUser?.userType === 'UTENTE_AUTONOMO') {
+      headers['X-Username'] = currentUser.username;
+    }
+    if (Object.keys(headers).length > 0) {
+      req = req.clone({ setHeaders: headers });
     }
 
     return next.handle(req).pipe(

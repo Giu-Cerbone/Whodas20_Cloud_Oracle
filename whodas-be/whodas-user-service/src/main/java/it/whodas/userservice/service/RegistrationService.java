@@ -57,6 +57,29 @@ public class RegistrationService {
             throw new WhodasException("Email gia' associata ad una utenza", "EMAIL_EXISTS");
         }
 
+        // Validazione userType
+        String userType = request.getUserType();
+        if (userType == null || userType.isBlank()) {
+            throw new WhodasException("Tipo utente obbligatorio", "USER_TYPE_REQUIRED");
+        }
+        if (!RegisteredUser.USER_TYPE_AUTONOMO.equals(userType)
+                && !RegisteredUser.USER_TYPE_INTERVISTATORE.equals(userType)
+                && !RegisteredUser.USER_TYPE_PROXY.equals(userType)) {
+            throw new WhodasException("Tipo utente non valido", "INVALID_USER_TYPE");
+        }
+
+        // Validazione sottotipi
+        if (RegisteredUser.USER_TYPE_INTERVISTATORE.equals(userType)) {
+            if (request.getInterviewerType() == null || request.getInterviewerType().isBlank()) {
+                throw new WhodasException("Tipo intervistatore obbligatorio per Utente Intervistatore", "INTERVIEWER_TYPE_REQUIRED");
+            }
+        }
+        if (RegisteredUser.USER_TYPE_PROXY.equals(userType)) {
+            if (request.getProxyType() == null || request.getProxyType().isBlank()) {
+                throw new WhodasException("Tipo proxy obbligatorio per Utente Proxy", "PROXY_TYPE_REQUIRED");
+            }
+        }
+
         ldapClient.createUser(new LdapUserSpec(
                 username,
                 request.getPassword(),
@@ -85,6 +108,9 @@ public class RegistrationService {
                     .ldapUid(username)
                     .keycloakUserId(keycloakUserId)
                     .registeredAt(LocalDateTime.now())
+                    .userType(userType)
+                    .interviewerType(request.getInterviewerType())
+                    .proxyType(request.getProxyType())
                     .build();
             repository.save(entity);
 
@@ -98,8 +124,17 @@ public class RegistrationService {
 
     public List<UserListItem> getAllUsers() {
         return repository.findAll().stream()
-                .map(u -> new UserListItem(u.getId(), u.getUsername(), u.getFirstName(), u.getLastName(),
-                        u.getEmail(), u.getFiscalCode(), u.getStatus(), u.getRegisteredAt()))
+                .map(u -> UserListItem.builder()
+                        .id(u.getId())
+                        .username(u.getUsername())
+                        .firstName(u.getFirstName())
+                        .lastName(u.getLastName())
+                        .email(u.getEmail())
+                        .fiscalCode(u.getFiscalCode())
+                        .status(u.getStatus())
+                        .registeredAt(u.getRegisteredAt())
+                        .userType(u.getUserType())
+                        .build())
                 .toList();
     }
 
@@ -194,6 +229,9 @@ public class RegistrationService {
                 .status(user.getStatus())
                 .registeredAt(user.getRegisteredAt())
                 .passwordTemporary(user.getPasswordTemporary())
+                .userType(user.getUserType())
+                .interviewerType(user.getInterviewerType())
+                .proxyType(user.getProxyType())
                 .build();
     }
 

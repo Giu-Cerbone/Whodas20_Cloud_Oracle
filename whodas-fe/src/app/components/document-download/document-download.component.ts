@@ -7,6 +7,7 @@ import { map } from 'rxjs/operators';
 import { AssessmentService, TypeCompileQuest } from '../../services/assessment.service';
 import { DocumentService, DocumentTemplate, DocumentTemplateParams } from '../../services/document.service';
 import { ErrorModalService } from '../../services/error-modal.service';
+import { AuthService } from '../../services/auth.service';
 import { Patient, PatientService } from '../../services/patient.service';
 
 @Component({
@@ -32,7 +33,8 @@ export class DocumentDownloadComponent implements OnInit {
     private documentService: DocumentService,
     private patientService: PatientService,
     private assessmentService: AssessmentService,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {
     this.downloadForm = this.fb.group({
       templateCode: ['', Validators.required],
@@ -189,5 +191,13 @@ export class DocumentDownloadComponent implements OnInit {
 
   private isFiscalCode(term: string): boolean {
     return /^[A-Za-z0-9]{16}$/.test(term);
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

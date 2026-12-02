@@ -173,6 +173,129 @@
 
       <hr class="form-separator">
 
+      <!-- Tipo Utente Selection -->
+      <div class="form-section">
+        <h5 class="section-title"><i class="fas fa-user-tag me-2"></i>Tipo di Utenza <span class="required">*</span></h5>
+        <div class="row g-2">
+          <div class="col-md-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all user-type-card"
+                 [class.border-primary]="userType === 'UTENTE_AUTONOMO'"
+                 [class.border-secondary]="userType !== 'UTENTE_AUTONOMO'"
+                 [class.shadow-lg]="userType === 'UTENTE_AUTONOMO'"
+                 [class.bg-primary]="userType === 'UTENTE_AUTONOMO'"
+                 [class.bg-white]="userType !== 'UTENTE_AUTONOMO'"
+                 (click)="userType = 'UTENTE_AUTONOMO'; onUserTypeChange()">
+              <div class="card-body text-center p-2 d-flex flex-column">
+                <div class="mb-2">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 56px; height: 56px;"
+                       [class.bg-primary]="userType === 'UTENTE_AUTONOMO'"
+                       [class.bg-secondary]="userType !== 'UTENTE_AUTONOMO'">
+                    <i class="fas fa-user-edit fa-2x" [class.text-white]="userType === 'UTENTE_AUTONOMO' || userType !== 'UTENTE_AUTONOMO'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-2 fw-bold" [class.text-white]="userType === 'UTENTE_AUTONOMO'">Utente Autonomo</h6>
+                <p class="small mb-1" [class.text-white]="userType === 'UTENTE_AUTONOMO'" [class.text-muted]="userType !== 'UTENTE_AUTONOMO'">Compila in autonomia (autosomministrazione)</p>
+                <div class="mt-auto">
+                  <small class="d-block"><i class="fas fa-info-circle me-1"></i><strong>Accesso:</strong> Solo Manuale e Questionario</small>
+                </div>
+              </div>
+              <div class="card-footer text-center py-1 border-0" *ngIf="userType === 'UTENTE_AUTONOMO'" [class.bg-primary]="userType === 'UTENTE_AUTONOMO'">
+                <i class="fas fa-check-circle fa-lg text-white"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all user-type-card"
+                 [class.border-primary]="userType === 'UTENTE_INTERVISTATORE'"
+                 [class.border-secondary]="userType !== 'UTENTE_INTERVISTATORE'"
+                 [class.shadow-lg]="userType === 'UTENTE_INTERVISTATORE'"
+                 [class.bg-primary]="userType === 'UTENTE_INTERVISTATORE'"
+                 [class.bg-white]="userType !== 'UTENTE_INTERVISTATORE'"
+                 (click)="userType = 'UTENTE_INTERVISTATORE'; onUserTypeChange()">
+              <div class="card-body text-center p-2 d-flex flex-column">
+                <div class="mb-2">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 56px; height: 56px;"
+                       [class.bg-primary]="userType === 'UTENTE_INTERVISTATORE'"
+                       [class.bg-secondary]="userType !== 'UTENTE_INTERVISTATORE'">
+                    <i class="fas fa-user-tie fa-2x" [class.text-white]="userType === 'UTENTE_INTERVISTATORE' || userType !== 'UTENTE_INTERVISTATORE'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-2 fw-bold" [class.text-white]="userType === 'UTENTE_INTERVISTATORE'">Utente Intervistatore</h6>
+                <p class="small mb-1" [class.text-white]="userType === 'UTENTE_INTERVISTATORE'" [class.text-muted]="userType !== 'UTENTE_INTERVISTATORE'">Somministra il questionario ad altri</p>
+                <div class="mt-auto">
+                  <small class="d-block"><i class="fas fa-info-circle me-1"></i><strong>Accesso:</strong> Menu completo, solo Numero Domande all'avvio</small>
+                </div>
+              </div>
+              <div class="card-footer text-center py-1 border-0" *ngIf="userType === 'UTENTE_INTERVISTATORE'" [class.bg-primary]="userType === 'UTENTE_INTERVISTATORE'">
+                <i class="fas fa-check-circle fa-lg text-white"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card h-100 cursor-pointer border-3 transition-all user-type-card"
+                 [class.border-primary]="userType === 'UTENTE_PROXY'"
+                 [class.border-secondary]="userType !== 'UTENTE_PROXY'"
+                 [class.shadow-lg]="userType === 'UTENTE_PROXY'"
+                 [class.bg-primary]="userType === 'UTENTE_PROXY'"
+                 [class.bg-white]="userType !== 'UTENTE_PROXY'"
+                 (click)="userType = 'UTENTE_PROXY'; onUserTypeChange()">
+              <div class="card-body text-center p-2 d-flex flex-column">
+                <div class="mb-2">
+                  <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                       style="width: 56px; height: 56px;"
+                       [class.bg-primary]="userType === 'UTENTE_PROXY'"
+                       [class.bg-secondary]="userType !== 'UTENTE_PROXY'">
+                    <i class="fas fa-user-friends fa-2x" [class.text-white]="userType === 'UTENTE_PROXY' || userType !== 'UTENTE_PROXY'"></i>
+                  </div>
+                </div>
+                <h6 class="mb-2 fw-bold" [class.text-white]="userType === 'UTENTE_PROXY'">Utente Proxy</h6>
+                <p class="small mb-1" [class.text-white]="userType === 'UTENTE_PROXY'" [class.text-muted]="userType !== 'UTENTE_PROXY'">Compila per conto di un richiedente</p>
+                <div class="mt-auto">
+                  <small class="d-block"><i class="fas fa-info-circle me-1"></i><strong>Accesso:</strong> Menu completo, 'Paziente' diventa 'Richiedente', solo Numero Domande</small>
+                </div>
+              </div>
+              <div class="card-footer text-center py-1 border-0" *ngIf="userType === 'UTENTE_PROXY'" [class.bg-primary]="userType === 'UTENTE_PROXY'">
+                <i class="fas fa-check-circle fa-lg text-white"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interviewer Type Selector -->
+        @if (showInterviewerType) {
+          <div class="mt-3">
+            <label class="form-label fw-bold">Tipo Intervistatore <span class="required">*</span></label>
+            <select class="form-select" [(ngModel)]="interviewerType" name="interviewerType" required [ngClass]="{'is-invalid': !!fieldErrors['interviewerType']}">
+              <option value="" disabled>Seleziona il tipo di intervistatore</option>
+              @for (type of interviewerTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+            <div class="field-error" *ngIf="fieldErrors['interviewerType']">{{ fieldErrors['interviewerType'] }}</div>
+          </div>
+        }
+
+        <!-- Proxy Type Selector -->
+        @if (showProxyType) {
+          <div class="mt-3">
+            <label class="form-label fw-bold">Tipo Proxy <span class="required">*</span></label>
+            <select class="form-select" [(ngModel)]="proxyType" name="proxyType" required [ngClass]="{'is-invalid': !!fieldErrors['proxyType']}">
+              <option value="" disabled>Seleziona il tipo di proxy</option>
+              @for (type of proxyTypes; track type) {
+                <option [value]="type">{{ type }}</option>
+              }
+            </select>
+            <div class="field-error" *ngIf="fieldErrors['proxyType']">{{ fieldErrors['proxyType'] }}</div>
+          </div>
+        }
+      </div>
+
+      <hr class="form-separator">
+
       <div class="form-grid">
         <div class="form-group">
           <label for="username">Nome utente <span class="required">*</span></label>

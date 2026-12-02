@@ -10,6 +10,9 @@ export interface AuthUser {
   lastName: string | null;
   email: string | null;
   roles: string[];
+  userType?: string;
+  interviewerType?: string;
+  proxyType?: string;
 }
 
 @Injectable({
@@ -24,7 +27,11 @@ export class AuthService {
 
   currentUser$: Observable<AuthUser | null> = this.currentUserSubject.asObservable();
   currentUserName$: Observable<string> = this.currentUser$.pipe(
-    map(user => user?.firstName || '')
+    map(user => {
+      if (!user) return '';
+      const parts = [user.firstName, user.lastName].filter(Boolean);
+      return parts.join(' ') || user.username || '';
+    })
   );
 
   constructor(private http: HttpClient, private router: Router) {
@@ -75,12 +82,16 @@ export class AuthService {
         if (token) {
           localStorage.setItem(this.tokenKey, token);
           localStorage.setItem(this.usernameKey, username);
-          const user = this.userFromToken(token)
-            ?? this.userFromResponse(response.user, username);
-          if (user) {
-            localStorage.setItem(this.userKey, JSON.stringify(user));
-            this.currentUserSubject.next(user);
-          }
+          // Fetch full user profile from backend to get user_type, interviewer_type, proxy_type
+          this.http.get<any>(`api/v1/registration/me?username=${encodeURIComponent(username)}`).pipe(
+            tap(profile => {
+              const user = this.userFromResponse(profile, username);
+              if (user) {
+                localStorage.setItem(this.userKey, JSON.stringify(user));
+                this.currentUserSubject.next(user);
+              }
+            })
+          ).subscribe();
         }
       })
     );
@@ -148,7 +159,10 @@ export class AuthService {
       firstName,
       lastName,
       email: user.email ?? null,
-      roles: user.roles ?? []
+      roles: user.roles ?? [],
+      userType: user.userType ?? null,
+      interviewerType: user.interviewerType ?? null,
+      proxyType: user.proxyType ?? null
     };
   }
 
@@ -171,7 +185,10 @@ export class AuthService {
       firstName,
       lastName,
       email: claims['email'] ?? null,
-      roles: claims['realm_access']?.roles ?? []
+      roles: claims['realm_access']?.roles ?? [],
+      userType: claims['user_type'] ?? null,
+      interviewerType: claims['interviewer_type'] ?? null,
+      proxyType: claims['proxy_type'] ?? null
     };
   }
 

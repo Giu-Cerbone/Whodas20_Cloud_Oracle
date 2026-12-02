@@ -55,6 +55,9 @@ export interface UserProfile {
   status: string;
   registeredAt: string;
   passwordTemporary: boolean;
+  userType: string;
+  interviewerType: string | null;
+  proxyType: string | null;
 }
 
 export interface ChangePasswordRequest {

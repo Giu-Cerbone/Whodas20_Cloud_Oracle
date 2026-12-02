@@ -2,7 +2,7 @@
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h2>
       <i class="fas fa-user-plus me-2 text-primary"></i>
-      {{ isEdit ? 'Modifica Paziente' : 'Nuovo Paziente' }}
+      {{ isEdit ? 'Modifica ' + getPatientLabel() : 'Nuovo ' + getPatientLabel() }}
     </h2>
     <button class="btn btn-secondary" type="button" (click)="onCancel()">
       <i class="fas fa-arrow-left me-2"></i> Indietro
@@ -58,7 +58,7 @@
           </div>
           <div class="col-md-12">
             <label class="form-label">Condizione di Salute</label>
-            <textarea class="form-control" formControlName="healthCondition" rows="2" placeholder="Descrivi la condizione di salute del paziente..."></textarea>
+            <textarea class="form-control" formControlName="healthCondition" rows="2" placeholder="Descrivi la condizione di salute del {{ getPatientLabel().toLowerCase() }}..."></textarea>
           </div>
           <div class="col-md-12">
             <label class="form-label">Note</label>
@@ -70,7 +70,7 @@
         <button type="button" class="btn btn-secondary me-2" (click)="onCancel()">Annulla</button>
         <button type="submit" class="btn btn-primary" [disabled]="patientForm.invalid || saving">
           <i *ngIf="saving" class="fas fa-spinner fa-spin me-2"></i>
-          {{ isEdit ? 'Salva Modifiche' : 'Crea Paziente' }}
+          {{ isEdit ? 'Salva Modifiche' : 'Crea ' + getPatientLabel() }}
         </button>
       </div>
     </div>

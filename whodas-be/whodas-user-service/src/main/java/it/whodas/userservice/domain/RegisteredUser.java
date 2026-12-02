@@ -23,6 +23,10 @@ public class RegisteredUser {
     public static final String STATUS_EXPIRED = "SCADUTO";
     public static final String STATUS_DELETED = "CANCELLATO";
 
+    public static final String USER_TYPE_AUTONOMO = "UTENTE_AUTONOMO";
+    public static final String USER_TYPE_INTERVISTATORE = "UTENTE_INTERVISTATORE";
+    public static final String USER_TYPE_PROXY = "UTENTE_PROXY";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -80,4 +84,13 @@ public class RegisteredUser {
 
     @Column(name = "password_temporary", nullable = false)
     private Boolean passwordTemporary = false;
+
+    @Column(name = "user_type", length = 30)
+    private String userType;
+
+    @Column(name = "interviewer_type", length = 100)
+    private String interviewerType;
+
+    @Column(name = "proxy_type", length = 100)
+    private String proxyType;
 }

@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Patient, PatientService } from '../../services/patient.service';
 import { ErrorModalService } from '../../services/error-modal.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-patient-form',
@@ -24,7 +25,8 @@ export class PatientFormComponent implements OnInit {
     private patientService: PatientService,
     private router: Router,
     private route: ActivatedRoute,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {
     this.patientForm = this.fb.group({
       firstName: ['', Validators.required],
@@ -53,7 +55,7 @@ export class PatientFormComponent implements OnInit {
   loadPatient(id: number): void {
     this.patientService.findById(id).subscribe({
       next: patient => this.patientForm.patchValue(patient),
-      error: () => this.errorModalService.showError('Impossibile caricare i dati del paziente')
+      error: () => this.errorModalService.showError('Impossibile caricare i dati del ' + this.getPatientLabel().toLowerCase())
     });
   }
 
@@ -79,7 +81,7 @@ export class PatientFormComponent implements OnInit {
         next: () => this.router.navigate(['/patients']),
         error: () => {
           this.saving = false;
-          this.errorModalService.showError('Impossibile creare il paziente');
+          this.errorModalService.showError('Impossibile creare il ' + this.getPatientLabel().toLowerCase());
         }
       });
     }
@@ -87,5 +89,13 @@ export class PatientFormComponent implements OnInit {
 
   onCancel(): void {
     this.router.navigate(['/patients']);
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

@@ -1,4 +1,4 @@
-﻿services:
+services:
   # PostgreSQL database
   db:
     image: postgres:16-alpine
@@ -22,8 +22,8 @@
   mailserver:
     image: docker.io/mailserver/docker-mailserver:latest
     container_name: whodas-mailserver
-    hostname: mail.whodas20.duckdns.org
-    domainname: whodas20.duckdns.org
+    hostname: mail.whodas.local
+    domainname: whodas.local
     environment:
       - ENABLE_POSTFIX=1
       - ENABLE_SASL=1
@@ -34,7 +34,7 @@
       - ENABLE_RSPAMD=0
       - ENABLE_FAIL2BAN=0
       - ENABLE_POSTGREY=0
-      - OVERRIDE_HOSTNAME=mail.whodas20.duckdns.org
+      - OVERRIDE_HOSTNAME=mail.whodas.local
       - POSTFIX_INET_PROTOCOLS=ipv4
       - SMTP_ONLY=1
       - PERMIT_DOCKER=network
@@ -242,7 +242,7 @@
       - MAIL_USERNAME=giuseppe_cerbone@hotmail.com
       - MAIL_PASSWORD=GiuCerbone_1234$
       - APP_EMAIL_ENABLED=true
-      - APP_FRONTEND_URL=https://whodas20.duckdns.org
+      - APP_FRONTEND_URL=https://localhost
       - LOG_PATH=/app/logs
     ports:
       - "7008:7008"
@@ -358,7 +358,7 @@
       - DB_USERNAME=${DB_USERNAME:-postgres}
       - DB_PASSWORD=${DB_PASSWORD:-postgres}
       - SERVER_PORT=7001
-      - KEYCLOAK_BASE_URL=http://keycloak:8080
+      - KEYCLOAK_BASE_URL=http://host.docker.internal:8180
       - PATIENT_SERVICE_URL=http://patient-service:7002
       - QUESTIONNAIRE_SERVICE_URL=http://questionnaire-service:7003
       - ASSESSMENT_SERVICE_URL=http://assessment-service:7004

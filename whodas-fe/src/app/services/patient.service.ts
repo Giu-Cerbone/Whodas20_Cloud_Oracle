@@ -41,6 +41,10 @@ export class PatientService {
     return this.http.get<Patient>(`${this.baseUrl}/fiscal-code/${fiscalCode}`);
   }
 
+  findByRegisteredUserUid(registeredUserUid: string): Observable<Patient[]> {
+    return this.http.get<Patient[]>(`${this.baseUrl}/by-user/${registeredUserUid}`);
+  }
+
   searchByLastName(lastName: string): Observable<Patient[]> {
     return this.http.get<Patient[]>(`${this.baseUrl}/search/last-name`, { params: { lastName } });
   }

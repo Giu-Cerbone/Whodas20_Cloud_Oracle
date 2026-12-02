@@ -16,6 +16,7 @@ import {
   DocumentImportStatus
 } from '../../services/document.service';
 import { ErrorModalService } from '../../services/error-modal.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-document-upload',
@@ -42,7 +43,8 @@ export class DocumentUploadComponent implements OnInit {
     private documentService: DocumentService,
     private assessmentService: AssessmentService,
     private errorModalService: ErrorModalService,
-    private router: Router
+    private router: Router,
+    public authService: AuthService
   ) {
     this.importForm = this.fb.group({
       patientId: [''],
@@ -108,7 +110,7 @@ export class DocumentUploadComponent implements OnInit {
     if (raw.patientId !== '' && raw.patientId !== null) {
       const patientId = Number(raw.patientId);
       if (isNaN(patientId) || patientId <= 0) {
-        this.errorModalService.showError('ID paziente non valido');
+        this.errorModalService.showError('ID ' + this.getPatientLabel().toLowerCase() + ' non valido');
         return;
       }
       options.patientId = patientId;
@@ -228,5 +230,9 @@ export class DocumentUploadComponent implements OnInit {
     }
     this.selectedFile = file;
     this.result = null;
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
   }
 }

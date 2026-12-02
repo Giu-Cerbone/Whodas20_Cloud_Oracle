@@ -33,6 +33,7 @@ export interface Assessment {
   missingItems?: number;
   interpretation?: string;
   compileTypeId?: number;
+  registeredUserUid?: string;
   
   // Branching question response
   worksOrStudies?: boolean;
@@ -94,6 +95,7 @@ export interface AssessmentResult {
   overallPercentDisability?: number;
   domainScores?: DomainScore[];
   interpretation?: string;
+  registeredUserUid?: string;
 }
 
 export interface TypeCompileQuest {

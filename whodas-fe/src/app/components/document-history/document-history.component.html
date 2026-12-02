@@ -23,19 +23,19 @@
       } @else {
         <div class="table-responsive">
           <table class="table table-hover mb-0">
-            <thead class="table-light">
-              <tr>
-                <th scope="col">Data</th>
-                <th scope="col">File</th>
-                <th scope="col">Tipo</th>
-                <th scope="col">Metodo</th>
-                <th scope="col">Stato</th>
-                <th scope="col">Paziente</th>
-                <th scope="col">Valutazione</th>
-                <th scope="col" class="text-center">Risposte</th>
-                <th scope="col" class="text-center">Azioni</th>
-              </tr>
-            </thead>
+             <thead class="table-light">
+               <tr>
+                 <th scope="col">Data</th>
+                 <th scope="col">File</th>
+                 <th scope="col">Tipo</th>
+                 <th scope="col">Metodo</th>
+                 <th scope="col">Stato</th>
+                 <th scope="col">{{ getPatientLabel() }}</th>
+                 <th scope="col">Valutazione</th>
+                 <th scope="col" class="text-center">Risposte</th>
+                 <th scope="col" class="text-center">Azioni</th>
+               </tr>
+             </thead>
             <tbody>
               @for (imported of importList; track trackByImportId($index, imported)) {
                 <tr [class.table-active]="selectedImportId === imported.id">
@@ -133,24 +133,24 @@
           </div>
         } @else if (detail) {
           <div class="row g-3">
-            <div class="col-md-6">
-              <div class="card detail-card h-100">
-                <div class="card-body py-2">
-                  <h6 class="mb-1"><i class="fas fa-user me-2 text-primary"></i>Paziente
-                    @if (detail.patient?.created) {
-                      <span class="badge bg-info ms-2">creato</span>
-                    }
-                  </h6>
-                  <div class="small">
-                    {{ detail.patient?.firstName }} {{ detail.patient?.lastName }}
-                    @if (detail.patient?.fiscalCode) {
-                      <span class="badge bg-secondary ms-2">{{ detail.patient?.fiscalCode }}</span>
-                    }
-                    <span class="text-muted ms-2">ID {{ detail.patient?.id ?? '-' }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+             <div class="col-md-6">
+               <div class="card detail-card h-100">
+                 <div class="card-body py-2">
+                   <h6 class="mb-1"><i class="fas fa-user me-2 text-primary"></i>{{ getPatientLabel() }}
+                     @if (detail.patient?.created) {
+                       <span class="badge bg-info ms-2">creato</span>
+                     }
+                   </h6>
+                   <div class="small">
+                     {{ detail.patient?.firstName }} {{ detail.patient?.lastName }}
+                     @if (detail.patient?.fiscalCode) {
+                       <span class="badge bg-secondary ms-2">{{ detail.patient?.fiscalCode }}</span>
+                     }
+                     <span class="text-muted ms-2">ID {{ detail.patient?.id ?? '-' }}</span>
+                   </div>
+                 </div>
+               </div>
+             </div>
             <div class="col-md-6">
               <div class="card detail-card h-100">
                 <div class="card-body py-2">

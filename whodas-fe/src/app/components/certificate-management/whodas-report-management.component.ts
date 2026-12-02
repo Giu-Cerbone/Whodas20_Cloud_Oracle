@@ -9,6 +9,7 @@ import { ErrorModalService } from '../../services/error-modal.service';
 import { AlertModalService } from '../../services/alert-modal.service';
 import { PatientService } from '../../services/patient.service';
 import { Assessment, AssessmentService } from '../../services/assessment.service';
+import { AuthService } from '../../services/auth.service';
 
 type SortDirection = 'asc' | 'desc' | '';
 
@@ -69,7 +70,8 @@ export class WhodasReportManagementComponent implements OnInit {
     private errorModalService: ErrorModalService,
     private alertModalService: AlertModalService,
     private patientService: PatientService,
-    private assessmentService: AssessmentService
+    private assessmentService: AssessmentService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -293,10 +295,10 @@ export class WhodasReportManagementComponent implements OnInit {
       if (!isNaN(patientIdNum)) {
         this.patientService.findById(patientIdNum).subscribe({
           next: (patient) => this.form.patientName = `${patient.firstName || ''} ${patient.lastName || ''}`.trim(),
-          error: () => this.alertModalService.showWarning('Paziente non trovato')
+          error: () => this.alertModalService.showWarning(`${this.getPatientLabel()} non trovato`)
         });
       } else {
-        this.alertModalService.showWarning('Paziente non trovato');
+        this.alertModalService.showWarning(`${this.getPatientLabel()} non trovato`);
       }
     } else {
       this.form.patientName = '';
@@ -418,5 +420,13 @@ export class WhodasReportManagementComponent implements OnInit {
 
   trackById(_index: number, r: WhodasReport): number | string | undefined {
     return r.id ?? r.reportNumber;
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

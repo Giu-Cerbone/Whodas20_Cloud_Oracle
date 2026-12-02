@@ -35,13 +35,6 @@ public class PatientController {
         return ResponseEntity.ok(service.findAll(uid));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<PatientDto> getPatient(@PathVariable Long id,
-            @RequestHeader(name = "X-Username", required = false) String xUsername) {
-        String uid = resolveUserUid(xUsername);
-        return ResponseEntity.ok(service.findById(id, uid));
-    }
-
     @GetMapping("/fiscal-code/{fiscalCode}")
     public ResponseEntity<PatientDto> getPatientByFiscalCode(@PathVariable String fiscalCode,
             @RequestHeader(name = "X-Username", required = false) String xUsername) {
@@ -61,6 +54,20 @@ public class PatientController {
             @RequestHeader(name = "X-Username", required = false) String xUsername) {
         String uid = resolveUserUid(xUsername);
         return ResponseEntity.ok(service.searchByFirstName(firstName, uid));
+    }
+
+    @GetMapping("/by-user/{registeredUserUid}")
+    public ResponseEntity<List<PatientDto>> getPatientsByUser(@PathVariable String registeredUserUid,
+            @RequestHeader(name = "X-Username", required = false) String xUsername) {
+        String uid = resolveUserUid(xUsername);
+        return ResponseEntity.ok(service.findByRegisteredUserUid(registeredUserUid));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<PatientDto> getPatient(@PathVariable Long id,
+            @RequestHeader(name = "X-Username", required = false) String xUsername) {
+        String uid = resolveUserUid(xUsername);
+        return ResponseEntity.ok(service.findById(id, uid));
     }
 
     @PostMapping

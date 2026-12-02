@@ -10,6 +10,7 @@ import { AssessmentService, Assessment, TypeCompileQuest } from '../../services/
 import { AssessmentPdfService } from '../../services/assessment-pdf.service';
 import { DocumentService, DocumentTemplateParams } from '../../services/document.service';
 import { QuestionnaireRunnerService, QuestionnaireVersion } from '../../services/questionnaire-runner.service';
+import { AuthService } from '../../services/auth.service';
 
 type SortDirection = 'asc' | 'desc' | '';
 
@@ -31,7 +32,7 @@ export class QuestionnaireAssessmentComponent implements OnInit {
   showPatientSelector = true;
   isLoading = false;
   
-// Assessments for selected patient
+  // Assessments for selected patient
   patientAssessments: Assessment[] = [];
   isLoadingAssessments = false;
 
@@ -82,11 +83,11 @@ export class QuestionnaireAssessmentComponent implements OnInit {
     private questionnaireRunnerService: QuestionnaireRunnerService,
     private router: Router,
     private route: ActivatedRoute,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    this.loadPatients();
     this.loadTypeCompileQuests();
     this.loadQuestionnaireVersions();
 
@@ -98,9 +99,91 @@ export class QuestionnaireAssessmentComponent implements OnInit {
           this.showPatientSelector = false;
           this.loadPatientAssessments(patient.id!);
         },
-        error: () => this.errorModalService.showError('Paziente non trovato')
+        error: () => this.errorModalService.showError(`${this.getPatientLabel()} non trovato`)
       });
+    } else {
+      this.initializePatientFlow();
     }
+  }
+
+  private initializePatientFlow(): void {
+    const userType = this.authService.getCurrentUser()?.userType;
+    
+    if (userType === 'UTENTE_AUTONOMO') {
+      // UTENTE_AUTONOMO: auto-create/find patient (1:1), skip patient selector, go to item count
+      this.autoCreateOrFindPatientForAutonomo();
+    } else if (userType === 'UTENTE_INTERVISTATORE') {
+      // UTENTE_INTERVISTATORE: auto-select interviewer mode, go to item count
+      this.selectedMode = 'interviewer';
+      this.showPatientSelector = false;
+      this.showTypeSelector = true;
+      this.typeSelectorStep = 2;
+      this.selectedItemCount = null;
+      this.loadPatients();
+    } else if (userType === 'UTENTE_PROXY') {
+      // UTENTE_PROXY: auto-select proxy mode (only 36 items)
+      this.selectedMode = 'proxy';
+      this.selectedItemCount = 36;
+      this.showPatientSelector = false;
+      this.showTypeSelector = true;
+      this.typeSelectorStep = 2;
+      this.loadPatients();
+    } else {
+      // Fallback: show patient selector
+      this.loadPatients();
+    }
+  }
+
+  private autoCreateOrFindPatientForAutonomo(): void {
+    const currentUser = this.authService.getCurrentUser();
+    if (!currentUser?.username) {
+      this.errorModalService.showError('Utente non autenticato');
+      return;
+    }
+
+    this.isLoading = true;
+    this.patientService.findByRegisteredUserUid(currentUser.username).subscribe({
+      next: (patients) => {
+        if (patients.length > 0) {
+          // Patient exists, use it
+          this.selectedPatient = patients[0];
+          this.showPatientSelector = false;
+          this.loadPatientAssessments(this.selectedPatient.id!);
+        } else {
+          // Create new patient from user info
+          this.createPatientFromUser(currentUser);
+        }
+        this.isLoading = false;
+      },
+      error: () => {
+        this.isLoading = false;
+        this.errorModalService.showError('Impossibile caricare i dati del richiedente');
+      }
+    });
+  }
+
+  private createPatientFromUser(user: any): void {
+    const patient: Patient = {
+      firstName: user.firstName || '',
+      lastName: user.lastName || '',
+      fiscalCode: user.fiscalCode || null,
+      birthDate: user.birthDate || null,
+      address: user.address || null,
+      phone: user.phone || null,
+      email: user.email || null,
+      registeredUserUid: user.username
+    };
+
+    this.patientService.create(patient).subscribe({
+      next: (createdPatient) => {
+        this.selectedPatient = createdPatient;
+        this.showPatientSelector = false;
+        this.loadPatientAssessments(createdPatient.id!);
+      },
+      error: () => {
+        this.errorModalService.showError('Impossibile creare il profilo del richiedente');
+      }
+    });
   }
 
   loadQuestionnaireVersions(): void {
@@ -140,10 +223,10 @@ export class QuestionnaireAssessmentComponent implements OnInit {
         });
         this.isLoadingAssessments = false;
       },
-      error: () => {
-        this.errorModalService.showError('Impossibile caricare le valutazioni del paziente');
-        this.isLoadingAssessments = false;
-      }
+        error: () => {
+          this.errorModalService.showError(`Impossibile caricare le valutazioni del ${this.getPatientLabel().toLowerCase()}`);
+          this.isLoadingAssessments = false;
+        }
     });
   }
 
@@ -357,12 +440,39 @@ export class QuestionnaireAssessmentComponent implements OnInit {
 
   onStartAssessment(): void {
     if (this.selectedPatient?.id) {
-      this.showPatientSelector = false;
-      this.showTypeSelector = true;
-      this.selectedType = null;
-      this.typeSelectorStep = 1;
-      this.selectedMode = null;
-      this.selectedItemCount = null;
+      const userType = this.authService.getCurrentUser()?.userType;
+      
+      if (userType === 'UTENTE_AUTONOMO') {
+        // Utente Autonomo: auto-select self mode, go directly to item count selection
+        this.selectedMode = 'self';
+        this.showPatientSelector = false;
+        this.showTypeSelector = true;
+        this.selectedType = null;
+        this.typeSelectorStep = 2; // Skip mode selection, go to item count
+        this.selectedItemCount = null;
+      } else if (userType === 'UTENTE_INTERVISTATORE') {
+        // Utente Intervistatore: auto-select interviewer mode, go to item count selection
+        this.selectedMode = 'interviewer';
+        this.showPatientSelector = false;
+        this.showTypeSelector = true;
+        this.selectedType = null;
+        this.typeSelectorStep = 2; // Skip mode selection, go to item count
+        this.selectedItemCount = null;
+      } else if (userType === 'UTENTE_PROXY') {
+        // Utente Proxy: auto-select proxy mode (only 36 items)
+        this.selectedMode = 'proxy';
+        this.selectedItemCount = 36;
+        this.confirmStartAssessment();
+        return;
+      } else {
+        // Fallback: show full type selector
+        this.showPatientSelector = false;
+        this.showTypeSelector = true;
+        this.selectedType = null;
+        this.typeSelectorStep = 1;
+        this.selectedMode = null;
+        this.selectedItemCount = null;
+      }
     }
   }
 
@@ -418,6 +528,7 @@ export class QuestionnaireAssessmentComponent implements OnInit {
     this.typeSelectorStep = 1;
     this.selectedMode = null;
     this.selectedItemCount = null;
+    this.showPatientSelector = true;
   }
 
   onDownloadPdf(assessment: Assessment): void {
@@ -681,8 +792,16 @@ export class QuestionnaireAssessmentComponent implements OnInit {
   }
 
   get typeSelectorAlertMessage(): string {
+    const userType = this.authService.getCurrentUser()?.userType;
+    if (userType === 'UTENTE_AUTONOMO') {
+      return `L'utenza è di tipo <strong>Utente Autonomo</strong>. Seleziona il numero di domande per la compilazione autosomministrata.`;
+    } else if (userType === 'UTENTE_INTERVISTATORE') {
+      return `L'utenza è di tipo <strong>Utente Intervistatore</strong>. Seleziona il numero di domande per la somministrazione.`;
+    } else if (userType === 'UTENTE_PROXY') {
+      return `L'utenza è di tipo <strong>Utente Proxy</strong>. La modalità Proxy prevede solo la versione a 36 domande.`;
+    }
     if (this.typeSelectorStep === 1) {
-      return `Seleziona la modalit&#224; con cui verr&#224; compilato il questionario per <strong>${this.selectedPatient?.firstName} ${this.selectedPatient?.lastName}</strong>.`;
+      return `Seleziona la modalità con cui verrà compilato il questionario per <strong>${this.selectedPatient?.firstName} ${this.selectedPatient?.lastName}</strong>.`;
     } else {
       return `Hai scelto <strong>${this.getModeLabel(this.selectedMode!)}</strong>. Seleziona il numero di domande.`;
     }
@@ -695,5 +814,27 @@ export class QuestionnaireAssessmentComponent implements OnInit {
       case 'proxy': return 'Proxy';
       default: return mode;
     }
+  }
+
+  getPatientLabel(): string {
+    const userType = this.authService.getCurrentUser()?.userType;
+    return (userType === 'UTENTE_PROXY' || userType === 'UTENTE_AUTONOMO') ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    const userType = this.authService.getCurrentUser()?.userType;
+    return (userType === 'UTENTE_PROXY' || userType === 'UTENTE_AUTONOMO') ? 'Richiedenti' : 'Pazienti';
+  }
+
+  isAutonomo(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_AUTONOMO';
+  }
+
+  isIntervistatore(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_INTERVISTATORE';
+  }
+
+  isProxy(): boolean {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY';
   }
 }

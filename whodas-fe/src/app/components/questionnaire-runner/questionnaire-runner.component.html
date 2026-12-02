@@ -3,7 +3,7 @@
   <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
     <div>
       <h4 class="mb-1"><i class="fas fa-clipboard-list me-2 text-primary"></i>{{ getQuestionnaireTitle() }}</h4>
-      <small class="text-muted">Paziente: {{ patient?.firstName }} {{ patient?.lastName }}</small>
+      <small class="text-muted">{{ getPatientLabel() }}: {{ patient?.firstName }} {{ patient?.lastName }}</small>
       <small *ngIf="compileTypeId" class="d-block text-muted">Tipo compilazione ID: {{ compileTypeId }}</small>
     </div>
     <div class="btn-group btn-group-sm" role="group" *ngIf="questionnaireInitialized">
@@ -254,7 +254,7 @@
             </div>
 
             <form (ngSubmit)="onBranchingConfirm()">
-              <p class="small text-muted mb-4">Il paziente lavora (lavoro dipendente, autonomo, non retribuito) o frequenta la scuola?</p>
+              <p class="small text-muted mb-4">Il {{ getPatientLabel().toLowerCase() }} lavora (lavoro dipendente, autonomo, non retribuito) o frequenta la scuola?</p>
               <div class="row g-3">
                 <div class="col-md-6">
                   <button type="button"
@@ -316,7 +316,7 @@
                 </div>
                 <div class="card-body">
                   <form #proxyForm="ngForm" (ngSubmit)="onMetadataNext()">
-                    <p class="small text-muted mb-4">Chi compila: familiare, caregiver convivente o rappresentante legale. Rispondere pensando a come il richiedente svolge le attività, non come le svolge il compilatore.</p>
+                     <p class="small text-muted mb-4">Chi compila: familiare, caregiver convivente o rappresentante legale. Rispondere pensando a come il {{ getPatientLabel().toLowerCase() }} svolge le attività, non come le svolge il compilatore.</p>
                     
                     <div class="row g-3">
                   <div class="col-md-6">
@@ -331,15 +331,15 @@
                     <label class="form-label fw-bold">Codice Fiscale <span class="text-danger">*</span></label>
                     <input type="text" class="form-control" name="proxyFiscalCode" [(ngModel)]="proxyRespondent.fiscalCode" required maxlength="16" style="text-transform:uppercase">
                   </div>
-                  <div class="col-md-6">
-                    <label class="form-label fw-bold">Legame con il richiedente <span class="text-danger">*</span></label>
-                    <select class="form-select" name="proxyRelationship" [(ngModel)]="proxyRespondent.relationship" required>
-                      <option value="">Seleziona...</option>
-                      @for (opt of getRelationshipOptions(); track opt) {
-                        <option [value]="opt">{{ opt }}</option>
-                      }
-                    </select>
-                  </div>
+                   <div class="col-md-6">
+                     <label class="form-label fw-bold">Legame con il {{ getPatientLabel().toLowerCase() }} <span class="text-danger">*</span></label>
+                     <select class="form-select" name="proxyRelationship" [(ngModel)]="proxyRespondent.relationship" required>
+                       <option value="">Seleziona...</option>
+                       @for (opt of getRelationshipOptions(); track opt) {
+                         <option [value]="opt">{{ opt }}</option>
+                       }
+                     </select>
+                   </div>
                   <div class="col-12">
                     <label class="form-label">Estremi decreto di nomina (se tutore/amministratore di sostegno)</label>
                     <input type="text" class="form-control" name="proxyLegalDecree" [(ngModel)]="proxyRespondent.legalDecree" placeholder="Es. Decreto Tribunale di Roma n. 123/2024 del 15/01/2024">
@@ -392,7 +392,7 @@
                   <div class="col-12">
                     <label class="form-label">Familiari presenti a supporto durante l'intervista</label>
                     <textarea class="form-control" rows="2" name="interviewerFamilyMembers" [(ngModel)]="interviewerInfo.familyMembersPresent" placeholder="Es. Coniuge presente per supporto alla comprensione; Figlia presente per supporto emotivo"></textarea>
-                    <div class="form-text">Facoltativo: indicare eventuali familiari che hanno supportato il richiedente nelle risposte</div>
+                     <div class="form-text">Facoltativo: indicare eventuali familiari che hanno supportato il {{ getPatientLabel().toLowerCase() }} nelle risposte</div>
                   </div>
                 </div>
                 

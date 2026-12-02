@@ -87,6 +87,20 @@ footer.login-page {
   text-decoration: underline;
 }
 
+/* ---------- Badge tipo utente ---------- */
+.user-type-badge {
+  background-color: #6c757d;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
 .footer-mail-link {
   color: #ffd9b3;
 }

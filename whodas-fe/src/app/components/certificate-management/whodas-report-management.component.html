@@ -18,11 +18,11 @@
           <input type="text" class="form-control" placeholder="Cerca per numero..." name="fNumber"
                  [(ngModel)]="filters.reportNumber" (ngModelChange)="onFilterChange()">
         </div>
-        <div class="col-md-3">
-          <label class="form-label small fw-bold">Paziente</label>
-          <input type="text" class="form-control" placeholder="Cerca per nome paziente..." name="fPatient"
-                 [(ngModel)]="filters.patientName" (ngModelChange)="onFilterChange()">
-        </div>
+         <div class="col-md-3">
+           <label class="form-label small fw-bold">{{ getPatientLabel() }}</label>
+           <input type="text" class="form-control" placeholder="Cerca per nome {{ getPatientLabel().toLowerCase() }}..." name="fPatient"
+                  [(ngModel)]="filters.patientName" (ngModelChange)="onFilterChange()">
+         </div>
         <div class="col-md-3">
           <label class="form-label small fw-bold">Codice Fiscale</label>
           <input type="text" class="form-control" placeholder="Cerca per codice fiscale..." name="fFiscal"
@@ -69,9 +69,9 @@
           <div class="modal-body">
             <!-- Ricerca paziente -->
             <div class="card shadow-sm mb-3">
-              <div class="card-header bg-primary-subtle border-0 pb-0">
-<h6 class="mb-0"><i class="fas fa-search me-2 text-primary"></i>Ricerca Paziente</h6>
-              </div>
+               <div class="card-header bg-primary-subtle border-0 pb-0">
+<h6 class="mb-0"><i class="fas fa-search me-2 text-primary"></i>Ricerca {{ getPatientLabel() }}</h6>
+               </div>
               <div class="card-body">
                 <div class="row g-2 align-items-end mb-2">
                   <div class="col-md-4">
@@ -93,9 +93,9 @@
                 </div>
                 @if (patientSearchResults.length) {
                   <div class="border rounded p-2 mt-2">
-                    <div class="rounded px-2 py-1 mb-2" style="background-color:#e8f5e9">
-                      <h6 class="mb-0 text-dark">Risultato Paziente Cercato</h6>
-                    </div>
+                       <div class="rounded px-2 py-1 mb-2" style="background-color:#e8f5e9">
+                         <h6 class="mb-0 text-dark">Risultato {{ getPatientLabel() }} Cercato</h6>
+                       </div>
                     <div class="table-responsive" style="max-height:200px">
 <table class="table table-sm table-hover mb-0 small">
                       <thead class="table-light"><tr><th>ID</th><th>Nome</th><th>Cognome</th><th>C.F.</th><th></th></tr></thead>
@@ -139,14 +139,14 @@
                          [class.is-invalid]="submitted && !form.assessmentId">
                 </div>
 <div class="col-md-3">
-                   <label class="form-label small fw-bold">ID Paziente *</label>
-                   <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control fw-bold no-spinner" name="patientId" [(ngModel)]="form.patientId" (blur)="onPatientIdBlur()" (keydown)="onlyNumbers($event)"
-                          [class.is-invalid]="submitted && !form.patientId">
-                 </div>
+                    <label class="form-label small fw-bold">ID {{ getPatientLabel() }} *</label>
+                    <input type="text" inputmode="numeric" pattern="[0-9]*" class="form-control fw-bold no-spinner" name="patientId" [(ngModel)]="form.patientId" (blur)="onPatientIdBlur()" (keydown)="onlyNumbers($event)"
+                           [class.is-invalid]="submitted && !form.patientId">
+                  </div>
 <div class="col-md-3">
-                   <label class="form-label small fw-bold">Nome paziente *</label>
-                   <input type="text" class="form-control fw-bold" name="patientName" [(ngModel)]="form.patientName" readonly>
-                 </div>
+                    <label class="form-label small fw-bold">Nome {{ getPatientLabel() }} *</label>
+                    <input type="text" class="form-control fw-bold" name="patientName" [(ngModel)]="form.patientName" readonly>
+                  </div>
                 <div class="col-md-3">
                   <label class="form-label small fw-bold">Data Somministrazione</label>
                   <input type="date" class="form-control" name="administrationDate" [(ngModel)]="form.administrationDate">
@@ -196,7 +196,7 @@
             <div class="row g-3">
               <div class="col-md-3"><div class="detail-label">ID</div>{{ selected.id }}</div>
               <div class="col-md-3"><div class="detail-label">Numero Report</div><strong>{{ selected.reportNumber || '-' }}</strong></div>
-              <div class="col-md-3"><div class="detail-label">Paziente</div>{{ selected.patientName }}</div>
+               <div class="col-md-3"><div class="detail-label">{{ getPatientLabel() }}</div>{{ selected.patientName }}</div>
               <div class="col-md-3"><div class="detail-label">Valutazione</div>{{ selected.assessmentId }}</div>
               <div class="col-md-3"><div class="detail-label">Data Somministrazione</div>{{ (selected.administrationDate | date:'dd/MM/yyyy') || '-' }}</div>
               <div class="col-md-3"><div class="detail-label">Operatore</div>{{ selected.operatorName || '-' }}</div>
@@ -261,7 +261,7 @@
             <thead class="table-light">
               <tr>
                 <th scope="col" (click)="onSort('reportNumber')" class="sortable" [class.sorted]="sortState.column === 'reportNumber'">Numero Report <i class="fas" [class]="getSortIcon('reportNumber')"></i></th>
-                <th scope="col" (click)="onSort('patientName')" class="sortable" [class.sorted]="sortState.column === 'patientName'">Paziente <i class="fas" [class]="getSortIcon('patientName')"></i></th>
+                 <th scope="col" (click)="onSort('patientName')" class="sortable" [class.sorted]="sortState.column === 'patientName'">{{ getPatientLabel() }} <i class="fas" [class]="getSortIcon('patientName')"></i></th>
                 <th scope="col" (click)="onSort('fiscalCode')" class="sortable" [class.sorted]="sortState.column === 'fiscalCode'">Codice Fiscale <i class="fas" [class]="getSortIcon('fiscalCode')"></i></th>
                 <th scope="col" (click)="onSort('assessmentId')" class="sortable" [class.sorted]="sortState.column === 'assessmentId'">Valutazione <i class="fas" [class]="getSortIcon('assessmentId')"></i></th>
                 <th scope="col" (click)="onSort('administrationDate')" class="sortable" [class.sorted]="sortState.column === 'administrationDate'">Somministrazione <i class="fas" [class]="getSortIcon('administrationDate')"></i></th>

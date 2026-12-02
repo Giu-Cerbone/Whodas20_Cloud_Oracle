@@ -9,6 +9,7 @@ import { ErrorModalService } from '../../services/error-modal.service';
 import { Patient, PatientService } from '../../services/patient.service';
 import { AssessmentService, Assessment } from '../../services/assessment.service';
 import { QuestionnaireRunnerService, QuestionnaireItem, QuestionnaireDomain, QuestionnaireState, DomainScore, QuestionnaireVersion } from '../../services/questionnaire-runner.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-questionnaire-runner',
@@ -79,7 +80,8 @@ export class QuestionnaireRunnerComponent implements OnInit, OnDestroy {
     private patientService: PatientService,
     private assessmentService: AssessmentService,
     public questionnaireService: QuestionnaireRunnerService,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {}
 
 ngOnInit(): void {
@@ -264,7 +266,7 @@ ngOnInit(): void {
   private loadPatient(id: number): void {
     this.patientService.findById(id).subscribe({
       next: patient => this.patient = patient,
-      error: () => this.errorModalService.showError('Paziente non trovato')
+      error: () => this.errorModalService.showError(`${this.getPatientLabel()} non trovato`)
     });
   }
 
@@ -366,7 +368,7 @@ ngOnInit(): void {
   getMetadataModalMessage(): string {
     const mode = this.questionnaireService.getCurrentVersion()?.mode || 'interviewer';
     if (mode === 'proxy') {
-      return 'Il questionario viene compilato da un familiare/caregiver per conto del richiedente. Inserire i dati del compilatore.';
+      return `Il questionario viene compilato da un familiare/caregiver per conto del ${this.getPatientLabel().toLowerCase()}. Inserire i dati del compilatore.`;
     }
     if (mode === 'interviewer') {
       return 'Il questionario viene somministrato da un intervistatore. Inserire i dati di chi ha condotto l\'intervista.';
@@ -748,5 +750,13 @@ ngOnInit(): void {
       return `WHODAS 2.0 - Questionario - ${nameWithoutPrefix}`;
     }
     return 'WHODAS 2.0 - Questionario';
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }
