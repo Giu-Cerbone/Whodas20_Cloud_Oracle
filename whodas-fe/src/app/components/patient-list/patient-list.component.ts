@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 
 import { ErrorModalService } from '../../services/error-modal.service';
 import { Patient, PatientService } from '../../services/patient.service';
+import { AuthService } from '../../services/auth.service';
 
 type SortDirection = 'asc' | 'desc' | '';
 
@@ -24,6 +25,7 @@ export class PatientListComponent implements OnInit {
   patients: Patient[] = [];
   searchLastName = '';
   searchFirstName = '';
+  searchFiscalCode = '';
   
   // Sorting
   sortState: SortState = { column: '', direction: '' };
@@ -41,7 +43,8 @@ export class PatientListComponent implements OnInit {
   constructor(
     private patientService: PatientService,
     private router: Router,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -57,7 +60,7 @@ export class PatientListComponent implements OnInit {
         this.isLoading = false;
       },
       error: () => {
-        this.errorModalService.showError('Impossibile caricare la lista pazienti');
+        this.errorModalService.showError('Impossibile caricare la lista ' + this.getPatientLabelPlural().toLowerCase());
         this.isLoading = false;
       }
     });
@@ -69,7 +72,9 @@ export class PatientListComponent implements OnInit {
         patient.lastName?.toLowerCase().includes(this.searchLastName.toLowerCase());
       const matchesFirstName = !this.searchFirstName ||
         patient.firstName?.toLowerCase().includes(this.searchFirstName.toLowerCase());
-      return matchesLastName && matchesFirstName;
+      const matchesFiscalCode = !this.searchFiscalCode ||
+        patient.fiscalCode?.toLowerCase().includes(this.searchFiscalCode.toLowerCase());
+      return matchesLastName && matchesFirstName && matchesFiscalCode;
     });
 
     // Apply sorting
@@ -181,10 +186,10 @@ export class PatientListComponent implements OnInit {
   onDelete(patient: Patient): void {
     if (!patient.id) return;
 
-    if (confirm(`Eliminare il paziente ${patient.firstName} ${patient.lastName}?`)) {
+    if (confirm(`Eliminare il ${this.getPatientLabel()} ${patient.firstName} ${patient.lastName}?`)) {
       this.patientService.delete(patient.id).subscribe({
         next: () => this.loadPatients(),
-        error: () => this.errorModalService.showError('Impossibile eliminare il paziente')
+        error: () => this.errorModalService.showError('Impossibile eliminare il ' + this.getPatientLabel().toLowerCase())
       });
     }
   }
@@ -196,6 +201,7 @@ export class PatientListComponent implements OnInit {
   clearFilters(): void {
     this.searchLastName = '';
     this.searchFirstName = '';
+    this.searchFiscalCode = '';
     this.currentPage = 1;
   }
 
@@ -218,5 +224,13 @@ export class PatientListComponent implements OnInit {
 
   trackByPatientId(index: number, patient: Patient): number {
     return patient.id || index;
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

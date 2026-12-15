@@ -34,6 +34,38 @@ export interface ResetPasswordResponse {
   message: string;
 }
 
+export interface TemporaryPasswordResponse {
+  success: boolean;
+  message: string;
+  temporaryPassword?: string;
+}
+
+export interface UserProfile {
+  username: string;
+  firstName: string;
+  lastName: string;
+  birthDate: string | null;
+  fiscalCode: string;
+  address: string | null;
+  postalCode: string | null;
+  comune: string | null;
+  city: string | null;
+  phone: string | null;
+  email: string;
+  status: string;
+  registeredAt: string;
+  passwordTemporary: boolean;
+  userType: string;
+  interviewerType: string | null;
+  proxyType: string | null;
+}
+
+export interface ChangePasswordRequest {
+  username: string;
+  currentPassword: string;
+  newPassword: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -54,7 +86,27 @@ export class UserService {
     return this.http.post<ForgotPasswordResponse>(`${this.baseUrl}/forgot-password`, request);
   }
 
+  sendResetEmail(request: { usernameOrEmail: string }): Observable<ForgotPasswordResponse> {
+    return this.http.post<ForgotPasswordResponse>(`${this.baseUrl}/send-reset-email`, request);
+  }
+
   resetPassword(request: ResetPasswordRequest): Observable<ResetPasswordResponse> {
     return this.http.post<ResetPasswordResponse>(`${this.baseUrl}/reset-password`, request);
+  }
+
+  getProfile(username: string): Observable<UserProfile> {
+    return this.http.get<UserProfile>(`${this.baseUrl}/me`, { params: { username } });
+  }
+
+  changePassword(request: ChangePasswordRequest): Observable<ResetPasswordResponse> {
+    return this.http.post<ResetPasswordResponse>(`${this.baseUrl}/change-password`, request);
+  }
+
+  resolveResetUsername(token: string): Observable<string> {
+    return this.http.get(`${this.baseUrl}/reset-username`, { params: { token }, responseType: 'text' });
+  }
+
+  generateTemporaryPassword(token: string): Observable<TemporaryPasswordResponse> {
+    return this.http.post<TemporaryPasswordResponse>(`${this.baseUrl}/generate-temporary-password`, null, { params: { token } });
   }
 }

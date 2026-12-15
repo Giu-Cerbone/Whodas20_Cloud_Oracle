@@ -1,91 +1,79 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { UserService } from '../../services/user.service';
 
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, FormsModule],
   templateUrl: './reset-password.component.html',
   styleUrls: ['./reset-password.component.css']
 })
 export class ResetPasswordComponent implements OnInit {
-  resetForm!: FormGroup;
-  loading = false;
-  submitted = false;
-  success = false;
-  error = '';
   token = '';
+  username = '';
+  loading = false;
+  showConfirm = false;
+  showResult = false;
+  tempPassword = '';
+  resultSuccess = false;
+  resultMessage = '';
 
-  constructor(
-    private fb: FormBuilder,
-    private userService: UserService,
-    private route: ActivatedRoute,
-    private router: Router
-  ) {}
+  constructor(private route: ActivatedRoute, private router: Router, private userService: UserService) {}
 
   ngOnInit(): void {
     this.token = this.route.snapshot.queryParams['token'] || '';
     if (!this.token) {
-      this.error = 'Token di reset mancante o non valido';
-      return;
-    }
-
-    this.resetForm = this.fb.group({
-      newPassword: ['', [Validators.required, Validators.minLength(6)]],
-      confirmPassword: ['', Validators.required]
-    }, { validators: this.passwordMatchValidator });
-  }
-
-  passwordMatchValidator(form: FormGroup) {
-    const newPass = form.get('newPassword');
-    const confirmPass = form.get('confirmPassword');
-    if (newPass && confirmPass && newPass.value !== confirmPass.value) {
-      confirmPass.setErrors({ mismatch: true });
-    } else if (confirmPass?.errors?.['mismatch']) {
-      delete confirmPass.errors['mismatch'];
-      if (Object.keys(confirmPass.errors).length === 0) {
-        confirmPass.setErrors(null);
-      }
-    }
-  }
-
-  get f() {
-    return this.resetForm.controls;
-  }
-
-  onSubmit(): void {
-    this.submitted = true;
-    this.error = '';
-
-    if (this.resetForm.invalid) {
-      return;
-    }
-
-    this.loading = true;
-    this.userService.resetPassword({
-      token: this.token,
-      newPassword: this.f['newPassword'].value,
-      confirmPassword: this.f['confirmPassword'].value
-    }).subscribe({
-      next: (response) => {
-        this.loading = false;
-        if (response.success) {
-          this.success = true;
-        } else {
-          this.error = response.message;
+      this.resultSuccess = false;
+      this.resultMessage = 'Token di reset non valido.';
+      this.showResult = true;
+    } else {
+      this.userService.resolveResetUsername(this.token).subscribe({
+        next: (u) => { this.username = u || ''; },
+        error: () => { this.username = ''; }
+      });
+      this.loading = true;
+      this.userService.generateTemporaryPassword(this.token).subscribe({
+        next: (res) => {
+          this.loading = false;
+          if (res.success && res.temporaryPassword) {
+            this.tempPassword = res.temporaryPassword;
+          } else {
+            this.resultSuccess = false;
+            this.resultMessage = res.message || 'Errore durante la generazione della password temporanea.';
+            this.showResult = true;
+          }
+        },
+        error: (err) => {
+          this.loading = false;
+          this.resultSuccess = false;
+          this.resultMessage = err.error?.message || 'Errore durante la generazione della password temporanea.';
+          this.showResult = true;
         }
-      },
-      error: (err) => {
-        this.loading = false;
-        this.error = err.error?.message || 'Errore durante il reset password';
-      }
-    });
+      });
+    }
   }
 
-  goLogin(): void {
-    this.router.navigate(['/login']);
+  onConfirm(): void {
+    this.router.navigate(['/login'], { queryParams: { temp: 'true' } });
+  }
+
+  cancelConfirm(): void {
+    this.showConfirm = false;
+  }
+
+  closeResult(): void {
+    this.showResult = false;
+    if (this.resultSuccess) {
+      this.router.navigate(['/login'], { queryParams: { temp: 'true' } });
+    }
+  }
+
+  copyPassword(): void {
+    navigator.clipboard.writeText(this.tempPassword).then(() => {
+      this.resultMessage = 'Password temporanea copiata negli appunti.';
+    });
   }
 }

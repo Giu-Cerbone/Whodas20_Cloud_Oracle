@@ -4,8 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: whodas-fe-standalone
+    environment:
+      - APP_DOMAIN=${APP_DOMAIN:-localhost}
     ports:
       - "80:80"
+      - "443:443"
+    volumes:
+      - ./ssl:/etc/nginx/ssl
     networks:
       - whodas-be_default
     restart: unless-stopped

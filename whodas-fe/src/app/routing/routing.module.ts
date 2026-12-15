@@ -17,7 +17,7 @@ export const routes: Routes = [
   { path: 'documents', loadComponent: () => import('../components/document-upload/document-upload.component').then(c => c.DocumentUploadComponent),canActivate: [AuthGuard] },
   { path: 'documents/download', loadComponent: () => import('../components/document-download/document-download.component').then(c => c.DocumentDownloadComponent),canActivate: [AuthGuard] },
   { path: 'documents/history', loadComponent: () => import('../components/document-history/document-history.component').then(c => c.DocumentHistoryComponent),canActivate: [AuthGuard] },
-  { path: 'certificates', loadComponent: () => import('../components/certificate-management/certificate-management.component').then(c => c.CertificateManagementComponent), canActivate: [AuthGuard] },
+  { path: 'whodas-reports', loadComponent: () => import('../components/certificate-management/whodas-report-management.component').then(c => c.WhodasReportManagementComponent), canActivate: [AuthGuard] },
   { path: 'notifications', loadComponent: () => import('../components/notification-list/notification-list.component').then(c => c.NotificationListComponent),canActivate: [AuthGuard] },
   { path: 'users', loadComponent: () => import('../components/user-management/user-management.component').then(c => c.UserManagementComponent), canActivate: [AuthGuard] },
   { path: '**', redirectTo: 'dashboard' }

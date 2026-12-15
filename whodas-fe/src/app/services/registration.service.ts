@@ -16,12 +16,10 @@ export interface RegistrationRequest {
   lastName: string;
   birthDate: string | null;
   fiscalCode: string;
-  address: string;
-  postalCode: string;
-  comune: string;
-  city: string;
-  phone: string;
   email: string;
+  userType: string;
+  interviewerType?: string;
+  proxyType?: string;
 }
 
 export interface RegistrationResponse {

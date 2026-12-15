@@ -4,8 +4,9 @@ import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { AssessmentService, AssessmentResult } from '../../services/assessment.service';
-import { CertificateService, Certificate } from '../../services/certificate.service';
+import { WhodasReportService, WhodasReport } from '../../services/whodas-report.service';
 import { PatientService, Patient } from '../../services/patient.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,28 +18,72 @@ import { PatientService, Patient } from '../../services/patient.service';
 export class DashboardComponent implements OnInit {
   totalPatients = 0;
   totalAssessments = 0;
-  totalCertificates = 0;
+  totalReports = 0;
   recentPatients: Patient[] = [];
   recentAssessments: AssessmentResult[] = [];
-  recentCertificates: Certificate[] = [];
+  recentReports: WhodasReport[] = [];
 
   constructor(
     private patientService: PatientService,
     private assessmentService: AssessmentService,
-    private certificateService: CertificateService
+    private reportService: WhodasReportService,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
+    this.loadDashboardData();
+  }
+
+  private loadDashboardData(): void {
+    const currentUser = this.authService.getCurrentUser();
+    const isAutonomo = currentUser?.userType === 'UTENTE_AUTONOMO';
+    const username = currentUser?.username;
+
+    // Patients - backend filters for UTENTE_AUTONOMO via X-Username header
     this.patientService.getAll().subscribe(patients => {
-      this.totalPatients = patients.length;
-      this.recentPatients = patients.slice(-5);
+      let filtered = patients;
+      // Fallback client-side filtering for UTENTE_AUTONOMO
+      if (isAutonomo && username) {
+        filtered = patients.filter(p => p.registeredUserUid === username);
+      }
+      this.totalPatients = filtered.length;
+      this.recentPatients = filtered.slice(-5);
     });
+
+    // Assessments - backend filters for UTENTE_AUTONOMO via X-Username header
     this.assessmentService.getAll().subscribe(assessments => {
-      this.totalAssessments = assessments.length;
+      let filtered = assessments;
+      // Fallback client-side filtering for UTENTE_AUTONOMO
+      if (isAutonomo && username) {
+        filtered = assessments.filter(a => a.registeredUserUid === username);
+      }
+      this.totalAssessments = filtered.length;
+      // Get recent assessments for this user
+      const userAssessments = filtered
+        .sort((a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime())
+        .slice(0, 5);
+      this.recentAssessments = userAssessments;
     });
-    this.certificateService.getAll().subscribe(certs => {
-      this.totalCertificates = certs.length;
-      this.recentCertificates = certs.slice(-5);
+
+    // Reports - backend filters for UTENTE_AUTONOMO via X-Username header
+    this.reportService.getAll().subscribe(reports => {
+      let filtered = reports;
+      // Fallback client-side filtering for UTENTE_AUTONOMO
+      if (isAutonomo && username) {
+        filtered = reports.filter(r => r.registeredUserUid === username);
+      }
+      this.totalReports = filtered.length;
+      this.recentReports = filtered
+        .sort((a, b) => new Date(b.administrationDate || 0).getTime() - new Date(a.administrationDate || 0).getTime())
+        .slice(0, 5);
     });
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

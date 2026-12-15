@@ -14,6 +14,7 @@ import {
   IMPORT_STATUS_LABELS
 } from '../../services/document.service';
 import { ErrorModalService } from '../../services/error-modal.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-document-history',
@@ -39,7 +40,8 @@ export class DocumentHistoryComponent implements OnInit {
   constructor(
     private documentService: DocumentService,
     private errorModalService: ErrorModalService,
-    private router: Router
+    private router: Router,
+    public authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -210,5 +212,13 @@ export class DocumentHistoryComponent implements OnInit {
         this.errorModalService.showError('Download del documento originale non riuscito');
       }
     });
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

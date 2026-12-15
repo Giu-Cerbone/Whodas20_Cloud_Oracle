@@ -1,6 +1,6 @@
-2026-11-20 08:43:41.766 INFO  [http-nio-7007-exec-2] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
-2026-11-20 08:43:41.774 INFO  [http-nio-7007-exec-2] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 4)
-2026-11-20 08:43:41.778 DEBUG [http-nio-7007-exec-2] org.hibernate.SQL - 
+2026-12-15 12:06:28.549 INFO  [http-nio-7007-exec-4] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
+2026-12-15 12:06:28.551 INFO  [http-nio-7007-exec-4] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 5)
+2026-12-15 12:06:28.556 DEBUG [http-nio-7007-exec-4] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -23,23 +23,7 @@
         and n1_0.data_elimina is null 
     order by
         n1_0.data_spedizione desc
-2026-11-20 08:43:42.409 INFO  [http-nio-7007-exec-7] i.w.n.rest.NotificationController - POST /api/v1/notifications - creating notification for username=testuser
-2026-11-20 08:43:42.411 DEBUG [http-nio-7007-exec-7] org.hibernate.SQL - 
-    select
-        nextval('notification_seq')
-2026-11-20 08:43:42.413 INFO  [http-nio-7007-exec-7] i.w.n.service.NotificationService - Notifica creata: id=22 username=testuser oggetto=Informazioni caricate stato=SPEDITO
-2026-11-20 08:43:42.413 DEBUG [http-nio-7007-exec-7] i.w.n.service.SseEmitterRegistry - Pushing notification to 2 emitter(s) for user: testuser
-2026-11-20 08:43:42.414 WARN  [http-nio-7007-exec-7] i.w.n.service.SseEmitterRegistry - Failed to send SSE to user testuser: ServletOutputStream failed to flush: java.io.IOException: Broken pipe
-2026-11-20 08:43:42.414 WARN  [http-nio-7007-exec-4] i.w.n.service.SseEmitterRegistry - SSE emitter error for user testuser: Broken pipe
-2026-11-20 08:43:42.416 DEBUG [http-nio-7007-exec-7] org.hibernate.SQL - 
-    insert 
-    into
-        notifications
-        (created_at, data_elimina, data_lettura, data_spedizione, description, oggetto, stato, tipo_obj, type_message, updated_at, user_id, username, id) 
-    values
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-2026-11-20 08:43:42.416 DEBUG [http-nio-7007-exec-4] i.w.n.service.SseEmitterRegistry - SSE emitter completed for user: testuser
-2026-11-20 08:43:59.258 DEBUG [http-nio-7007-exec-10] org.hibernate.SQL - 
+2026-12-15 12:06:28.761 DEBUG [http-nio-7007-exec-9] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -62,38 +46,9 @@
         and n1_0.data_elimina is null 
     order by
         n1_0.data_spedizione desc
-2026-11-20 08:44:01.992 DEBUG [http-nio-7007-exec-8] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:01.994 INFO  [http-nio-7007-exec-8] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=22 username=testuser
-2026-11-20 08:44:01.995 DEBUG [http-nio-7007-exec-8] org.hibernate.SQL - 
-    select
-        n1_0.id,
-        n1_0.created_at,
-        n1_0.data_elimina,
-        n1_0.data_lettura,
-        n1_0.data_spedizione,
-        n1_0.description,
-        n1_0.oggetto,
-        n1_0.stato,
-        n1_0.tipo_obj,
-        n1_0.type_message,
-        n1_0.updated_at,
-        n1_0.user_id,
-        n1_0.username 
-    from
-        notifications n1_0 
-    where
-        n1_0.id=?
-2026-11-20 08:44:21.781 DEBUG [http-nio-7007-exec-6] org.hibernate.SQL - 
+2026-12-15 12:06:50.565 INFO  [http-nio-7007-exec-2] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
+2026-12-15 12:06:50.566 INFO  [http-nio-7007-exec-2] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 6)
+2026-12-15 12:06:50.570 DEBUG [http-nio-7007-exec-2] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -116,19 +71,7 @@
         and n1_0.data_elimina is null 
     order by
         n1_0.data_spedizione desc
-2026-11-20 08:44:23.197 DEBUG [http-nio-7007-exec-5] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:23.198 INFO  [http-nio-7007-exec-5] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=15 username=testuser
-2026-11-20 08:44:23.199 DEBUG [http-nio-7007-exec-5] org.hibernate.SQL - 
+2026-12-15 12:06:50.577 DEBUG [http-nio-7007-exec-5] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -146,20 +89,50 @@
     from
         notifications n1_0 
     where
-        n1_0.id=?
-2026-11-20 08:44:23.984 DEBUG [http-nio-7007-exec-1] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:23.985 INFO  [http-nio-7007-exec-1] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=14 username=testuser
-2026-11-20 08:44:23.986 DEBUG [http-nio-7007-exec-1] org.hibernate.SQL - 
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:14:25.035 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-15 12:14:45.264 INFO  [main] i.w.n.WhodasNotificationServiceApplication - Starting WhodasNotificationServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
+2026-12-15 12:14:45.302 DEBUG [main] i.w.n.WhodasNotificationServiceApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-15 12:14:45.309 INFO  [main] i.w.n.WhodasNotificationServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 12:14:57.101 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15 12:14:57.378 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 196 ms. Found 1 JPA repository interface.
+2026-12-15 12:15:04.747 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7007 (http)
+2026-12-15 12:15:04.867 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 12:15:04.881 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-15 12:15:05.276 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 12:15:05.281 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 19313 ms
+2026-12-15 12:15:08.748 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-15 12:15:09.368 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-15 12:15:09.736 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-15 12:15:12.465 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15 12:15:12.788 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-15 12:15:14.609 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1425e531
+2026-12-15 12:15:14.628 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-15 12:15:14.961 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15 12:15:15.208 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15 12:15:22.084 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15 12:15:22.224 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 12:15:25.205 INFO  [main] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-15 12:15:40.195 INFO  [main] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15 12:15:40.691 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7007 (http) with context path '/'
+2026-12-15 12:15:40.770 INFO  [main] i.w.n.WhodasNotificationServiceApplication - Started WhodasNotificationServiceApplication in 60.104 seconds (process running for 61.983)
+2026-12-15 12:15:43.681 INFO  [http-nio-7007-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 12:15:43.681 INFO  [http-nio-7007-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-15 12:15:43.685 INFO  [http-nio-7007-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 4 ms
+2026-12-15 12:15:43.778 INFO  [http-nio-7007-exec-1] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
+2026-12-15 12:15:43.781 INFO  [http-nio-7007-exec-1] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 1)
+2026-12-15 12:15:43.916 DEBUG [http-nio-7007-exec-1] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -177,20 +150,14 @@
     from
         notifications n1_0 
     where
-        n1_0.id=?
-2026-11-20 08:44:24.547 DEBUG [http-nio-7007-exec-3] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:24.548 INFO  [http-nio-7007-exec-3] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=13 username=testuser
-2026-11-20 08:44:24.549 DEBUG [http-nio-7007-exec-3] org.hibernate.SQL - 
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:16:11.211 INFO  [http-nio-7007-exec-3] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
+2026-12-15 12:16:11.211 INFO  [http-nio-7007-exec-3] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 2)
+2026-12-15 12:16:11.216 DEBUG [http-nio-7007-exec-3] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -208,20 +175,12 @@
     from
         notifications n1_0 
     where
-        n1_0.id=?
-2026-11-20 08:44:25.031 DEBUG [http-nio-7007-exec-2] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:25.033 INFO  [http-nio-7007-exec-2] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=12 username=testuser
-2026-11-20 08:44:25.034 DEBUG [http-nio-7007-exec-2] org.hibernate.SQL - 
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:16:11.506 DEBUG [http-nio-7007-exec-4] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -239,20 +198,14 @@
     from
         notifications n1_0 
     where
-        n1_0.id=?
-2026-11-20 08:44:25.777 DEBUG [http-nio-7007-exec-4] org.hibernate.SQL - 
-    update
-        notifications n1_0 
-    set
-        data_elimina=?,
-        stato='CANCELLATO',
-        updated_at=? 
-    where
-        n1_0.id=? 
-        and n1_0.username=? 
-        and n1_0.data_elimina is null
-2026-11-20 08:44:25.779 INFO  [http-nio-7007-exec-4] i.w.n.service.NotificationService - Notifica eliminata logicamente: id=11 username=testuser
-2026-11-20 08:44:25.780 DEBUG [http-nio-7007-exec-4] org.hibernate.SQL - 
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:16:40.805 INFO  [http-nio-7007-exec-5] i.w.n.rest.NotificationController - SSE connection registered for user: whodas_user
+2026-12-15 12:16:40.806 INFO  [http-nio-7007-exec-5] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: whodas_user (total connected: 3)
+2026-12-15 12:16:40.807 DEBUG [http-nio-7007-exec-2] org.hibernate.SQL - 
     select
         n1_0.id,
         n1_0.created_at,
@@ -270,17 +223,127 @@
     from
         notifications n1_0 
     where
-        n1_0.id=?
-2026-11-20 08:44:48.495 INFO  [http-nio-7007-exec-7] i.w.n.rest.NotificationController - POST /api/v1/notifications - creating notification for username=testuser
-2026-11-20 08:44:48.497 DEBUG [http-nio-7007-exec-7] org.hibernate.SQL - 
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:16:40.810 DEBUG [http-nio-7007-exec-5] org.hibernate.SQL - 
     select
-        nextval('notification_seq')
-2026-11-20 08:44:48.498 INFO  [http-nio-7007-exec-7] i.w.n.service.NotificationService - Notifica creata: id=23 username=testuser oggetto=Informazioni caricate stato=SPEDITO
-2026-11-20 08:44:48.498 DEBUG [http-nio-7007-exec-7] i.w.n.service.SseEmitterRegistry - Pushing notification to 1 emitter(s) for user: testuser
-2026-11-20 08:44:48.500 DEBUG [http-nio-7007-exec-7] org.hibernate.SQL - 
-    insert 
-    into
-        notifications
-        (created_at, data_elimina, data_lettura, data_spedizione, description, oggetto, stato, tipo_obj, type_message, updated_at, user_id, username, id) 
-    values
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        n1_0.id,
+        n1_0.created_at,
+        n1_0.data_elimina,
+        n1_0.data_lettura,
+        n1_0.data_spedizione,
+        n1_0.description,
+        n1_0.oggetto,
+        n1_0.stato,
+        n1_0.tipo_obj,
+        n1_0.type_message,
+        n1_0.updated_at,
+        n1_0.user_id,
+        n1_0.username 
+    from
+        notifications n1_0 
+    where
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:19:19.414 INFO  [http-nio-7007-exec-7] i.w.n.rest.NotificationController - SSE connection registered for user: testuser
+2026-12-15 12:19:19.415 INFO  [http-nio-7007-exec-7] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: testuser (total connected: 4)
+2026-12-15 12:19:19.420 DEBUG [http-nio-7007-exec-7] org.hibernate.SQL - 
+    select
+        n1_0.id,
+        n1_0.created_at,
+        n1_0.data_elimina,
+        n1_0.data_lettura,
+        n1_0.data_spedizione,
+        n1_0.description,
+        n1_0.oggetto,
+        n1_0.stato,
+        n1_0.tipo_obj,
+        n1_0.type_message,
+        n1_0.updated_at,
+        n1_0.user_id,
+        n1_0.username 
+    from
+        notifications n1_0 
+    where
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:19:19.459 DEBUG [http-nio-7007-exec-8] org.hibernate.SQL - 
+    select
+        n1_0.id,
+        n1_0.created_at,
+        n1_0.data_elimina,
+        n1_0.data_lettura,
+        n1_0.data_spedizione,
+        n1_0.description,
+        n1_0.oggetto,
+        n1_0.stato,
+        n1_0.tipo_obj,
+        n1_0.type_message,
+        n1_0.updated_at,
+        n1_0.user_id,
+        n1_0.username 
+    from
+        notifications n1_0 
+    where
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:27:10.634 INFO  [http-nio-7007-exec-10] i.w.n.rest.NotificationController - SSE connection registered for user: gcerbone
+2026-12-15 12:27:10.635 INFO  [http-nio-7007-exec-10] i.w.n.service.SseEmitterRegistry - SSE emitter registered for user: gcerbone (total connected: 5)
+2026-12-15 12:27:10.641 DEBUG [http-nio-7007-exec-10] org.hibernate.SQL - 
+    select
+        n1_0.id,
+        n1_0.created_at,
+        n1_0.data_elimina,
+        n1_0.data_lettura,
+        n1_0.data_spedizione,
+        n1_0.description,
+        n1_0.oggetto,
+        n1_0.stato,
+        n1_0.tipo_obj,
+        n1_0.type_message,
+        n1_0.updated_at,
+        n1_0.user_id,
+        n1_0.username 
+    from
+        notifications n1_0 
+    where
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc
+2026-12-15 12:27:10.709 DEBUG [http-nio-7007-exec-1] org.hibernate.SQL - 
+    select
+        n1_0.id,
+        n1_0.created_at,
+        n1_0.data_elimina,
+        n1_0.data_lettura,
+        n1_0.data_spedizione,
+        n1_0.description,
+        n1_0.oggetto,
+        n1_0.stato,
+        n1_0.tipo_obj,
+        n1_0.type_message,
+        n1_0.updated_at,
+        n1_0.user_id,
+        n1_0.username 
+    from
+        notifications n1_0 
+    where
+        n1_0.username=? 
+        and n1_0.data_lettura is null 
+        and n1_0.data_elimina is null 
+    order by
+        n1_0.data_spedizione desc

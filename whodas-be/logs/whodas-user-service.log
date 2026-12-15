@@ -1,17 +1,50 @@
-2026-11-20 02:19:33.769 INFO  [http-nio-7008-exec-3] o.a.coyote.http11.Http11Processor - Error parsing HTTP request header
- Note: further occurrences of HTTP request parsing errors will be logged at DEBUG level.
-java.lang.IllegalArgumentException: Invalid character found in method name [0x160x030x010x00{0x010x000x00w0x030x03#0xdeT>eJ0xcc0xce0x170x09>0x94FveW0xa1b0xca0x110x8aLO[%`0xbc0xdb%*0xf60xb50x000x000x1a0xc0/0xc0+0xc00x110xc00x070xc00x130xc00x090xc00x140xc00x0a0x000x050x00/0x0050xc00x120x000x0a0x010x000x0040x000x050x000x050x010x000x000x000x000x000x0a0x000x080x000x060x000x170x000x180x000x190x000x0b0x000x020x010x000x000x0d0x000x100x000x0e0x040x010x040x030x020x010x020x030x040x010x050x010x060x010xff0x010x000x010x00...]. HTTP method names must be tokens
-	at org.apache.coyote.http11.Http11InputBuffer.parseRequestLine(Http11InputBuffer.java:406)
-	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:270)
-	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
-	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905)
-	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741)
-	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190)
-	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
-	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
-	at java.base/java.lang.Thread.run(Unknown Source)
-2026-11-20 08:43:53.881 DEBUG [http-nio-7008-exec-7] org.hibernate.SQL - 
+2026-12-15 10:59:05.583 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-15 10:59:05.591 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-15 10:59:05.604 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 10:59:05.609 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-15 10:59:05.615 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-15 10:59:21.895 INFO  [main] i.w.u.UserServiceApplication - Starting UserServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
+2026-12-15 10:59:21.916 DEBUG [main] i.w.u.UserServiceApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-15 10:59:21.918 INFO  [main] i.w.u.UserServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 10:59:26.397 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15 10:59:26.680 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 242 ms. Found 2 JPA repository interfaces.
+2026-12-15 10:59:29.976 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7008 (http)
+2026-12-15 10:59:30.073 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 10:59:30.074 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-15 10:59:30.290 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 10:59:30.292 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 8144 ms
+2026-12-15 10:59:31.198 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-15 10:59:31.706 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-15 10:59:31.923 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-15 10:59:33.346 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15 10:59:33.483 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-15 10:59:34.458 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@669c2b07
+2026-12-15 10:59:34.463 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-15 10:59:34.624 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15 10:59:34.704 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15 10:59:37.827 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15 10:59:37.989 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 10:59:41.317 WARN  [main] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-15 10:59:41.430 WARN  [main] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 800f89b4-03f2-4a3d-9883-8925b070f55c
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-15 10:59:41.467 INFO  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-15 10:59:43.726 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7008 (http) with context path '/'
+2026-12-15 10:59:43.761 INFO  [main] i.w.u.UserServiceApplication - Started UserServiceApplication in 24.218 seconds (process running for 26.247)
+2026-12-15 12:06:27.387 INFO  [http-nio-7008-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 12:06:27.388 INFO  [http-nio-7008-exec-2] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-15 12:06:27.391 INFO  [http-nio-7008-exec-2] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-12-15 12:06:27.705 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
     select
         ru1_0.id,
         ru1_0.address,
@@ -21,15 +54,1228 @@ java.lang.IllegalArgumentException: Invalid character found in method name [0x16
         ru1_0.email,
         ru1_0.first_name,
         ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
         ru1_0.keycloak_user_id,
         ru1_0.last_name,
         ru1_0.ldap_uid,
         ru1_0.modified_at,
         ru1_0.password_hash,
+        ru1_0.password_temporary,
         ru1_0.phone,
         ru1_0.postal_code,
+        ru1_0.proxy_type,
         ru1_0.registered_at,
         ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:06:28.237 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:06:50.378 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:06:50.465 DEBUG [http-nio-7008-exec-1] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:16:10.962 DEBUG [http-nio-7008-exec-6] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:16:11.085 DEBUG [http-nio-7008-exec-7] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:16:40.584 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:16:40.677 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:17:41.153 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        ru1_0.id 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=? 
+    fetch
+        first ? rows only
+2026-12-15 12:17:41.159 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:17:41.185 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.username=? 
+        and not(prt1_0.used) 
+        and prt1_0.expiry_date>?
+2026-12-15 12:17:41.219 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    insert 
+    into
+        password_reset_tokens
+        (created_at, email, expiry_date, token, used, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-15 12:17:41.495 INFO  [http-nio-7008-exec-2] i.w.u.service.MailServerEmailService - Email inviata a giuseppe.cerbone@gmail.com tramite whodas-mailserver
+2026-12-15 12:17:41.496 INFO  [http-nio-7008-exec-2] i.w.u.service.TemplateEmailService - Email reset password (template) inviata a giuseppe.cerbone@gmail.com per account gcerbone
+2026-12-15 12:19:19.253 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:19:19.324 DEBUG [http-nio-7008-exec-1] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:19:20.590 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
         ru1_0.username 
     from
         registered_users ru1_0
+2026-12-15 12:19:56.137 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-15 12:19:56.142 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-15 12:19:56.152 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 12:19:56.156 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-15 12:19:56.166 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-15 12:19:59.348 INFO  [main] i.w.u.UserServiceApplication - Starting UserServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
+2026-12-15 12:19:59.352 DEBUG [main] i.w.u.UserServiceApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
+2026-12-15 12:19:59.353 INFO  [main] i.w.u.UserServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-15 12:20:01.113 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15 12:20:01.238 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 100 ms. Found 2 JPA repository interfaces.
+2026-12-15 12:20:02.389 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7008 (http)
+2026-12-15 12:20:02.417 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-15 12:20:02.417 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-15 12:20:02.480 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-15 12:20:02.481 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3028 ms
+2026-12-15 12:20:02.841 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-15 12:20:02.953 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-15 12:20:03.012 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-15 12:20:03.444 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15 12:20:03.495 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-15 12:20:03.892 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@768f4b42
+2026-12-15 12:20:03.895 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-15 12:20:03.954 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15 12:20:03.985 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15 12:20:05.494 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15 12:20:05.603 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15 12:20:07.013 WARN  [main] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-15 12:20:07.052 WARN  [main] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: 8b0201e3-46f3-4a7c-a04f-f0cb375c1e69
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-15 12:20:07.069 INFO  [main] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-15 12:20:08.332 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7008 (http) with context path '/'
+2026-12-15 12:20:08.353 INFO  [main] i.w.u.UserServiceApplication - Started UserServiceApplication in 10.196 seconds (process running for 11.253)
+2026-12-15 12:27:07.274 INFO  [http-nio-7008-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-15 12:27:07.275 INFO  [http-nio-7008-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-15 12:27:07.278 INFO  [http-nio-7008-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-15 12:27:07.559 DEBUG [http-nio-7008-exec-1] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:27:08.030 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:27:48.851 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        ru1_0.id 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=? 
+    fetch
+        first ? rows only
+2026-12-15 12:27:48.858 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:27:48.885 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.username=? 
+        and not(prt1_0.used) 
+        and prt1_0.expiry_date>?
+2026-12-15 12:27:48.924 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    insert 
+    into
+        password_reset_tokens
+        (created_at, email, expiry_date, token, used, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-15 12:27:48.947 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    delete 
+    from
+        password_reset_tokens 
+    where
+        id=?
+2026-12-15 12:27:49.206 INFO  [http-nio-7008-exec-3] i.w.u.service.MailServerEmailService - Email inviata a giuseppe.cerbone@gmail.com tramite whodas-mailserver
+2026-12-15 12:27:49.207 INFO  [http-nio-7008-exec-3] i.w.u.service.TemplateEmailService - Email reset password (template) inviata a giuseppe.cerbone@gmail.com per account gcerbone
+2026-12-15 12:27:59.044 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:27:59.050 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:27:59.223 INFO  [http-nio-7008-exec-4] i.w.userservice.client.LdapClient - Password LDAP aggiornata per username 'gcerbone'
+2026-12-15 12:27:59.225 INFO  [http-nio-7008-exec-4] i.w.u.service.PasswordResetService - Password temporanea generata per utente: gcerbone
+2026-12-15 12:27:59.233 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    update
+        password_reset_tokens 
+    set
+        created_at=?,
+        email=?,
+        expiry_date=?,
+        token=?,
+        used=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:27:59.238 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    update
+        registered_users 
+    set
+        address=?,
+        birth_date=?,
+        city=?,
+        comune=?,
+        email=?,
+        first_name=?,
+        fiscal_code=?,
+        interviewer_type=?,
+        keycloak_user_id=?,
+        last_name=?,
+        ldap_uid=?,
+        modified_at=?,
+        password_hash=?,
+        password_temporary=?,
+        phone=?,
+        postal_code=?,
+        proxy_type=?,
+        registered_at=?,
+        status=?,
+        user_type=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:27:59.257 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:29:24.526 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:29:24.526 DEBUG [http-nio-7008-exec-9] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:29:38.771 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        ru1_0.id 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=? 
+    fetch
+        first ? rows only
+2026-12-15 12:29:38.775 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:29:38.780 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.username=? 
+        and not(prt1_0.used) 
+        and prt1_0.expiry_date>?
+2026-12-15 12:29:38.782 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    insert 
+    into
+        password_reset_tokens
+        (created_at, email, expiry_date, token, used, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-15 12:29:38.877 INFO  [http-nio-7008-exec-10] i.w.u.service.MailServerEmailService - Email inviata a giuseppe.cerbone@gmail.com tramite whodas-mailserver
+2026-12-15 12:29:38.878 INFO  [http-nio-7008-exec-10] i.w.u.service.TemplateEmailService - Email reset password (template) inviata a giuseppe.cerbone@gmail.com per account gcerbone
+2026-12-15 12:29:48.496 DEBUG [http-nio-7008-exec-1] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:29:48.503 DEBUG [http-nio-7008-exec-1] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:29:48.503 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:29:48.508 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:29:48.623 INFO  [http-nio-7008-exec-2] i.w.userservice.client.LdapClient - Password LDAP aggiornata per username 'gcerbone'
+2026-12-15 12:29:48.625 INFO  [http-nio-7008-exec-2] i.w.u.service.PasswordResetService - Password temporanea generata per utente: gcerbone
+2026-12-15 12:29:48.626 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    update
+        password_reset_tokens 
+    set
+        created_at=?,
+        email=?,
+        expiry_date=?,
+        token=?,
+        used=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:29:48.630 DEBUG [http-nio-7008-exec-2] org.hibernate.SQL - 
+    update
+        registered_users 
+    set
+        address=?,
+        birth_date=?,
+        city=?,
+        comune=?,
+        email=?,
+        first_name=?,
+        fiscal_code=?,
+        interviewer_type=?,
+        keycloak_user_id=?,
+        last_name=?,
+        ldap_uid=?,
+        modified_at=?,
+        password_hash=?,
+        password_temporary=?,
+        phone=?,
+        postal_code=?,
+        proxy_type=?,
+        registered_at=?,
+        status=?,
+        user_type=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:30:30.404 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        ru1_0.id 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.email=? 
+    fetch
+        first ? rows only
+2026-12-15 12:30:30.410 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.email=?
+2026-12-15 12:30:30.416 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.username=? 
+        and not(prt1_0.used) 
+        and prt1_0.expiry_date>?
+2026-12-15 12:30:30.419 DEBUG [http-nio-7008-exec-3] org.hibernate.SQL - 
+    insert 
+    into
+        password_reset_tokens
+        (created_at, email, expiry_date, token, used, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-15 12:30:30.510 INFO  [http-nio-7008-exec-3] i.w.u.service.MailServerEmailService - Email inviata a giuseppe.cerbone@gmail.com tramite whodas-mailserver
+2026-12-15 12:30:30.510 INFO  [http-nio-7008-exec-3] i.w.u.service.TemplateEmailService - Email reset password (template) inviata a giuseppe.cerbone@gmail.com per account gcerbone
+2026-12-15 12:30:40.320 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:30:40.326 DEBUG [http-nio-7008-exec-4] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:30:40.327 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:30:40.331 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:30:40.444 INFO  [http-nio-7008-exec-5] i.w.userservice.client.LdapClient - Password LDAP aggiornata per username 'gcerbone'
+2026-12-15 12:30:40.445 INFO  [http-nio-7008-exec-5] i.w.u.service.PasswordResetService - Password temporanea generata per utente: gcerbone
+2026-12-15 12:30:40.446 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    update
+        password_reset_tokens 
+    set
+        created_at=?,
+        email=?,
+        expiry_date=?,
+        token=?,
+        used=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:30:40.449 DEBUG [http-nio-7008-exec-5] org.hibernate.SQL - 
+    update
+        registered_users 
+    set
+        address=?,
+        birth_date=?,
+        city=?,
+        comune=?,
+        email=?,
+        first_name=?,
+        fiscal_code=?,
+        interviewer_type=?,
+        keycloak_user_id=?,
+        last_name=?,
+        ldap_uid=?,
+        modified_at=?,
+        password_hash=?,
+        password_temporary=?,
+        phone=?,
+        postal_code=?,
+        proxy_type=?,
+        registered_at=?,
+        status=?,
+        user_type=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:30:44.935 DEBUG [http-nio-7008-exec-7] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:30:44.935 DEBUG [http-nio-7008-exec-6] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:30:56.613 DEBUG [http-nio-7008-exec-9] org.hibernate.SQL - 
+    select
+        ru1_0.id 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.email=? 
+    fetch
+        first ? rows only
+2026-12-15 12:30:56.618 DEBUG [http-nio-7008-exec-9] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.email=?
+2026-12-15 12:30:56.622 DEBUG [http-nio-7008-exec-9] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.username=? 
+        and not(prt1_0.used) 
+        and prt1_0.expiry_date>?
+2026-12-15 12:30:56.625 DEBUG [http-nio-7008-exec-9] org.hibernate.SQL - 
+    insert 
+    into
+        password_reset_tokens
+        (created_at, email, expiry_date, token, used, username) 
+    values
+        (?, ?, ?, ?, ?, ?)
+2026-12-15 12:30:56.706 INFO  [http-nio-7008-exec-9] i.w.u.service.MailServerEmailService - Email inviata a giuseppe.cerbone@gmail.com tramite whodas-mailserver
+2026-12-15 12:30:56.706 INFO  [http-nio-7008-exec-9] i.w.u.service.TemplateEmailService - Email reset password (template) inviata a giuseppe.cerbone@gmail.com per account gcerbone
+2026-12-15 12:31:04.370 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:31:04.370 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    select
+        prt1_0.id,
+        prt1_0.created_at,
+        prt1_0.email,
+        prt1_0.expiry_date,
+        prt1_0.token,
+        prt1_0.used,
+        prt1_0.username 
+    from
+        password_reset_tokens prt1_0 
+    where
+        prt1_0.token=?
+2026-12-15 12:31:04.374 DEBUG [http-nio-7008-exec-10] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:31:04.375 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    select
+        ru1_0.id,
+        ru1_0.address,
+        ru1_0.birth_date,
+        ru1_0.city,
+        ru1_0.comune,
+        ru1_0.email,
+        ru1_0.first_name,
+        ru1_0.fiscal_code,
+        ru1_0.interviewer_type,
+        ru1_0.keycloak_user_id,
+        ru1_0.last_name,
+        ru1_0.ldap_uid,
+        ru1_0.modified_at,
+        ru1_0.password_hash,
+        ru1_0.password_temporary,
+        ru1_0.phone,
+        ru1_0.postal_code,
+        ru1_0.proxy_type,
+        ru1_0.registered_at,
+        ru1_0.status,
+        ru1_0.user_type,
+        ru1_0.username 
+    from
+        registered_users ru1_0 
+    where
+        ru1_0.username=?
+2026-12-15 12:31:04.488 INFO  [http-nio-7008-exec-8] i.w.userservice.client.LdapClient - Password LDAP aggiornata per username 'gcerbone'
+2026-12-15 12:31:04.490 INFO  [http-nio-7008-exec-8] i.w.u.service.PasswordResetService - Password temporanea generata per utente: gcerbone
+2026-12-15 12:31:04.491 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    update
+        password_reset_tokens 
+    set
+        created_at=?,
+        email=?,
+        expiry_date=?,
+        token=?,
+        used=?,
+        username=? 
+    where
+        id=?
+2026-12-15 12:31:04.494 DEBUG [http-nio-7008-exec-8] org.hibernate.SQL - 
+    update
+        registered_users 
+    set
+        address=?,
+        birth_date=?,
+        city=?,
+        comune=?,
+        email=?,
+        first_name=?,
+        fiscal_code=?,
+        interviewer_type=?,
+        keycloak_user_id=?,
+        last_name=?,
+        ldap_uid=?,
+        modified_at=?,
+        password_hash=?,
+        password_temporary=?,
+        phone=?,
+        postal_code=?,
+        proxy_type=?,
+        registered_at=?,
+        status=?,
+        user_type=?,
+        username=? 
+    where
+        id=?

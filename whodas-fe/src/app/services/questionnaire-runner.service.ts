@@ -8,6 +8,17 @@ export interface QuestionnaireItem {
   text: string;
   order: number;
   conditional?: boolean;
+  // 12-item mapping
+  shortCode?: string; // S1-S12 for 12-item version
+}
+
+export interface QuestionnaireVersion {
+  id: string;
+  name: string;
+  description: string;
+  itemCount: number; // 12 or 36
+  mode: 'interviewer' | 'self' | 'proxy';
+  domains: QuestionnaireDomain[];
 }
 
 export interface QuestionnaireDomain {
@@ -47,6 +58,7 @@ export interface QuestionnaireState {
   responses: Map<string, number>; // itemCode -> score
   patientId: number;
   startedAt: Date;
+  version?: QuestionnaireVersion;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -126,6 +138,119 @@ export class QuestionnaireRunnerService {
     }
   ];
 
+  // 12-item versions (from WHODAS 2.0 official 12-item questionnaires)
+  // Mapping: S1=D2.1, S2=D5.1, S3=D1.4, S4=D6.1, S5=D6.5, S6=D1.1, S7=D2.5, S8=D3.1, S9=D3.2, S10=D4.1, S11=D4.2, S12=D5.5
+  private readonly twelveItemDomains: QuestionnaireDomain[] = [
+    {
+      code: 'D1',
+      label: 'Comprendere e comunicare',
+      items: [
+        { code: 'D1.1', domain: 'D1', domainLabel: 'Comprendere e comunicare', text: 'Concentrarsi nel fare qualcosa per 10 minuti?', order: 6, shortCode: 'S6' },
+        { code: 'D1.4', domain: 'D1', domainLabel: 'Comprendere e comunicare', text: 'Imparare a fare cose nuove, come, per esempio, raggiungere un posto nuovo?', order: 3, shortCode: 'S3' },
+      ]
+    },
+    {
+      code: 'D2',
+      label: 'Mobilità',
+      items: [
+        { code: 'D2.1', domain: 'D2', domainLabel: 'Mobilità', text: 'Stare in piedi a lungo, come per 30 minuti?', order: 1, shortCode: 'S1' },
+        { code: 'D2.5', domain: 'D2', domainLabel: 'Mobilità', text: 'Camminare per una lunga distanza, come per un chilometro?', order: 7, shortCode: 'S7' },
+      ]
+    },
+    {
+      code: 'D3',
+      label: 'Cura di Sé',
+      items: [
+        { code: 'D3.1', domain: 'D3', domainLabel: 'Cura di Sé', text: 'Lavarsi tutto il corpo?', order: 8, shortCode: 'S8' },
+        { code: 'D3.2', domain: 'D3', domainLabel: 'Cura di Sé', text: 'Vestirsi?', order: 9, shortCode: 'S9' },
+      ]
+    },
+    {
+      code: 'D4',
+      label: 'Relazionarsi con le persone',
+      items: [
+        { code: 'D4.1', domain: 'D4', domainLabel: 'Relazionarsi con le persone', text: 'Interagire con le persone che non conosce?', order: 10, shortCode: 'S10' },
+        { code: 'D4.2', domain: 'D4', domainLabel: 'Relazionarsi con le persone', text: "Mantenere un'amicizia?", order: 11, shortCode: 'S11' },
+      ]
+    },
+    {
+      code: 'D5',
+      label: 'Attività della vita quotidiana',
+      items: [
+        { code: 'D5.1', domain: 'D5', domainLabel: 'Attività della vita quotidiana', text: 'Prendersi cura della casa e della famiglia per quanto è di sua responsabilità?', order: 2, shortCode: 'S2' },
+        { code: 'D5.5', domain: 'D5', domainLabel: 'Attività della vita quotidiana (lavoro/scuola)', text: 'Svolgere le sue attività lavorative/scolastiche quotidiane?', order: 12, shortCode: 'S12', conditional: true },
+      ]
+    },
+    {
+      code: 'D6',
+      label: 'Partecipazione alla vita sociale',
+      items: [
+        { code: 'D6.1', domain: 'D6', domainLabel: 'Partecipazione alla vita sociale', text: 'Quanta difficoltà ha avuto nel partecipare ad attività comunitarie (per esempio, feste, attività religiose, o di altro tipo) come chiunque altro?', order: 4, shortCode: 'S4' },
+        { code: 'D6.5', domain: 'D6', domainLabel: 'Partecipazione alla vita sociale', text: 'Quanto è stato coinvolto emotivamente dalle sue condizioni di salute?', order: 5, shortCode: 'S5' },
+      ]
+    }
+  ];
+
+  // Questionnaire versions available
+  private readonly versions: QuestionnaireVersion[] = [
+    {
+      id: '36-interviewer',
+      name: 'WHODAS 2.0 - 36 item (Intervistatore)',
+      description: 'Versione completa a 36 item somministrata da un intervistatore',
+      itemCount: 36,
+      mode: 'interviewer',
+      domains: this.domains
+    },
+    {
+      id: '36-self',
+      name: 'WHODAS 2.0 - 36 item (Autosomministrata)',
+      description: 'Versione completa a 36 item autosomministrata',
+      itemCount: 36,
+      mode: 'self',
+      domains: this.domains
+    },
+    {
+      id: '36-proxy',
+      name: 'WHODAS 2.0 - 36 item (Proxy)',
+      description: 'Versione completa a 36 item somministrata a un proxy (familiare/caregiver)',
+      itemCount: 36,
+      mode: 'proxy',
+      domains: this.domains
+    },
+    {
+      id: '12-interviewer',
+      name: 'WHODAS 2.0 - 12 item (Intervistatore)',
+      description: 'Versione breve a 12 item somministrata da un intervistatore (include dati anagrafici e preambolo)',
+      itemCount: 12,
+      mode: 'interviewer',
+      domains: this.twelveItemDomains
+    },
+    {
+      id: '12-self',
+      name: 'WHODAS 2.0 - 12 item (Autosomministrata)',
+      description: 'Versione breve a 12 item autosomministrata (solo domande principali)',
+      itemCount: 12,
+      mode: 'self',
+      domains: this.twelveItemDomains
+    },
+    {
+      id: '12-proxy',
+      name: 'WHODAS 2.0 - 12 item (Proxy)',
+      description: 'Versione breve a 12 item somministrata a un proxy (familiare/caregiver)',
+      itemCount: 12,
+      mode: 'proxy',
+      domains: this.twelveItemDomains
+    },
+    {
+      id: '12+24-interviewer',
+      name: 'WHODAS 2.0 - 12+24 item (Intervistatore)',
+      description: 'Versione estesa 12+24 item somministrata da un intervistatore (include domande aggiuntive su funzionamento)',
+      itemCount: 36,
+      mode: 'interviewer',
+      domains: this.domains
+    }
+  ];
+
   private readonly scaleLabels = [
     { value: 1, label: 'Nessuna', short: 'Nessuna', class: 'bg-success' },
     { value: 2, label: 'Poca', short: 'Poca', class: 'bg-info' },
@@ -135,14 +260,51 @@ export class QuestionnaireRunnerService {
   ];
 
   private stateSubject = new BehaviorSubject<QuestionnaireState | null>(null);
-  private readonly allItems: QuestionnaireItem[] = this.domains.flatMap(d => d.items);
+  private currentVersion: QuestionnaireVersion | null = null;
+  private worksOrStudiesValue = false;
+
+  // Getters that use current version or default to 36-item
+  private get currentDomains(): QuestionnaireDomain[] {
+    return this.currentVersion?.domains || this.domains;
+  }
+
+  private get currentAllItems(): QuestionnaireItem[] {
+    return this.currentDomains.flatMap(d => d.items);
+  }
+
+  private get filteredItems(): QuestionnaireItem[] {
+    return this.currentAllItems.filter(item => !item.conditional || this.worksOrStudiesValue);
+  }
+
+  getVersions(): QuestionnaireVersion[] {
+    return this.versions;
+  }
+
+  getVersionById(id: string): QuestionnaireVersion | undefined {
+    return this.versions.find(v => v.id === id);
+  }
+
+  setVersion(versionId: string): void {
+    const version = this.getVersionById(versionId);
+    if (version) {
+      this.currentVersion = version;
+    }
+  }
+
+  getCurrentVersion(): QuestionnaireVersion | null {
+    return this.currentVersion;
+  }
 
   getDomains(): QuestionnaireDomain[] {
-    return this.domains;
+    return this.currentDomains;
   }
 
   getAllItems(): QuestionnaireItem[] {
-    return this.allItems;
+    return this.filteredItems;
+  }
+
+  getFilteredItems(): QuestionnaireItem[] {
+    return this.filteredItems;
   }
 
   getScaleLabels() {
@@ -150,20 +312,24 @@ export class QuestionnaireRunnerService {
   }
 
   getItemByCode(code: string): QuestionnaireItem | undefined {
-    return this.allItems.find(i => i.code === code);
+    return this.currentAllItems.find(i => i.code === code);
   }
 
   getItemsByDomain(domainCode: string): QuestionnaireItem[] {
-    const domain = this.domains.find(d => d.code === domainCode);
+    const domain = this.currentDomains.find(d => d.code === domainCode);
     return domain ? domain.items : [];
   }
 
-  initializeQuestionnaire(patientId: number): QuestionnaireState {
+  initializeQuestionnaire(patientId: number, versionId?: string): QuestionnaireState {
+    if (versionId) {
+      this.setVersion(versionId);
+    }
     const state: QuestionnaireState = {
       currentItemIndex: 0,
       responses: new Map(),
       patientId,
-      startedAt: new Date()
+      startedAt: new Date(),
+      version: this.currentVersion || undefined
     };
     this.stateSubject.next(state);
     return state;
@@ -191,7 +357,7 @@ export class QuestionnaireRunnerService {
 
   goToItem(index: number): void {
     const state = this.stateSubject.value;
-    if (state && index >= 0 && index < this.allItems.length) {
+    if (state && index >= 0 && index < this.filteredItems.length) {
       state.currentItemIndex = index;
       this.stateSubject.next({ ...state });
     }
@@ -199,7 +365,7 @@ export class QuestionnaireRunnerService {
 
   nextItem(): boolean {
     const state = this.stateSubject.value;
-    if (state && state.currentItemIndex < this.allItems.length - 1) {
+    if (state && state.currentItemIndex < this.filteredItems.length - 1) {
       state.currentItemIndex++;
       this.stateSubject.next({ ...state });
       return true;
@@ -220,16 +386,16 @@ export class QuestionnaireRunnerService {
   getCurrentItem(): QuestionnaireItem | null {
     const state = this.stateSubject.value;
     if (!state) return null;
-    return this.allItems[state.currentItemIndex] || null;
+    return this.filteredItems[state.currentItemIndex] || null;
   }
 
   getProgress(): { current: number; total: number; percent: number } {
     const state = this.stateSubject.value;
-    if (!state) return { current: 0, total: this.allItems.length, percent: 0 };
+    if (!state) return { current: 0, total: this.filteredItems.length, percent: 0 };
     return {
       current: state.currentItemIndex + 1,
-      total: this.allItems.length,
-      percent: Math.round(((state.currentItemIndex + 1) / this.allItems.length) * 100)
+      total: this.currentAllItems.length,
+      percent: Math.round(((state.currentItemIndex + 1) / this.currentAllItems.length) * 100)
     };
   }
 
@@ -251,7 +417,7 @@ export class QuestionnaireRunnerService {
       const state = this.stateSubject.value;
       worksOrStudies = state?.responses.has('worksOrStudies') || false;
     }
-    return this.allItems.filter(item => 
+    return this.currentAllItems.filter(item => 
       !item.conditional || worksOrStudies
     );
   }
@@ -266,7 +432,9 @@ export class QuestionnaireRunnerService {
       score: state.responses.get(item.code) || 0
     })).filter(r => r.score > 0);
 
-    const domainScores: DomainScore[] = this.domains.map(domain => {
+    // Use version-specific domains for scoring
+    const domainsToUse = this.currentVersion?.domains || this.domains;
+    const domainScores: DomainScore[] = domainsToUse.map(domain => {
       const domainItems = domain.items.filter(item => 
         !item.conditional || worksOrStudies
       );
@@ -313,9 +481,12 @@ export class QuestionnaireRunnerService {
     const overallSimpleScore = totalRawScore;
     const overallPercentDisability = overallComplexScore;
 
+    // Version string for backend
+    const versionString = this.currentVersion?.id || 'WHODAS-2.0-36';
+
     return {
       patientId: state.patientId,
-      version: 'WHODAS-2.0-36',
+      version: versionString,
       responses,
       domainScores,
       overallSimpleScore,
@@ -326,9 +497,12 @@ export class QuestionnaireRunnerService {
 
   reset(): void {
     this.stateSubject.next(null);
+    this.worksOrStudiesValue = false;
+    // Don't reset currentVersion - keep it for subsequent questionnaires
   }
 
   setWorksOrStudies(value: boolean): void {
+    this.worksOrStudiesValue = value;
     const state = this.stateSubject.value;
     if (state) {
       if (value) {
@@ -340,8 +514,20 @@ export class QuestionnaireRunnerService {
     }
   }
 
+  getWorksOrStudiesValue(): boolean {
+    return this.worksOrStudiesValue;
+  }
+
   getWorksOrStudies(): boolean {
     const state = this.stateSubject.value;
     return state?.responses.has('worksOrStudies') || false;
+  }
+
+  setState(state: Partial<QuestionnaireState>): void {
+    const currentState = this.stateSubject.value;
+    if (currentState) {
+      const newState: QuestionnaireState = { ...currentState, ...state };
+      this.stateSubject.next(newState);
+    }
   }
 }

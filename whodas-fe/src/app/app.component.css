@@ -16,7 +16,7 @@
   z-index: 1050;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow-y: visible;
 }
 
 .sidebar-brand {
@@ -24,10 +24,6 @@
   text-decoration: none;
   font-size: 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.sidebar-brand:hover {
-  background: rgba(255, 255, 255, 0.05);
 }
 
 .sidebar .nav-link {
@@ -79,3 +75,33 @@ footer.login-page {
   margin-left: 0;
   margin-top: 0;
 }
+
+/* ---------- Badge utente cliccabile ---------- */
+.user-badge {
+  cursor: pointer;
+  user-select: none;
+}
+
+.user-badge:hover {
+  color: #fff !important;
+  text-decoration: underline;
+}
+
+/* ---------- Badge tipo utente ---------- */
+.user-type-badge {
+  background-color: #6c757d;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 1.5rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.footer-mail-link {
+  color: #ffd9b3;
+}
+

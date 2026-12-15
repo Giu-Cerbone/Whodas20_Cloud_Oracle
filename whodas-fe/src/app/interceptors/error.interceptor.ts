@@ -19,6 +19,10 @@ export class ErrorInterceptor implements HttpInterceptor {
           // Gli errori della registrazione sono gestiti esplicitamente dal componente
           return throwError(() => error);
         }
+        if (req.url.includes('/assessments/') || req.url.includes('/patients/')) {
+          // Gli errori di ricerca assessment/paziente sono gestiti esplicitamente dal componente (es. certificate-management)
+          return throwError(() => error);
+        }
         if (error.status === 404) {
           this.errorModalService.showError('Risorsa non trovata', 'NOT_FOUND', 404);
         } else if (error.status === 400) {

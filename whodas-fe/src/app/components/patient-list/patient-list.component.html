@@ -1,8 +1,8 @@
 <div class="container-fluid py-4">
   <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
-    <h2 class="mb-0"><i class="fas fa-users me-2 text-primary"></i>Gestione Pazienti</h2>
+    <h2 class="mb-0"><i class="fas fa-users me-2 text-primary"></i>Gestione {{ getPatientLabelPlural() }}</h2>
     <button class="btn btn-primary" type="button" (click)="onNewPatient()">
-      <i class="fas fa-plus me-2"></i> Nuovo Paziente
+      <i class="fas fa-plus me-2"></i> Nuovo {{ getPatientLabel() }}
     </button>
   </div>
 
@@ -10,22 +10,25 @@
   <div class="card shadow-sm mb-4">
     <div class="card-body">
       <div class="row g-3 align-items-end">
-        <div class="col-md-4">
+        <div class="col-md-2">
           <label class="form-label small fw-bold">Nome</label>
           <input type="text" class="form-control" placeholder="Cerca per nome..." [(ngModel)]="searchFirstName" (input)="onSearch()">
         </div>
-        <div class="col-md-4">
+        <div class="col-md-2">
           <label class="form-label small fw-bold">Cognome</label>
           <input type="text" class="form-control" placeholder="Cerca per cognome..." [(ngModel)]="searchLastName" (input)="onSearch()">
         </div>
-        <div class="col-md-3">
-          <label class="form-label small fw-bold">Risultati per pagina</label>
+         <div class="col-md-3">
+           <label class="form-label small fw-bold">Codice Fiscale</label>
+           <input type="text" class="form-control" placeholder="Cerca per codice fiscale..." [(ngModel)]="searchFiscalCode" (input)="onSearch()">
+         </div>
+         <div class="col-md-3">
           <select class="form-select" [(ngModel)]="pageSize" (change)="onPageSizeChange()">
             <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
           </select>
         </div>
-        <div class="col-md-1">
-          <button class="btn btn-outline-secondary w-100" type="button" (click)="clearFilters()" title="Pulisci filtri">
+        <div class="col-md-2">
+          <button class="btn btn-outline-secondary w-100" type="button" (click)="clearFilters()" data-tooltip="Pulisci filtri">
             <i class="fas fa-eraser"></i>
           </button>
         </div>
@@ -41,7 +44,7 @@
           <div class="spinner-border text-primary" role="status">
             <span class="visually-hidden">Caricamento...</span>
           </div>
-          <p class="mt-2 text-muted">Caricamento pazienti...</p>
+          <p class="mt-2 text-muted">Caricamento {{ getPatientLabelPlural().toLowerCase() }}...</p>
         </div>
       } @else {
         <div class="table-responsive">
@@ -80,10 +83,10 @@
                   <td>{{ patient.gender || '-' }}</td>
                   <td class="text-center">
                     <div class="btn-group btn-group-sm" role="group">
-                      <button class="btn btn-outline-primary" type="button" (click)="onEdit(patient)" title="Modifica" aria-label="Modifica">
+                      <button class="btn btn-outline-primary" type="button" (click)="onEdit(patient)" data-tooltip="Modifica" aria-label="Modifica">
                         <i class="fas fa-edit"></i>
                       </button>
-                      <button class="btn btn-outline-danger" type="button" (click)="onDelete(patient)" title="Elimina" aria-label="Elimina">
+                      <button class="btn btn-outline-danger" type="button" (click)="onDelete(patient)" data-tooltip="Elimina" aria-label="Elimina">
                         <i class="fas fa-trash"></i>
                       </button>
                     </div>
@@ -93,7 +96,7 @@
                 <tr>
                   <td colspan="7" class="text-center py-4 text-muted">
                     <i class="fas fa-search fa-2x mb-2 d-block opacity-50"></i>
-                    Nessun paziente trovato
+                    Nessun {{ getPatientLabel() }} trovato
                   </td>
                 </tr>
               }
@@ -103,10 +106,10 @@
 
         <!-- Pagination -->
         @if (totalPages > 1) {
-          <nav class="px-3 py-2 border-top" aria-label="Paginazione pazienti">
+          <nav class="px-3 py-2 border-top" aria-label="Paginazione {{ getPatientLabelPlural().toLowerCase() }}">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
               <div class="small text-muted">
-                Mostrando {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage * pageSize, totalItems) }} di {{ totalItems }} pazienti
+                Mostrando {{ (currentPage - 1) * pageSize + 1 }} - {{ Math.min(currentPage * pageSize, totalItems) }} di {{ totalItems }} {{ getPatientLabelPlural().toLowerCase() }}
               </div>
               <ul class="pagination pagination-sm mb-0">
                 <li class="page-item" [class.disabled]="currentPage === 1">

@@ -10,6 +10,9 @@ export interface AuthUser {
   lastName: string | null;
   email: string | null;
   roles: string[];
+  userType?: string;
+  interviewerType?: string;
+  proxyType?: string;
 }
 
 @Injectable({
@@ -19,12 +22,15 @@ export class AuthService {
   private apiUrl = 'api/v1/auth';
   private tokenKey = 'auth_token';
   private userKey = 'auth_user';
-  private usernameKey = 'auth_username';
-  private currentUserSubject = new BehaviorSubject<AuthUser | null>(null);
+  private usernameKey = 'auth_username';  private currentUserSubject = new BehaviorSubject<AuthUser | null>(null);
 
   currentUser$: Observable<AuthUser | null> = this.currentUserSubject.asObservable();
   currentUserName$: Observable<string> = this.currentUser$.pipe(
-    map(user => user?.firstName || '')
+    map(user => {
+      if (!user) return '';
+      const parts = [user.firstName, user.lastName].filter(Boolean);
+      return parts.join(' ') || user.username || '';
+    })
   );
 
   constructor(private http: HttpClient, private router: Router) {
@@ -32,20 +38,20 @@ export class AuthService {
   }
 
   private loadUserFromStorage(): void {
-    const stored = localStorage.getItem(this.userKey);
+    const stored = sessionStorage.getItem(this.userKey);
     if (stored) {
       try {
         this.currentUserSubject.next(JSON.parse(stored) as AuthUser);
         return;
       } catch (e) {
-        localStorage.removeItem(this.userKey);
+        sessionStorage.removeItem(this.userKey);
       }
     }
-    const token = localStorage.getItem(this.tokenKey);
+    const token = sessionStorage.getItem(this.tokenKey);
     if (token && !this.isTokenExpired(token)) {
       const user = this.userFromToken(token);
       if (user) {
-        localStorage.setItem(this.userKey, JSON.stringify(user));
+        sessionStorage.setItem(this.userKey, JSON.stringify(user));
         this.currentUserSubject.next(user);
       }
     } else if (token) {
@@ -63,9 +69,9 @@ export class AuthService {
   }
 
   private clearAuthData(): void {
-    localStorage.removeItem(this.tokenKey);
-    localStorage.removeItem(this.userKey);
-    localStorage.removeItem(this.usernameKey);
+    sessionStorage.removeItem(this.tokenKey);
+    sessionStorage.removeItem(this.userKey);
+    sessionStorage.removeItem(this.usernameKey);
   }
 
   login(username: string, password: string): Observable<any> {
@@ -73,14 +79,18 @@ export class AuthService {
       tap(response => {
         const token = response?.token ?? response?.access_token;
         if (token) {
-          localStorage.setItem(this.tokenKey, token);
-          localStorage.setItem(this.usernameKey, username);
-          const user = this.userFromToken(token)
-            ?? this.userFromResponse(response.user, username);
-          if (user) {
-            localStorage.setItem(this.userKey, JSON.stringify(user));
-            this.currentUserSubject.next(user);
-          }
+          sessionStorage.setItem(this.tokenKey, token);
+          sessionStorage.setItem(this.usernameKey, username);
+          // Fetch full user profile from backend to get user_type, interviewer_type, proxy_type
+          this.http.get<any>(`api/v1/registration/me?username=${encodeURIComponent(username)}`).pipe(
+            tap(profile => {
+              const user = this.userFromResponse(profile, username);
+              if (user) {
+                sessionStorage.setItem(this.userKey, JSON.stringify(user));
+                this.currentUserSubject.next(user);
+              }
+            })
+          ).subscribe();
         }
       })
     );
@@ -96,7 +106,7 @@ export class AuthService {
     if (!token || this.isTokenExpired(token)) {
       return null;
     }
-    const username = localStorage.getItem(this.usernameKey)
+    const username = sessionStorage.getItem(this.usernameKey)
       ?? this.currentUserSubject.value?.username
       ?? '';
     return this.encodeBase64(`${username}:${token}`);
@@ -121,7 +131,7 @@ export class AuthService {
   }
 
   getToken(): string | null {
-    return localStorage.getItem(this.tokenKey);
+    return sessionStorage.getItem(this.tokenKey);
   }
 
   isLoggedIn(): boolean {
@@ -148,7 +158,10 @@ export class AuthService {
       firstName,
       lastName,
       email: user.email ?? null,
-      roles: user.roles ?? []
+      roles: user.roles ?? [],
+      userType: user.userType ?? null,
+      interviewerType: user.interviewerType ?? null,
+      proxyType: user.proxyType ?? null
     };
   }
 
@@ -171,7 +184,10 @@ export class AuthService {
       firstName,
       lastName,
       email: claims['email'] ?? null,
-      roles: claims['realm_access']?.roles ?? []
+      roles: claims['realm_access']?.roles ?? [],
+      userType: claims['user_type'] ?? null,
+      interviewerType: claims['interviewer_type'] ?? null,
+      proxyType: claims['proxy_type'] ?? null
     };
   }
 

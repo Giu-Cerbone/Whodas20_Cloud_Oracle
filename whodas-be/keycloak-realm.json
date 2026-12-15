@@ -86,19 +86,19 @@
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": true,
       "serviceAccountsEnabled": true,
-      "rootUrl": "http://localhost:4200",
+      "rootUrl": "https://whodas20.duckdns.org",
       "baseUrl": "/",
       "redirectUris": [
-        "http://localhost:4200/*",
-        "http://localhost:4200/"
+        "https://whodas20.duckdns.org/*",
+        "https://whodas20.duckdns.org/"
       ],
       "webOrigins": [
-        "http://localhost:4200"
+        "https://whodas20.duckdns.org"
       ],
       "attributes": {
         "access.token.lifespan": "3600",
         "refresh.token.lifespan": "86400",
-        "post.logout.redirect.uris": "http://localhost:4200/*"
+        "post.logout.redirect.uris": "https://whodas20.duckdns.org/*"
       }
     }
   ],

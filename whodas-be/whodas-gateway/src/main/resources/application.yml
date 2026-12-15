@@ -17,8 +17,26 @@ spring:
           enabled: false
       filter:
         request-body-caching:
-          enabled: false
+          enabled: true
       routes:
+        # Auth controller (local) - explicit forward routes for each endpoint
+        - id: auth-login
+          uri: forward:/api/v1/auth/login
+          predicates:
+            - Path=/api/v1/auth/login
+        - id: auth-refresh
+          uri: forward:/api/v1/auth/refresh
+          predicates:
+            - Path=/api/v1/auth/refresh
+        - id: auth-client-token
+          uri: forward:/api/v1/auth/client-token
+          predicates:
+            - Path=/api/v1/auth/client-token
+        - id: auth-validate
+          uri: forward:/api/v1/auth/validate
+          predicates:
+            - Path=/api/v1/auth/validate
+        # Patient Service
         - id: whodas-patient-service
           uri: ${PATIENT_SERVICE_URL:http://localhost:7002}
           predicates:
@@ -42,6 +60,11 @@ spring:
           uri: ${CERTIFICATE_SERVICE_URL:http://localhost:7005}
           predicates:
             - Path=/api/v1/certificates,/api/v1/certificates/**
+        # WHODAS Reports Service (alias for Certificate Service)
+        - id: whodas-reports-service
+          uri: ${CERTIFICATE_SERVICE_URL:http://localhost:7005}
+          predicates:
+            - Path=/api/v1/whodas-reports,/api/v1/whodas-reports/**
         # Document Service
         - id: whodas-document-service
           uri: ${DOCUMENT_SERVICE_URL:http://localhost:7006}
@@ -116,7 +139,10 @@ keycloak:
   scope: "openid profile email"
 
 springdoc:
+  api-docs:
+    enabled: false
   swagger-ui:
+    enabled: false
     path: /swagger-ui.html
     urls:
       - name: Gateway (auth)
@@ -147,6 +173,6 @@ logging:
   pattern:
     file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
   level:
-    it.whodas.gateway: DEBUG
-    org.springframework.cloud.gateway: DEBUG
-    org.springframework.security: DEBUG
+    it.whodas.gateway: INFO
+    org.springframework.cloud.gateway: WARN
+    org.springframework.security: WARN

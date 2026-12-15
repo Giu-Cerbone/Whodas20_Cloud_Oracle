@@ -85,3 +85,21 @@
 .no-spinner[type=number] {
   -moz-appearance: textfield;
 }
+
+.filter-card {
+  background-color: #e8f4fd;
+  border: 1px solid #d1e6fb;
+}
+
+.filter-card .card-header {
+  background-color: #d1e6fb;
+}
+
+.modal-content {
+  cursor: default;
+}
+
+.modal-header .btn-close,
+.modal-footer .btn {
+  cursor: pointer;
+}

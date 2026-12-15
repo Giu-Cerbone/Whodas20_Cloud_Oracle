@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { Patient, PatientService } from '../../services/patient.service';
 import { ErrorModalService } from '../../services/error-modal.service';
+import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-patient-form',
@@ -24,12 +25,13 @@ export class PatientFormComponent implements OnInit {
     private patientService: PatientService,
     private router: Router,
     private route: ActivatedRoute,
-    private errorModalService: ErrorModalService
+    private errorModalService: ErrorModalService,
+    public authService: AuthService
   ) {
     this.patientForm = this.fb.group({
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      fiscalCode: [''],
+      fiscalCode: ['', [Validators.required, Validators.pattern(/^[A-Za-z0-9]{16}$/)]],
       birthDate: [''],
       birthPlace: [''],
       gender: [''],
@@ -53,8 +55,18 @@ export class PatientFormComponent implements OnInit {
   loadPatient(id: number): void {
     this.patientService.findById(id).subscribe({
       next: patient => this.patientForm.patchValue(patient),
-      error: () => this.errorModalService.showError('Impossibile caricare i dati del paziente')
+      error: () => this.errorModalService.showError('Impossibile caricare i dati del ' + this.getPatientLabel().toLowerCase())
     });
+  }
+
+  onFiscalCodeInput(): void {
+    const control = this.patientForm.get('fiscalCode');
+    if (control) {
+      const value = control.value?.toUpperCase() ?? '';
+      if (value !== control.value) {
+        control.setValue(value, { emitEvent: false });
+      }
+    }
   }
 
   onSubmit(): void {
@@ -64,7 +76,19 @@ export class PatientFormComponent implements OnInit {
     }
 
     this.saving = true;
-    const patient: Patient = this.patientForm.getRawValue();
+    const raw = this.patientForm.getRawValue();
+    const patient: Patient = {
+      ...raw,
+      firstName: raw.firstName?.trim(),
+      lastName: raw.lastName?.trim(),
+      fiscalCode: raw.fiscalCode?.trim().toUpperCase(),
+      email: raw.email?.trim() || undefined,
+      phone: raw.phone?.trim() || undefined,
+      address: raw.address?.trim() || undefined,
+      birthPlace: raw.birthPlace?.trim() || undefined,
+      healthCondition: raw.healthCondition?.trim() || undefined,
+      notes: raw.notes?.trim() || undefined
+    };
 
     if (this.isEdit && this.patientId) {
       this.patientService.update(this.patientId, patient).subscribe({
@@ -79,7 +103,7 @@ export class PatientFormComponent implements OnInit {
         next: () => this.router.navigate(['/patients']),
         error: () => {
           this.saving = false;
-          this.errorModalService.showError('Impossibile creare il paziente');
+          this.errorModalService.showError('Impossibile creare il ' + this.getPatientLabel().toLowerCase());
         }
       });
     }
@@ -87,5 +111,13 @@ export class PatientFormComponent implements OnInit {
 
   onCancel(): void {
     this.router.navigate(['/patients']);
+  }
+
+  getPatientLabel(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedente' : 'Paziente';
+  }
+
+  getPatientLabelPlural(): string {
+    return this.authService.getCurrentUser()?.userType === 'UTENTE_PROXY' ? 'Richiedenti' : 'Pazienti';
   }
 }

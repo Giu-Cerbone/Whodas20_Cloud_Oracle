@@ -1,12 +1,15 @@
 <!-- Top bar (utente, notifiche, logout) -->
 <nav *ngIf="showNavbar" class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow">
   <div class="container-fluid">
-    <div class="d-flex align-items-center ms-auto">
-      <span class="text-white me-3 small text-nowrap flex-shrink-0 user-badge">
+    <div class="d-flex align-items-center ms-auto gap-3">
+      <span class="text-white me-3 small text-nowrap flex-shrink-0 user-badge" (click)="openUserProfile()" role="button" tabindex="0" (keydown.enter)="openUserProfile()" data-tooltip="Vedi Profilo">
         <i class="fas fa-user me-1"></i>{{ (authService.currentUserName$ | async) || 'Operatore' }}
       </span>
+      <span class="me-3 small text-nowrap flex-shrink-0 user-type-badge" [ngClass]="getUserTypeBadgeClass()" data-tooltip="Tipo utente">
+        <i class="fas fa-user-tag me-1"></i>{{ getUserTypeLabel() }}
+      </span>
       <app-notification-panel *ngIf="showNavbar"></app-notification-panel>
-      <button class="btn btn-outline-light btn-sm" (click)="logout()">
+      <button class="btn btn-outline-light btn-sm ms-2 me-4" (click)="logout()" data-tooltip="Ritorna a Login">
         <i class="fas fa-sign-out-alt me-1"></i>Esci
       </button>
     </div>
@@ -15,46 +18,67 @@
 
 <!-- Sidebar sinistra (solo navigazione) -->
 <aside *ngIf="showNavbar" class="sidebar">
-  <div class="sidebar-brand d-flex align-items-center px-3 py-3" routerLink="/dashboard">
+  <div class="sidebar-brand d-flex align-items-center px-3 py-3">
+    <div class="analog-clock me-2">
+      <span class="clock-tooltip">{{ clockHint() }}</span>
+      <span class="num n12">12</span>
+      <span class="num n3">3</span>
+      <span class="num n6">6</span>
+      <span class="num n9">9</span>
+      <div class="hand hour" [style.animation-delay]="hourDelay"></div>
+      <div class="hand minute" [style.animation-delay]="minuteDelay"></div>
+      <div class="hand second" [style.animation-delay]="secondDelay"></div>
+      <div class="center"></div>
+    </div>
     <i class="fas fa-stethoscope me-2"></i>
     <span class="fw-bold">WHODAS 2.0</span>
   </div>
   <ul class="nav flex-column px-2">
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
-        <i class="fas fa-home me-2"></i>Dashboard
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/patients" routerLinkActive="active">
-        <i class="fas fa-users me-2"></i> Pazienti
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/questionnaire" routerLinkActive="active">
-        <i class="fas fa-list me-2"></i> Questionario
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/documents" routerLinkActive="active">
-        <i class="fas fa-file-lines me-2"></i> Documenti
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" routerLink="/certificates" routerLinkActive="active">
-        <i class="fas fa-certificate me-2"></i> Certificati
-      </a>
-    </li>
-    <li class="nav-item" *ngIf="canSeeUsers()">
-      <a class="nav-link" routerLink="/users" routerLinkActive="active">
-        <i class="fas fa-users-cog me-2"></i> Utenti
-      </a>
-    </li>
-    <li class="nav-item">
-      <a class="nav-link" href="#" (click)="openGuideline(); $event.preventDefault()">
-        <i class="fas fa-book me-2"></i> Manuale
-      </a>
-    </li>
+    @if (isAutonomo()) {
+      <!-- UTENTE_AUTONOMO: solo Manuale -->
+      <li class="nav-item">
+        <a class="nav-link" href="#" (click)="openGuideline(); $event.preventDefault()">
+          <i class="fas fa-book me-2"></i> Manuale
+        </a>
+      </li>
+    } @else {
+      <!-- UTENTE_INTERVISTATORE e UTENTE_PROXY: menu completo -->
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">
+          <i class="fas fa-home me-2"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/patients" routerLinkActive="active">
+          <i class="fas fa-users me-2"></i> {{ getMenuLabel('patients') }}
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/questionnaire" routerLinkActive="active">
+          <i class="fas fa-list me-2"></i> {{ getMenuLabel('questionnaire') }}
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/documents" routerLinkActive="active">
+          <i class="fas fa-file-lines me-2"></i> {{ getMenuLabel('documents') }}
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" routerLink="/whodas-reports" routerLinkActive="active">
+          <i class="fas fa-certificate me-2"></i> {{ getMenuLabel('reports') }}
+        </a>
+      </li>
+      <li class="nav-item" *ngIf="canSeeUsers()">
+        <a class="nav-link" routerLink="/users" routerLinkActive="active">
+          <i class="fas fa-users-cog me-2"></i> {{ getMenuLabel('users') }}
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#" (click)="openGuideline(); $event.preventDefault()">
+          <i class="fas fa-book me-2"></i> Manuale
+        </a>
+      </li>
+    }
   </ul>
 </aside>
 
@@ -68,6 +92,8 @@
 <footer class="footer bg-dark text-light py-3 mt-auto" [class.login-page]="!showNavbar">
   <div class="container-fluid text-center">
     <span class="small">WHODAS 2.0 Platform &copy; 2026 - Sistema per la somministrazione del questionario WHO Disability Assessment Schedule</span>
+    <br>
+    <span class="small">Amministratore del Sistema e Sviluppo : Amministratore Sistema - email : <a href="mailto:TUA_EMAIL@esempio.dominio" class="footer-mail-link" data-tooltip="Clicca per contattare e spedire una email">TUA_EMAIL&#64;esempio.dominio</a></span>
   </div>
 </footer>
 
@@ -75,3 +101,5 @@
 <app-alert-modal></app-alert-modal>
 
 <app-guideline-modal [isOpen]="showGuideline" (closed)="onGuidelineClose()"></app-guideline-modal>
+
+<app-user-profile-modal [isOpen]="showUserProfile" [user]="(authService.currentUser$ | async)" (closed)="onUserProfileClose()"></app-user-profile-modal>
