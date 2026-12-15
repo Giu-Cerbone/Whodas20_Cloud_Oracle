@@ -57,7 +57,29 @@ export class ResetPasswordComponent implements OnInit {
   }
 
   onConfirm(): void {
-    this.router.navigate(['/login'], { queryParams: { temp: 'true' } });
+    if (this.loading || !this.token || !this.tempPassword) {
+      return;
+    }
+    this.showConfirm = false;
+    this.loading = true;
+    this.userService.confirmTemporaryPassword(this.token, this.tempPassword).subscribe({
+      next: (res) => {
+        this.loading = false;
+        if (res.success) {
+          this.router.navigate(['/login'], { queryParams: { temp: 'true' } });
+        } else {
+          this.resultSuccess = false;
+          this.resultMessage = res.message || 'Errore durante il salvataggio della password temporanea.';
+          this.showResult = true;
+        }
+      },
+      error: (err) => {
+        this.loading = false;
+        this.resultSuccess = false;
+        this.resultMessage = err.error?.message || 'Errore durante il salvataggio della password temporanea.';
+        this.showResult = true;
+      }
+    });
   }
 
   cancelConfirm(): void {

@@ -13,6 +13,8 @@ public class KeycloakAdminProperties {
     private String username = "admin";
     private String password = "admin";
     private String ldapProviderId = "a81a47e5-121c-4d8b-b480-3b6e1029f267";
+    private String clientId = "whodas20-client";
+    private String clientSecret = "whodas20-client-key";
 
     public String getBaseUrl() {
         return baseUrl;
@@ -62,8 +64,28 @@ public class KeycloakAdminProperties {
         this.ldapProviderId = ldapProviderId;
     }
 
+    public String getClientId() {
+        return clientId;
+    }
+
+    public void setClientId(String clientId) {
+        this.clientId = clientId;
+    }
+
+    public String getClientSecret() {
+        return clientSecret;
+    }
+
+    public void setClientSecret(String clientSecret) {
+        this.clientSecret = clientSecret;
+    }
+
     public String adminBaseUrl() {
         return baseUrl + "/admin/realms/" + realm;
+    }
+
+    public String realmTokenEndpoint() {
+        return baseUrl + "/realms/" + realm + "/protocol/openid-connect/token";
     }
 
     public String masterTokenEndpoint() {

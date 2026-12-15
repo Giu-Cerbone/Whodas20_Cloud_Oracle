@@ -23,4 +23,5 @@ public class UserListItem {
     private String fiscalCode;
     private String status;
     private LocalDateTime registeredAt;
+    private String userType;
 }

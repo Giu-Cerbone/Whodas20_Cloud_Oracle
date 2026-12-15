@@ -1,6 +1,7 @@
 package it.whodas.userservice.client;
 
 import java.util.Hashtable;
+import java.util.Optional;
 
 import javax.naming.Context;
 import javax.naming.NamingEnumeration;
@@ -65,6 +66,9 @@ public class LdapClient {
     }
 
     public record LdapUserSpec(String username, String password, String firstName, String lastName, String email) {
+    }
+
+    public record LdapUserAttributes(String uid, String firstName, String lastName) {
     }
 
     /**
@@ -169,6 +173,122 @@ public class LdapClient {
             throw new RuntimeException("LDAP: aggiornamento password per '" + username + "' fallito", e);
         } finally {
             closeQuietly(ctx);
+        }
+    }
+
+    /**
+     * Verifica la password attuale dell'utente eseguendo un bind LDAP come
+     * {@code uid=<username>,...} con la password fornita.
+     *
+     * @return true se il bind ha successo (password corretta), false altrimenti
+     */
+    public boolean verifyPassword(String username, String password) {
+        Hashtable<String, String> env = new Hashtable<>();
+        env.put(Context.INITIAL_CONTEXT_FACTORY, "com.sun.jndi.ldap.LdapCtxFactory");
+        env.put(Context.PROVIDER_URL, props.getUrl());
+        env.put(Context.SECURITY_AUTHENTICATION, "simple");
+        env.put(Context.SECURITY_PRINCIPAL, props.userDn(username));
+        env.put(Context.SECURITY_CREDENTIALS, password);
+        env.put("java.naming.timeout", String.valueOf(LDAP_TIMEOUT_MILLIS));
+        DirContext ctx = null;
+        try {
+            ctx = new InitialDirContext(env);
+            return true;
+        } catch (NamingException | NoClassDefFoundError e) {
+            log.debug("Verifica password LDAP fallita per username '{}': {}", username, e.toString());
+            return false;
+        } finally {
+            if (ctx != null) {
+                closeQuietly(ctx);
+            }
+        }
+    }
+
+    /**
+     * Ritorna true se esiste la entry LDAP {@code uid=<username>}.
+     */
+    public boolean userExists(String username) {
+        DirContext ctx = createContext();
+        try {
+            return existsWithFilter(ctx, "(uid=" + escapeFilterValue(username) + ")");
+        } finally {
+            closeQuietly(ctx);
+        }
+    }
+
+    /**
+     * Ritorna true se esiste la entry LDAP con attributo {@code mail=<email>}.
+     */
+    public boolean userExistsByEmail(String email) {
+        DirContext ctx = createContext();
+        try {
+            return existsWithFilter(ctx, "(mail=" + escapeFilterValue(email) + ")");
+        } finally {
+            closeQuietly(ctx);
+        }
+    }
+
+    private boolean existsWithFilter(DirContext ctx, String filter) {
+        try {
+            SearchControls controls = subtreeControls(new String[] { "uid" });
+            NamingEnumeration<SearchResult> results =
+                    ctx.search(props.getUsersDn(), filter, controls);
+            try {
+                return results.hasMore();
+            } finally {
+                results.close();
+            }
+        } catch (Exception | NoClassDefFoundError e) {
+            return false;
+        }
+    }
+
+    /**
+     * Recupera nome e cognome dell'utente LDAP cercato per {@code uid}.
+     */
+    public Optional<LdapUserAttributes> getUserAttributes(String username) {
+        DirContext ctx = createContext();
+        try {
+            return searchAttributes(ctx, "(uid=" + escapeFilterValue(username) + ")");
+        } finally {
+            closeQuietly(ctx);
+        }
+    }
+
+    /**
+     * Recupera nome e cognome dell'utente LDAP cercato per {@code mail}.
+     */
+    public Optional<LdapUserAttributes> getUserAttributesByEmail(String email) {
+        DirContext ctx = createContext();
+        try {
+            return searchAttributes(ctx, "(mail=" + escapeFilterValue(email) + ")");
+        } finally {
+            closeQuietly(ctx);
+        }
+    }
+
+    private Optional<LdapUserAttributes> searchAttributes(DirContext ctx, String filter) {
+        try {
+            SearchControls controls = subtreeControls(new String[] { "uid", "givenName", "sn", "mail" });
+            NamingEnumeration<SearchResult> results =
+                    ctx.search(props.getUsersDn(), filter, controls);
+            try {
+                if (!results.hasMore()) {
+                    return Optional.empty();
+                }
+                Attributes attrs = results.next().getAttributes();
+                Attribute uidAttr = attrs.get("uid");
+                Attribute givenName = attrs.get("givenName");
+                Attribute sn = attrs.get("sn");
+                String uid = uidAttr != null ? (String) uidAttr.get() : null;
+                String firstName = givenName != null ? (String) givenName.get() : null;
+                String lastName = sn != null ? (String) sn.get() : null;
+                return Optional.of(new LdapUserAttributes(uid, firstName, lastName));
+            } finally {
+                results.close();
+            }
+        } catch (Exception | NoClassDefFoundError e) {
+            return Optional.empty();
         }
     }
 

@@ -292,6 +292,68 @@ public class KeycloakAdminClient {
         });
     }
 
+    /**
+     * Verifica la password di un utente del realm tramite password grant sul
+     * client pubblico (nessun token admin necessario).
+     *
+     * @return true se le credenziali sono valide, false altrimenti
+     */
+    public boolean verifyUserPassword(String username, String password) {
+        MultiValueMap<String, String> form = new LinkedMultiValueMap<>();
+        form.add("grant_type", "password");
+        form.add("client_id", properties.getClientId());
+        form.add("client_secret", properties.getClientSecret());
+        form.add("username", username);
+        form.add("password", password);
+
+        try {
+            restClient.post()
+                    .uri(properties.realmTokenEndpoint())
+                    .contentType(MediaType.APPLICATION_FORM_URLENCODED)
+                    .body(form)
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (HttpClientErrorException.Unauthorized e) {
+            return false;
+        } catch (HttpClientErrorException | HttpServerErrorException e) {
+            log.error("Verifica password Keycloak per '{}' fallita: HTTP {} - {}", username,
+                    e.getStatusCode(), e.getResponseBodyAsString());
+            return false;
+        } catch (ResourceAccessException e) {
+            log.error("Keycloak non raggiungibile per verifica password: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Aggiorna la password di un utente Keycloak tramite Admin API
+     * (PUT reset-password, non temporanea).
+     */
+    public void updatePassword(String userId, String newPassword) {
+        withAdminToken(token -> {
+            String url = properties.adminBaseUrl() + "/users/" + userId + "/reset-password";
+            try {
+                restClient.put()
+                        .uri(url)
+                        .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(Map.of("type", "password", "value", newPassword, "temporary", false))
+                        .retrieve()
+                        .toBodilessEntity();
+                log.info("Password Keycloak aggiornata per utente '{}'", userId);
+            } catch (HttpClientErrorException.Unauthorized e) {
+                throw e;
+            } catch (HttpClientErrorException | HttpServerErrorException e) {
+                log.error("Aggiornamento password Keycloak per utente '{}' fallito: HTTP {} - {}",
+                        userId, e.getStatusCode(), e.getResponseBodyAsString());
+                throw new RuntimeException("Keycloak: aggiornamento password fallito (HTTP "
+                        + e.getStatusCode().value() + ")", e);
+            }
+            return null;
+        });
+    }
+
     private <T> T withAdminToken(AdminCall<T> call) {
         return executeWithRetry(call, false);
     }

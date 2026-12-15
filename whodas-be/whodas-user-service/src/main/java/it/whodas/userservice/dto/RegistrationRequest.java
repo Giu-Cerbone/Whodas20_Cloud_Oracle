@@ -53,4 +53,13 @@ public class RegistrationRequest {
     @Email
     @Size(max = 255)
     private String email;
+
+    @Size(max = 30)
+    private String userType;
+
+    @Size(max = 100)
+    private String interviewerType;
+
+    @Size(max = 100)
+    private String proxyType;
 }

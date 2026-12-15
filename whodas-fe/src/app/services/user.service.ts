@@ -109,4 +109,8 @@ export class UserService {
   generateTemporaryPassword(token: string): Observable<TemporaryPasswordResponse> {
     return this.http.post<TemporaryPasswordResponse>(`${this.baseUrl}/generate-temporary-password`, null, { params: { token } });
   }
+
+  confirmTemporaryPassword(token: string, temporaryPassword: string): Observable<TemporaryPasswordResponse> {
+    return this.http.post<TemporaryPasswordResponse>(`${this.baseUrl}/confirm-temporary-password`, null, { params: { token, temporaryPassword } });
+  }
 }
