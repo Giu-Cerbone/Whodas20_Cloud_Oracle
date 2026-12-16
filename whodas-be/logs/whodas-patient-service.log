@@ -1,65 +1,26 @@
-2026-12-15 12:06:28.764 DEBUG [http-nio-7002-exec-11] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:06:50.586 DEBUG [http-nio-7002-exec-2] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:14:25.026 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-12-15 12:14:25.035 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-12-15 12:14:25.053 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-15 12:14:25.058 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-12-15 12:14:25.066 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
-2026-12-15 12:14:48.402 INFO  [main] i.w.p.WhodasPatientServiceApplication - Starting WhodasPatientServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
-2026-12-15 12:14:48.433 DEBUG [main] i.w.p.WhodasPatientServiceApplication - Running with Spring Boot v3.4.2, Spring v6.2.2
-2026-12-15 12:14:48.445 INFO  [main] i.w.p.WhodasPatientServiceApplication - No active profile set, falling back to 1 default profile: "default"
-2026-12-15 12:15:00.611 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-15 12:15:01.113 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 406 ms. Found 1 JPA repository interface.
-2026-12-15 12:15:08.061 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7002 (http)
-2026-12-15 12:15:08.224 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-15 12:15:08.233 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
-2026-12-15 12:15:08.585 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-15 12:15:08.587 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 19528 ms
-2026-12-15 12:15:11.476 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-15 12:15:11.926 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
-2026-12-15 12:15:12.195 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-12-15 12:15:14.440 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-15 12:15:14.854 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-12-15 12:15:16.577 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@c1f0c7b
-2026-12-15 12:15:16.594 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-12-15 12:15:16.869 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-15 12:15:17.180 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+2026-12-16 15:52:41.143 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16 15:52:41.153 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-16 15:52:41.163 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16 15:52:41.167 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-16 15:52:41.175 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-16 15:52:45.009 INFO  [main] i.w.p.WhodasPatientServiceApplication - Starting WhodasPatientServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
+2026-12-16 15:52:45.014 INFO  [main] i.w.p.WhodasPatientServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-16 15:52:47.175 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16 15:52:47.270 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 76 ms. Found 1 JPA repository interface.
+2026-12-16 15:52:48.811 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7002 (http)
+2026-12-16 15:52:48.839 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-16 15:52:48.839 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-16 15:52:48.901 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-16 15:52:48.901 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3779 ms
+2026-12-16 15:52:49.496 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-16 15:52:49.612 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-16 15:52:49.684 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-16 15:52:50.182 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16 15:52:50.232 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-16 15:52:50.585 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7028b5cc
+2026-12-16 15:52:50.588 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-16 15:52:50.643 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16 15:52:50.673 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
 	Database driver: undefined/unknown
 	Database version: 16.16
@@ -67,95 +28,51 @@
 	Isolation level: undefined/unknown
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-12-15 12:15:22.139 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-15 12:15:22.422 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-15 12:15:28.340 WARN  [main] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-12-15 12:15:36.491 INFO  [main] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
-2026-12-15 12:15:37.161 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7002 (http) with context path '/'
-2026-12-15 12:15:37.367 INFO  [main] i.w.p.WhodasPatientServiceApplication - Started WhodasPatientServiceApplication in 52.833 seconds (process running for 56.738)
-2026-12-15 12:16:11.649 INFO  [http-nio-7002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-15 12:16:11.653 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-12-15 12:16:11.659 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
-2026-12-15 12:16:12.131 DEBUG [http-nio-7002-exec-1] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:16:40.808 DEBUG [http-nio-7002-exec-2] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:19:19.555 DEBUG [http-nio-7002-exec-4] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:27:10.923 DEBUG [http-nio-7002-exec-7] org.hibernate.SQL - 
-    select
-        p1_0.id,
-        p1_0.address,
-        p1_0.birth_date,
-        p1_0.birth_place,
-        p1_0.email,
-        p1_0.first_name,
-        p1_0.fiscal_code,
-        p1_0.gender,
-        p1_0.health_condition,
-        p1_0.last_name,
-        p1_0.notes,
-        p1_0.phone,
-        p1_0.registered_user_uid 
-    from
-        patients p1_0 
-    where
-        p1_0.registered_user_uid=?
-2026-12-15 12:27:11.176 DEBUG [http-nio-7002-exec-5] org.hibernate.SQL - 
-    insert 
-    into
-        patients
-        (address, birth_date, birth_place, email, first_name, fiscal_code, gender, health_condition, last_name, notes, phone, registered_user_uid) 
-    values
-        (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2026-12-16 15:52:52.050 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16 15:52:52.157 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16 15:52:53.184 WARN  [main] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16 15:52:54.711 INFO  [main] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+2026-12-16 15:52:54.864 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7002 (http) with context path '/'
+2026-12-16 15:52:54.901 INFO  [main] i.w.p.WhodasPatientServiceApplication - Started WhodasPatientServiceApplication in 11.131 seconds (process running for 12.454)
+2026-12-16 15:53:02.597 INFO  [http-nio-7002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-16 15:53:02.597 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-16 15:53:02.600 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-16 16:49:11.530 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-16 16:49:11.535 INFO  [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-12-16 16:49:11.550 INFO  [SpringApplicationShutdownHook] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16 16:49:11.564 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-12-16 16:49:11.579 INFO  [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-12-16 16:49:41.807 INFO  [main] i.w.p.WhodasPatientServiceApplication - Starting WhodasPatientServiceApplication using Java 21.0.13.1 with PID 1 (/app.jar started by root in /)
+2026-12-16 16:49:41.837 INFO  [main] i.w.p.WhodasPatientServiceApplication - No active profile set, falling back to 1 default profile: "default"
+2026-12-16 16:50:00.236 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-16 16:50:01.132 INFO  [main] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 646 ms. Found 1 JPA repository interface.
+2026-12-16 16:50:12.087 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 7002 (http)
+2026-12-16 16:50:12.221 INFO  [main] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-16 16:50:12.222 INFO  [main] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+2026-12-16 16:50:12.461 INFO  [main] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-16 16:50:12.462 INFO  [main] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 29783 ms
+2026-12-16 16:50:17.312 INFO  [main] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-16 16:50:18.197 INFO  [main] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.6.5.Final
+2026-12-16 16:50:18.568 INFO  [main] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-16 16:50:21.733 INFO  [main] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-16 16:50:22.047 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-16 16:50:25.243 INFO  [main] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7c0ff7a0
+2026-12-16 16:50:25.252 INFO  [main] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-16 16:50:25.461 WARN  [main] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-16 16:50:25.688 INFO  [main] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-16 16:50:33.891 INFO  [main] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-16 16:50:34.102 INFO  [main] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-16 16:50:41.249 WARN  [main] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-16 16:50:51.107 INFO  [main] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+2026-12-16 16:50:51.883 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 7002 (http) with context path '/'
+2026-12-16 16:50:51.969 INFO  [main] i.w.p.WhodasPatientServiceApplication - Started WhodasPatientServiceApplication in 75.185 seconds (process running for 77.66)
+2026-12-16 17:13:40.364 INFO  [http-nio-7002-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-16 17:13:40.365 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-16 17:13:40.369 INFO  [http-nio-7002-exec-1] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms

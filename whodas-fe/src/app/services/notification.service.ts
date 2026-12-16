@@ -1,6 +1,6 @@
 import { Injectable, NgZone } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, tap } from 'rxjs';
 import { AuthService } from './auth.service';
 import { environment } from '../../environments/environment';
 
@@ -8,6 +8,7 @@ export interface Notification {
   id?: number;
   tipoObj: string;
   typeMessage: string;
+  priorita?: string;
   oggetto: string;
   description: string;
   dataSpedizione: string;
@@ -18,6 +19,16 @@ export interface Notification {
   username: string | null;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export type NotificationPriority = 'BASSA' | 'MEDIA' | 'ALTA' | 'URGENTE';
+
+export interface SendNotificationRequest {
+  username: string;
+  priorita: NotificationPriority;
+  oggetto: string;
+  description: string;
+  dataSpedizione: string;
 }
 
 export type NotificationFilter = 'all' | 'unread' | 'read' | 'deleted';
@@ -32,9 +43,11 @@ export class NotificationService {
 
   private notificationsSubject = new BehaviorSubject<Notification[]>([]);
   private unreadCountSubject = new BehaviorSubject<number>(0);
+  private newNotificationSubject = new Subject<Notification>();
 
   notifications$ = this.notificationsSubject.asObservable();
   unreadCount$ = this.unreadCountSubject.asObservable();
+  newNotification$ = this.newNotificationSubject.asObservable();
 
   constructor(private http: HttpClient, private authService: AuthService, private ngZone: NgZone) {}
 
@@ -129,14 +142,30 @@ export class NotificationService {
 
     this.notificationsSubject.next(updated);
     this.updateUnreadCount(updated);
+    if (existingIndex < 0) {
+      this.newNotificationSubject.next(normalized);
+    }
   }
 
   private normalize(notification: Notification): Notification {
     return {
       ...notification,
+      priorita: this.normalizePriorita(notification),
       dataLettura: notification.dataLettura ?? null,
       dataElimina: notification.dataElimina ?? null
     };
+  }
+
+  private normalizePriorita(notification: Notification): NotificationPriority {
+    const value = notification.priorita?.trim().toUpperCase();
+    if (value === 'BASSA' || value === 'MEDIA' || value === 'ALTA' || value === 'URGENTE') {
+      return value;
+    }
+    switch (notification.typeMessage?.trim().toUpperCase()) {
+      case 'ERROR': return 'URGENTE';
+      case 'WARNING': return 'ALTA';
+      default: return 'MEDIA';
+    }
   }
 
   loadNotifications(): Observable<Notification[]> {
@@ -224,6 +253,39 @@ export class NotificationService {
         return notifications.filter(n => n.dataElimina !== null);
       default:
         return notifications;
+    }
+  }
+
+  sendNotification(request: SendNotificationRequest): Observable<Notification> {
+    return this.http.post<Notification>(this.baseUrl, {
+      tipoObj: 'notifiche',
+      typeMessage: NotificationService.priorityToTypeMessage(request.priorita),
+      priorita: request.priorita,
+      oggetto: request.oggetto.trim(),
+      description: request.description.trim(),
+      dataSpedizione: request.dataSpedizione,
+      stato: 'SPEDITO',
+      username: request.username.trim()
+    }).pipe(
+      tap(notification => {
+        const normalized = this.normalize(notification);
+        if (normalized.stato !== 'PROGRAMMATO') {
+          const current = this.notificationsSubject.value;
+          const isOwnNotification = normalized.username === this.authService.getCurrentUser()?.username;
+          if (isOwnNotification && !current.some(n => n.id !== undefined && n.id === normalized.id)) {
+            this.notificationsSubject.next([normalized, ...current]);
+            this.updateUnreadCount(this.notificationsSubject.value);
+          }
+        }
+      })
+    );
+  }
+
+  static priorityToTypeMessage(priorita: NotificationPriority): string {
+    switch (priorita) {
+      case 'ALTA': return 'Warning';
+      case 'URGENTE': return 'Error';
+      default: return 'Info';
     }
   }
 

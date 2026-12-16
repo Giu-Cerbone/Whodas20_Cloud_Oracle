@@ -39,7 +39,7 @@ public class AssessmentDto {
     @Schema(description = "Assessment language", example = "it-IT")
     private String language;
 
-    @Schema(description = "Interviewer name", example = "Dr. Bianchi")
+    @Schema(description = "Interviewer name (legacy)", example = "Dr. Bianchi")
     private String interviewer;
 
     @Schema(description = "Assessment notes")
@@ -93,4 +93,40 @@ public class AssessmentDto {
 
     @Schema(description = "UID dell'utenza registrata proprietaria della valutazione (ldap_uid)", example = "testuser")
     private String registeredUserUid;
+
+    // =====================================================================
+    // METADATA PER MODALITÀ PROXY (vademecum INPS)
+    // =====================================================================
+    @Schema(description = "Nome del compilatore proxy (familiare/caregiver/rappresentante legale)")
+    private String proxyFirstName;
+
+    @Schema(description = "Cognome del compilatore proxy")
+    private String proxyLastName;
+
+    @Schema(description = "Codice fiscale del compilatore proxy")
+    private String proxyFiscalCode;
+
+    @Schema(description = "Legame con il richiedente (coniuge, figlio, tutore, amministratore di sostegno, ecc.)")
+    private String proxyRelationship;
+
+    @Schema(description = "Estremi decreto di nomina se figura giuridica (tutore, amministratore di sostegno)")
+    private String proxyLegalDecree;
+
+    // =====================================================================
+    // METADATA PER MODALITÀ INTERVISTATORE (vademecum INPS)
+    // =====================================================================
+    @Schema(description = "Nome dell'intervistatore che ha somministrato il questionario")
+    private String interviewerFirstName;
+
+    @Schema(description = "Cognome dell'intervistatore")
+    private String interviewerLastName;
+
+    @Schema(description = "Qualifica dell'intervistatore (medico INPS, operatore patronato, MMG, ecc.)")
+    private String interviewerQualification;
+
+    @Schema(description = "Familiari presenti a supporto durante l'intervista (facoltativo)")
+    private String interviewerFamilyMembers;
+
+    @Schema(description = "Risposta alla domanda di ramificazione: se il soggetto lavora/studia (Sì/No)")
+    private Boolean worksOrStudies;
 }

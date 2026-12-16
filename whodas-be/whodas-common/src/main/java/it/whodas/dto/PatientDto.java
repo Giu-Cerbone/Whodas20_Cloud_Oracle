@@ -3,6 +3,8 @@ package it.whodas.common.dto;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -27,7 +29,9 @@ public class PatientDto {
     @Schema(description = "Patient last name", example = "Rossi", requiredMode = Schema.RequiredMode.REQUIRED)
     private String lastName;
 
-    @Schema(description = "Patient fiscal code", example = "RSSMRA80A01H501Z")
+    @Size(min = 16, max = 16, message = "Fiscal code must be 16 characters")
+    @Pattern(regexp = "^[A-Za-z0-9]{16}$", message = "Fiscal code must be 16 alphanumeric characters")
+    @Schema(description = "Patient fiscal code (obbligatorio nel form manuale; validato solo se presente per compatibilita' con import documenti)", example = "RSSMRA80A01H501Z")
     private String fiscalCode;
 
     @Schema(description = "Patient birth date (ISO format)", example = "1980-01-01")

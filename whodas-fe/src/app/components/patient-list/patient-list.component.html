@@ -79,7 +79,7 @@
                   <td>{{ patient.firstName }}</td>
                   <td>{{ patient.lastName }}</td>
                   <td>{{ patient.fiscalCode || '-' }}</td>
-                  <td>{{ (patient.birthDate | date:'dd/MM/yyyy') || '-' }}</td>
+                  <td>{{ (patient.birthDate | date:'dd-MM-yyyy') || '-' }}</td>
                   <td>{{ patient.gender || '-' }}</td>
                   <td class="text-center">
                     <div class="btn-group btn-group-sm" role="group">

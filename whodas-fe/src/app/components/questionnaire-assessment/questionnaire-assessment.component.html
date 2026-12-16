@@ -276,7 +276,7 @@
                   <td>{{ patient.firstName }}</td>
                   <td>{{ patient.lastName }}</td>
                   <td>{{ patient.fiscalCode || '-' }}</td>
-                  <td>{{ (patient.birthDate | date:'dd/MM/yyyy') || '-' }}</td>
+                  <td>{{ (patient.birthDate | date:'dd-MM-yyyy') || '-' }}</td>
                   <td class="text-center">
                     <button class="btn btn-sm btn-primary" type="button" (click)="onPatientSelect(patient)" aria-label="Seleziona {{ getPatientLabel() }}">
                       <i class="fas fa-arrow-right me-1"></i> Seleziona
@@ -360,7 +360,7 @@
               <span class="badge bg-secondary">{{ selectedPatient.fiscalCode }}</span>
             }
             @if (selectedPatient.birthDate) {
-              <small class="text-muted ms-2">Nato il {{ selectedPatient.birthDate | date:'dd/MM/yyyy' }}</small>
+              <small class="text-muted ms-2">Nato il {{ selectedPatient.birthDate | date:'dd-MM-yyyy' }}</small>
             }
           </div>
           <button class="btn btn-primary btn-lg" type="button" (click)="onStartAssessment()">
@@ -502,13 +502,13 @@
 @if (showTemplateDownloadModal) {
   <div class="modal-backdrop fade show"></div>
   <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" (click)="closeTemplateDownloadModal()">
-    <div class="modal-dialog modal-xl modal-dialog-centered" (click)="$event.stopPropagation()">
+    <div class="modal-dialog modal-lg modal-template-download modal-dialog-centered" (click)="$event.stopPropagation()">
       <div class="modal-content">
         <div class="modal-header bg-primary-subtle border-0">
           <h5 class="modal-title text-dark"><i class="fas fa-file-download me-2 text-primary"></i>Scarica Modello Vuoto WHODAS 2.0</h5>
           <button type="button" class="btn-close" (click)="closeTemplateDownloadModal()" aria-label="Chiudi"></button>
         </div>
-        <div class="modal-body">
+        <div class="modal-body overflow-auto">
           <div class="alert alert-info mb-4">
             <i class="fas fa-info-circle me-2"></i>
             Seleziona il tipo di questionario per <strong>{{ selectedPatient?.firstName }} {{ selectedPatient?.lastName }}</strong> e scarica il modello PDF vuoto da compilare manualmente.
@@ -524,26 +524,26 @@
                      [class.bg-primary]="selectedVersionForDownload?.id === version.id"
                      [class.bg-white]="selectedVersionForDownload?.id !== version.id"
                      (click)="selectVersionForDownload(version)"
-                     style="min-height: 220px;">
-                  <div class="card-body text-center p-3 d-flex flex-column">
-                    <div class="mb-3">
-                      <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
-                           style="width: 80px; height: 80px;"
-                           [class.bg-primary]="selectedVersionForDownload?.id === version.id"
-                           [class.bg-secondary]="selectedVersionForDownload?.id !== version.id">
-                        <i class="fas fa-file-alt fa-3x" [class.text-white]="selectedVersionForDownload?.id === version.id || selectedVersionForDownload?.id !== version.id"></i>
-                      </div>
+                     style="min-height: 90px;">
+                   <div class="card-body text-center p-1 d-flex flex-column">
+                     <div class="mb-2">
+                       <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center"
+                            style="width: 48px; height: 48px;"
+                            [class.bg-primary]="selectedVersionForDownload?.id === version.id"
+                            [class.bg-secondary]="selectedVersionForDownload?.id !== version.id">
+                         <i class="fas fa-file-alt fa-xs" [class.text-white]="selectedVersionForDownload?.id === version.id || selectedVersionForDownload?.id !== version.id"></i>
+                       </div>
                     </div>
-                    <h6 class="mb-3 fw-bold" [class.text-white]="selectedVersionForDownload?.id === version.id">{{ version.name }}</h6>
-                    <p class="small mb-2" [class.text-white]="selectedVersionForDownload?.id === version.id" [class.text-muted]="selectedVersionForDownload?.id !== version.id">{{ version.description }}</p>
+                    <h6 class="mb-1 fw-bold" [class.text-white]="selectedVersionForDownload?.id === version.id">{{ version.name }}</h6>
+                    <p class="small mb-1" [class.text-white]="selectedVersionForDownload?.id === version.id" [class.text-muted]="selectedVersionForDownload?.id !== version.id">{{ version.description }}</p>
                     <div class="mt-auto">
                       <span class="badge" [class.bg-primary]="selectedVersionForDownload?.id === version.id" [class.bg-secondary]="selectedVersionForDownload?.id !== version.id">
                         {{ version.itemCount }} item - {{ getVersionModeLabel(version.mode) }}
                       </span>
                     </div>
                   </div>
-                  <div class="card-footer text-center py-2 border-0" *ngIf="selectedVersionForDownload?.id === version.id" [class.bg-primary]="selectedVersionForDownload?.id === version.id">
-                    <i class="fas fa-check-circle fa-2x text-white"></i>
+                  <div class="card-footer text-center py-1 border-0" *ngIf="selectedVersionForDownload?.id === version.id" [class.bg-primary]="selectedVersionForDownload?.id === version.id">
+                    <i class="fas fa-check-circle fa-xs text-white"></i>
                   </div>
                 </div>
               </div>

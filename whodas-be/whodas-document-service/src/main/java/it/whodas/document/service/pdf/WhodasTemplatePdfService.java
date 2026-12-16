@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 import com.itextpdf.io.font.FontProgram;
 import com.itextpdf.io.font.FontProgramFactory;
 import com.itextpdf.io.font.PdfEncodings;
+import com.itextpdf.io.image.ImageDataFactory;
 import com.itextpdf.kernel.colors.ColorConstants;
 import com.itextpdf.kernel.font.PdfFont;
 import com.itextpdf.kernel.font.PdfFontFactory;
@@ -100,9 +101,6 @@ public class WhodasTemplatePdfService {
     // ------------------------------------------------------------------
 
     private void drawHeader(PdfLayout layout, TemplateRequest request) {
-        layout.text("WHODAS 2.0", TITLE_SIZE, true, ColorConstants.BLACK, 0f);
-        layout.text("World Health Organization Disability Assessment Schedule 2.0",
-                SUBTITLE_SIZE, false, ColorConstants.DARK_GRAY, 2f);
         String version = request.version() == null ? "36-ITEM" : request.version();
         layout.text("Versione a " + version.toLowerCase(Locale.ROOT) + " - lingua: "
                 + (request.language() == null ? "it" : request.language()),
@@ -111,11 +109,14 @@ public class WhodasTemplatePdfService {
             layout.text("Tipo di compilazione: " + request.compileTypeLabel(),
                     SUBTITLE_SIZE, false, ColorConstants.DARK_GRAY, 2f);
         }
-        layout.horizontalRule(4f);
+        layout.space(6f);
     }
 
     private void drawPatientBlock(PdfLayout layout, TemplateRequest request) {
-        layout.text("Dati del paziente", DOMAIN_SIZE, true, ColorConstants.BLACK, 4f);
+        boolean isRequester = request.compileTypeLabel() != null
+                && (request.compileTypeLabel().equalsIgnoreCase("Autosomministrato")
+                    || request.compileTypeLabel().equalsIgnoreCase("Somministrato da un intervistatore"));
+        layout.text(isRequester ? "Dati del Richiedente" : "Dati del paziente", DOMAIN_SIZE, true, ColorConstants.BLACK, 4f);
 
         layout.fieldRow(2, new PdfField("Cognome", "patient.lastName", request.lastName()),
                 new PdfField("Nome", "patient.firstName", request.firstName()));
@@ -133,8 +134,7 @@ public class WhodasTemplatePdfService {
         layout.fieldRow(2, new PdfField("Intervistatore", "assessment.interviewer", request.interviewer()),
                 new PdfField("Data di compilazione", "assessment.date",
                         request.assessmentDate() == null ? null : request.assessmentDate().format(DATE_FORMATTER)));
-        layout.text("Tipo di compilazione", SMALL_SIZE, false, ColorConstants.DARK_GRAY, 0f);
-        layout.combo("assessment.compileType", compileTypeOptions(), request.compileTypeLabel());
+        layout.labelAndCombo("Tipo di compilazione", "assessment.compileType", compileTypeOptions(), request.compileTypeLabel(), true);
         layout.space(4f);
     }
 
@@ -143,8 +143,7 @@ public class WhodasTemplatePdfService {
                 BODY_SIZE, true, ColorConstants.BLACK, 2f);
         layout.text("Per ogni domanda scegli una sola risposta: "
                         + String.join("  |  ", WhodasScale.labels()) + ".",
-                SMALL_SIZE, false, ColorConstants.DARK_GRAY, 0f);
-        layout.horizontalRule(6f);
+                SMALL_SIZE, false, ColorConstants.DARK_GRAY, 8f);
     }
 
     // ------------------------------------------------------------------
@@ -156,7 +155,7 @@ public class WhodasTemplatePdfService {
         int drawnOnPage = 0;
         DomainType currentDomain = null;
 
-        for (WhodasItem item : WhodasItem.all()) {
+        for (WhodasItem item : WhodasItem.itemsForTemplate(request.templateCode())) {
             if (currentDomain != item.domain()) {
                 if (currentDomain != null && drawnOnPage > 0) {
                     layout.newPage();

@@ -21,7 +21,7 @@ import java.time.LocalDateTime;
  * {tipo_obj, type_message, oggetto, description, dataSpedizione,
  *  dataLettura, dataElimina} piu le info dell'operatore utente collegato
  * (user_id, username) e lo stato della notifica
- * ('SPEDITO','LETTO','MODIFICATO','CANCELLATO').
+ * ('SPEDITO','LETTO','MODIFICATO','CANCELLATO','PROGRAMMATO').
  */
 @Entity
 @Table(name = "notifications")
@@ -46,6 +46,10 @@ public class Notification {
     @Column(name = "type_message", nullable = false, length = 50)
     @Schema(description = "Message type", example = "INFO", requiredMode = Schema.RequiredMode.REQUIRED)
     private String typeMessage;
+
+    @Column(name = "priorita", nullable = false, length = 20)
+    @Schema(description = "Priority level", example = "MEDIA", defaultValue = "MEDIA")
+    private String priorita = "MEDIA";
 
     @Column(name = "oggetto", nullable = false, length = 255)
     @Schema(description = "Subject", example = "New assessment available", requiredMode = Schema.RequiredMode.REQUIRED)

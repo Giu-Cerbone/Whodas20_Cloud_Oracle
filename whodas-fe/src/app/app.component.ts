@@ -145,13 +145,15 @@ export class AppComponent implements OnInit, OnDestroy {
       'questionnaire': { normal: 'Questionario', proxy: 'Questionario' },
       'documents': { normal: 'Documenti', proxy: 'Documenti' },
       'reports': { normal: 'Certificati', proxy: 'Certificati' },
-      'users': { normal: 'Utenti', proxy: 'Utenti' }
+      'users': { normal: 'Utenti', proxy: 'Utenti' },
+      'notifications': { normal: 'Notifiche', proxy: 'Notifiche' }
     };
     const label = labels[key];
     return label ? (isProxyUser ? label.proxy : label.normal) : key;
   }
 
   getUserTypeLabel(): string {
+    if (this.canSeeUsers()) return 'Utente Admin/Speciale';
     const user = this.authService.getCurrentUser();
     if (!user || !user.userType) return 'N/D';
     switch (user.userType) {
@@ -173,6 +175,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   getUserTypeBadgeClass(): string {
+    if (this.canSeeUsers()) return 'badge bg-custom-user-type';
     const user = this.authService.getCurrentUser();
     if (!user || !user.userType) return 'badge bg-secondary';
     switch (user.userType) {
@@ -227,7 +230,7 @@ export class AppComponent implements OnInit, OnDestroy {
   clockHint(): string {
     const d = this.now;
     const opts: Intl.DateTimeFormatOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
-    const s = d.toLocaleString('it-IT', opts);
+    const s = d.toLocaleString('it-IT', opts).replace(/,/g, ' ');
     const months = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
     let out = s.charAt(0).toUpperCase() + s.slice(1);
     months.forEach(m => { out = out.replace(m, m.charAt(0).toUpperCase() + m.slice(1)); });

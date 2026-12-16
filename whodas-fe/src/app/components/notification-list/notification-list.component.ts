@@ -14,6 +14,7 @@ import { Notification, NotificationFilter, NotificationService } from '../../ser
 export class NotificationListComponent implements OnInit {
   activeFilter: NotificationFilter = 'unread';
   selectedNotification: Notification | null = null;
+  loadError = '';
 
   filters: { key: NotificationFilter; label: string; icon: string }[] = [
     { key: 'unread', label: 'Non lette', icon: 'fa-envelope' },
@@ -28,12 +29,21 @@ export class NotificationListComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.notificationService.loadNotifications().subscribe();
+    this.reloadNotifications();
     this.route.queryParamMap.subscribe(params => {
       const filter = params.get('filter') as NotificationFilter | null;
       if (filter && this.filters.some(f => f.key === filter)) {
         this.activeFilter = filter;
         this.selectedNotification = null;
+      }
+    });
+  }
+
+  reloadNotifications(): void {
+    this.loadError = '';
+    this.notificationService.loadNotifications().subscribe({
+      error: err => {
+        this.loadError = err.error?.message || 'Errore durante il caricamento delle notifiche';
       }
     });
   }

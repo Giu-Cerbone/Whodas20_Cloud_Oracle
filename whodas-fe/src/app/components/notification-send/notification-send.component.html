@@ -1,0 +1,136 @@
+<div class="notification-send-page py-4">
+<div class="notification-send-panel">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0"><i class="fas fa-paper-plane me-2 text-primary"></i>Invio Notifica</h2>
+    <button type="button" class="btn btn-outline-primary btn-sm" (click)="goToReceivedNotifications()">
+      <i class="fas fa-bell me-1"></i>Le mie notifiche ricevute
+    </button>
+  </div>
+
+  <div *ngIf="sentNotification" class="alert alert-success d-flex align-items-center" role="alert">
+    <i class="fas fa-check-circle me-2"></i>
+    <span>
+      Notifica
+      <strong>{{ sentNotification.stato === 'PROGRAMMATO' ? 'programmata' : 'inviata' }}</strong>
+      per <strong>{{ sentNotification.username }}</strong>
+      &mdash; <strong>{{ sentNotification.oggetto }}</strong>
+      con spedizione {{ sentNotification.dataSpedizione | date:'dd-MM-yyyy HH:mm' }}
+      <span *ngIf="sentNotification.priorita" class="badge ms-1" [ngClass]="{
+        'bg-secondary': sentNotification.priorita === 'BASSA',
+        'bg-primary': sentNotification.priorita === 'MEDIA',
+        'bg-warning text-dark': sentNotification.priorita === 'ALTA',
+        'bg-danger': sentNotification.priorita === 'URGENTE'
+      }">{{ sentNotification.priorita }}</span>.
+    </span>
+  </div>
+
+  <form [formGroup]="notificationForm" (ngSubmit)="onSubmit()">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="fas fa-user me-2"></i>Destinatario</h6>
+
+        <div *ngIf="usersError" class="alert alert-danger d-flex align-items-center" role="alert">
+          <i class="fas fa-exclamation-triangle me-2"></i>
+          <span>{{ usersError }}</span>
+          <button type="button" class="btn btn-sm btn-outline-danger ms-3" (click)="loadUsers()">
+            <i class="fas fa-rotate-right me-1"></i>Riprova
+          </button>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-12">
+            <label class="form-label" for="username">Utente Destinatario *</label>
+            <div class="user-combobox">
+              <input id="username" type="text" class="form-control" [(ngModel)]="userSearch"
+                     [ngModelOptions]="{standalone: true}"
+                     [placeholder]="usersLoading ? 'Caricamento utenti...' : 'Cerca per nome, cognome, username o email...'"
+                     autocomplete="off" [disabled]="usersLoading"
+                     (input)="onUserSearchInput($event)" (focus)="openUserDropdown()" (blur)="closeUserDropdownOnBlur()"
+                     [class.is-invalid]="notificationForm.get('username')?.invalid && notificationForm.get('username')?.touched">
+              <ul class="list-group user-dropdown shadow" *ngIf="userDropdownOpen">
+                <li class="list-group-item list-group-item-action" *ngFor="let user of filteredUsers" (mousedown)="selectUser(user)">
+                  {{ userLabel(user) }}<span class="text-muted" *ngIf="user.email"> &mdash; {{ user.email }}</span>
+                </li>
+                <li class="list-group-item disabled" *ngIf="!usersLoading && filteredUsers.length === 0">
+                  Nessun utente disponibile per la ricerca indicata.
+                </li>
+              </ul>
+              <div class="invalid-feedback">Seleziona l'utente destinatario</div>
+            </div>
+            <div class="form-text" *ngIf="selectedUser">
+              Destinatario: <strong>{{ selectedUser.username }}</strong>
+              <span *ngIf="selectedUser.email">&mdash; {{ selectedUser.email }}</span>
+            </div>
+          </div>
+        </div>
+
+        <hr>
+
+        <h6 class="fw-bold mb-3"><i class="fas fa-envelope me-2"></i>Contenuto della notifica</h6>
+        <div class="row g-3">
+          <div class="col-md-8">
+            <label class="form-label" for="oggetto">Titolo *</label>
+            <input id="oggetto" type="text" class="form-control" formControlName="oggetto" maxlength="255"
+                   placeholder="Titolo della notifica"
+                   [class.is-invalid]="notificationForm.get('oggetto')?.invalid && notificationForm.get('oggetto')?.touched">
+            <div class="invalid-feedback" *ngIf="notificationForm.get('oggetto')?.hasError('required')">
+              Il titolo è obbligatorio
+            </div>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label" for="priorita">Livello di priorità *</label>
+            <select id="priorita" class="form-select" formControlName="priorita"
+                    [class.is-invalid]="notificationForm.get('priorita')?.invalid && notificationForm.get('priorita')?.touched">
+              <option *ngFor="let priority of priorities" [value]="priority.value">{{ priority.label }}</option>
+            </select>
+            <div class="form-text">
+              Priorità attuale: <span [class]="getPriorityBadgeClass()">{{ notificationForm.get('priorita')?.value }}</span>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <label class="form-label" for="description">Corpo della notifica *</label>
+            <textarea id="description" class="form-control" formControlName="description" rows="5"
+                      placeholder="Testo della notifica..."
+                      [class.is-invalid]="notificationForm.get('description')?.invalid && notificationForm.get('description')?.touched"></textarea>
+            <div class="invalid-feedback">Il corpo della notifica è obbligatorio</div>
+          </div>
+        </div>
+
+        <hr>
+
+        <h6 class="fw-bold mb-3"><i class="fas fa-calendar-clock me-2"></i>Data di spedizione</h6>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="form-label" for="dataSpedizione">Data e ora di spedizione *</label>
+            <input id="dataSpedizione" type="text" class="form-control data-spedizione-input" readonly
+                   [value]="dataSpedizioneFormatted"
+                   [class.is-invalid]="notificationForm.get('dataSpedizione')?.invalid && notificationForm.get('dataSpedizione')?.touched">
+            <input type="hidden" formControlName="dataSpedizione">
+            <div class="invalid-feedback">La data di spedizione è obbligatoria</div>
+            <div class="form-text">
+              <span *ngIf="isScheduled">
+                <i class="fas fa-clock me-1"></i>Data futura: la notifica sarà recapitata automaticamente a partire dalla data indicata.
+              </span>
+              <span *ngIf="!isScheduled">
+                <i class="fas fa-bolt me-1"></i>La notifica sarà recapitata immediatamente alla conferma.
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card-footer text-end">
+        <button type="button" class="btn btn-secondary me-2" (click)="onReset()" [disabled]="sending">
+          <i class="fas fa-eraser me-1"></i>Pulisci
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="notificationForm.invalid || sending || usersLoading">
+          <i *ngIf="sending" class="fas fa-spinner fa-spin me-2"></i>
+          <i *ngIf="!sending" class="fas fa-paper-plane me-2"></i>
+          {{ isScheduled ? 'Programma invio' : 'Invia notifica' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+</div>

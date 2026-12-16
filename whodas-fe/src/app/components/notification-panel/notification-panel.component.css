@@ -3,6 +3,22 @@
   display: inline-block;
 }
 
+@keyframes notification-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  10% { transform: translateX(-2px) rotate(-10deg); }
+  20% { transform: translateX(2px) rotate(8deg); }
+  30% { transform: translateX(-2px) rotate(-8deg); }
+  40% { transform: translateX(2px) rotate(6deg); }
+  50% { transform: translateX(-1px) rotate(-4deg); }
+  60% { transform: translateX(1px) rotate(3deg); }
+  70% { transform: translateX(-1px) rotate(-2deg); }
+  80% { transform: translateX(0) rotate(1deg); }
+}
+
+.notification-shake {
+  animation: notification-shake 0.45s ease-in-out 6;
+}
+
 .notification-dropdown {
   position: absolute;
   top: 100%;
@@ -56,6 +72,8 @@
 }
 
 .notification-icon {
+  position: relative;
+  z-index: 10;
   flex-shrink: 0;
   font-size: 1.1rem;
   margin-top: 0.1rem;

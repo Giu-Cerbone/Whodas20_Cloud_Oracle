@@ -26,6 +26,10 @@ public class NotificationDto {
     @Schema(description = "Message type", example = "INFO")
     private String typeMessage;
 
+    @Builder.Default
+    @Schema(description = "Priority level", example = "MEDIA", allowableValues = {"BASSA", "MEDIA", "ALTA", "URGENTE"})
+    private String priorita = "MEDIA";
+
     @Schema(description = "Subject", example = "New assessment available")
     private String oggetto;
 

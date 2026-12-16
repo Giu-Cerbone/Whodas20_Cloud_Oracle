@@ -198,7 +198,7 @@
               <div class="col-md-3"><div class="detail-label">Numero Report</div><strong>{{ selected.reportNumber || '-' }}</strong></div>
                <div class="col-md-3"><div class="detail-label">{{ getPatientLabel() }}</div>{{ selected.patientName }}</div>
               <div class="col-md-3"><div class="detail-label">Valutazione</div>{{ selected.assessmentId }}</div>
-              <div class="col-md-3"><div class="detail-label">Data Somministrazione</div>{{ (selected.administrationDate | date:'dd/MM/yyyy') || '-' }}</div>
+              <div class="col-md-3"><div class="detail-label">Data Somministrazione</div>{{ (selected.administrationDate | date:'dd-MM-yyyy') || '-' }}</div>
               <div class="col-md-3"><div class="detail-label">Operatore</div>{{ selected.operatorName || '-' }}</div>
               <div class="col-md-3"><div class="detail-label">Disabilità %</div>{{ (selected.overallPercentDisability | ceilValue) ?? '-' }}</div>
               <div class="col-md-3"><div class="detail-label">Punteggio complesso</div>{{ (selected.overallComplexScore | ceilValue) ?? '-' }}</div>
@@ -276,7 +276,7 @@
                   <td>{{ r.patientName }}</td>
                   <td>{{ fiscalCodeOf(r) || '-' }}</td>
                   <td>{{ r.assessmentId }}</td>
-                  <td>{{ (r.administrationDate | date:'dd/MM/yyyy') || '-' }}</td>
+                  <td>{{ (r.administrationDate | date:'dd-MM-yyyy') || '-' }}</td>
                   <td class="text-end">{{ (r.overallPercentDisability | ceilValue) ?? '-' }}</td>
                   <td class="text-center">
                      <div class="btn-group btn-group-sm" role="group">

@@ -1,5 +1,5 @@
 <div class="notification-wrapper">
-  <button type="button" class="btn btn-outline-light btn-sm position-relative" (click)="togglePanel()" data-tooltip="Vedi Notifiche">
+  <button type="button" class="btn btn-outline-light btn-sm position-relative" [class.notification-shake]="isShaking" (click)="togglePanel()" data-tooltip="Vedi Notifiche">
     <i class="fas fa-bell me-1"></i>
     <span *ngIf="unreadCount > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
       {{ unreadCount > 99 ? '99+' : unreadCount }}
@@ -29,21 +29,34 @@
            class="notification-item"
            [class.notification-unread]="notification.dataLettura === null"
            (click)="openNotification(notification)">
-        <div class="notification-icon">
+        <div class="notification-icon" [attr.data-tooltip]="'Tipo priorita : ' + (notification.priorita || 'MEDIA')">
           <i *ngIf="notification.typeMessage === 'Warning'" class="fas fa-exclamation-triangle text-warning"></i>
           <i *ngIf="notification.typeMessage === 'Info'" class="fas fa-info-circle text-info"></i>
           <i *ngIf="notification.typeMessage === 'Error'" class="fas fa-exclamation-circle text-danger"></i>
-          <i *ngIf="notification.typeMessage !== 'Warning' && notification.typeMessage !== 'Info' && notification.typeMessage !== 'Error'" class="fas fa-bell text-primary"></i>
+          <i *ngIf="notification.typeMessage !== 'Warning' && notification.typeMessage !== 'Info' && notification.typeMessage !== 'Error'"
+             class="fas fa-bell"
+             [ngClass]="{
+               'text-secondary': notification.priorita === 'BASSA',
+               'text-primary': notification.priorita === 'MEDIA' || !notification.priorita,
+               'text-warning': notification.priorita === 'ALTA',
+               'text-danger': notification.priorita === 'URGENTE'
+             }"></i>
         </div>
         <div class="notification-content">
           <div class="notification-oggetto" [attr.data-tooltip]="notification.oggetto">
             {{ notification.oggetto }}
+            <span *ngIf="notification.priorita" class="badge ms-1" [ngClass]="{
+              'bg-secondary': notification.priorita === 'BASSA',
+              'bg-primary': notification.priorita === 'MEDIA',
+              'bg-warning text-dark': notification.priorita === 'ALTA',
+              'bg-danger': notification.priorita === 'URGENTE'
+            }">{{ notification.priorita }}</span>
           </div>
           <div class="notification-description" [attr.data-tooltip]="notification.description">
             {{ notification.description | slice: 0:100 }}<span *ngIf="notification.description.length > 100">...</span>
           </div>
           <div class="notification-time">
-            <i class="fas fa-clock me-1"></i>{{ notification.dataSpedizione | date:'dd/MM/yyyy HH:mm' }}
+            <i class="fas fa-clock me-1"></i>{{ notification.dataSpedizione | date:'dd-MM-yyyy HH:mm' }}
           </div>
         </div>
         <button class="btn btn-sm btn-outline-secondary notification-delete" (click)="$event.stopPropagation(); deleteNotification(notification)" data-tooltip="Elimina">

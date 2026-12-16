@@ -87,7 +87,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   clockHint(): string {
     const d = this.now;
-    const s = d.toLocaleString('it-IT', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const s = d.toLocaleString('it-IT', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }).replace(/,/g, ' ');
     const months = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
     let out = s.charAt(0).toUpperCase() + s.slice(1);
     months.forEach(m => { out = out.replace(m, m.charAt(0).toUpperCase() + m.slice(1)); });

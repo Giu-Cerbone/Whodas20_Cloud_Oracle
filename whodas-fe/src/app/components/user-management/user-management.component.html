@@ -50,7 +50,7 @@
               <td>{{ user.email }}</td>
               <td><code>{{ user.fiscalCode }}</code></td>
               <td><span [class]="getStatusClass(user.status)">{{ user.status }}</span></td>
-              <td>{{ user.registeredAt | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>{{ user.registeredAt | date:'dd-MM-yyyy HH:mm' }}</td>
             </tr>
           </tbody>
         </table>

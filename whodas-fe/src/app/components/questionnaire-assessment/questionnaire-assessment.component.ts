@@ -638,10 +638,10 @@ export class QuestionnaireAssessmentComponent implements OnInit {
   formatDate(dateStr: string | undefined): string {
     if (!dateStr) return '-';
     try {
-      return new Date(dateStr).toLocaleDateString('it-IT', { 
-        day: '2-digit', month: '2-digit', year: 'numeric',
-        hour: '2-digit', minute: '2-digit'
-      });
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      const pad = (n: number) => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
     } catch {
       return dateStr;
     }
@@ -756,7 +756,7 @@ export class QuestionnaireAssessmentComponent implements OnInit {
 
     this.isDownloadingTemplate = true;
 
-    // Map version ID to compileTypeId for backend
+    // Map version ID to compileTypeId, compileTypeLabel and templateCode for backend
     const versionToCompileTypeId: Record<string, number> = {
       '36-interviewer': 1,
       '36-self': 2,
@@ -767,11 +767,35 @@ export class QuestionnaireAssessmentComponent implements OnInit {
       '12+24-interviewer': 7,
     };
 
+    const versionToCompileTypeLabel: Record<string, string> = {
+      '36-interviewer': 'Somministrato da un intervistatore',
+      '36-self': 'Autosomministrato',
+      '36-proxy': 'Proxy',
+      '12-interviewer': 'Somministrato da un intervistatore',
+      '12-self': 'Autosomministrato',
+      '12-proxy': 'Proxy',
+      '12+24-interviewer': 'Somministrato da un intervistatore',
+    };
+
+    const versionToTemplateCode: Record<string, string> = {
+      '36-interviewer': 'WHODAS2-36',
+      '36-self': 'WHODAS2-36',
+      '36-proxy': 'WHODAS2-36',
+      '12-interviewer': 'WHODAS2-12',
+      '12-self': 'WHODAS2-12',
+      '12-proxy': 'WHODAS2-12',
+      '12+24-interviewer': 'WHODAS2-12+24',
+    };
+
     const compileTypeId = versionToCompileTypeId[this.selectedVersionForDownload.id];
+    const compileTypeLabel = versionToCompileTypeLabel[this.selectedVersionForDownload.id];
+    const templateCode = versionToTemplateCode[this.selectedVersionForDownload.id];
     
     const params: DocumentTemplateParams = {
       patientId: this.selectedPatient.id,
       compileTypeId,
+      compileTypeLabel,
+      templateCode,
       fillAnswers: false,
       disposition: 'attachment'
     };

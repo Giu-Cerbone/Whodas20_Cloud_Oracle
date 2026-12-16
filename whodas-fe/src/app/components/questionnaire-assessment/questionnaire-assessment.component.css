@@ -190,3 +190,46 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Template download modal: limited height, scrollable body, fixed footer */
+.modal-template-download {
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-template-download .modal-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 95vh;
+}
+
+.modal-template-download .modal-header {
+  padding: 0.5rem 1rem;
+}
+
+.modal-template-download .modal-title {
+  font-size: 1rem;
+}
+
+.modal-template-download .modal-body {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  padding: 0.75rem 1rem;
+}
+
+.modal-template-download .modal-body .alert-info {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.modal-template-download .modal-body .row {
+  margin-bottom: 0.5rem;
+}
+
+.modal-template-download .modal-footer {
+  flex-shrink: 0;
+  padding: 0.5rem 1rem;
+}

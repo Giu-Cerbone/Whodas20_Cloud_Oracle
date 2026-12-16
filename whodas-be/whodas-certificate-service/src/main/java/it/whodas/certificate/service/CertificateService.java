@@ -104,6 +104,33 @@ public class CertificateService {
         repository.findById(id).ifPresent(repository::delete);
     }
 
+    public CertificateDto update(Long id, CertificateDto dto, String registeredUserUid) {
+        Certificate entity = findEntity(id, registeredUserUid);
+        
+        if (dto.getCertificateNumber() != null) entity.setCertificateNumber(dto.getCertificateNumber());
+        if (dto.getAssessmentId() != null) entity.setAssessmentId(dto.getAssessmentId());
+        if (dto.getPatientId() != null) entity.setPatientId(dto.getPatientId());
+        if (dto.getPatientName() != null) entity.setPatientName(dto.getPatientName());
+        if (dto.getIssueDate() != null) entity.setIssueDate(LocalDateTime.parse(dto.getIssueDate(), ISO));
+        if (dto.getValidUntil() != null) entity.setValidUntil(LocalDateTime.parse(dto.getValidUntil(), ISO));
+        if (dto.getStatus() != null) entity.setStatus(dto.getStatus());
+        if (dto.getOverallPercentDisability() != null) entity.setOverallPercentDisability(dto.getOverallPercentDisability());
+        if (dto.getOverallComplexScore() != null) entity.setOverallComplexScore(dto.getOverallComplexScore());
+        if (dto.getCertifyingBody() != null) entity.setCertifyingBody(dto.getCertifyingBody());
+        if (dto.getDoctorName() != null) entity.setDoctorName(dto.getDoctorName());
+        if (dto.getDoctorLicense() != null) entity.setDoctorLicense(dto.getDoctorLicense());
+        if (dto.getNotes() != null) entity.setNotes(dto.getNotes());
+        
+        entity.setUpdatedAt(LocalDateTime.now());
+        
+        if (dto.getDomainScores() != null) {
+            entity.getDomainScores().clear();
+            entity.getDomainScores().addAll(toEntities(dto.getDomainScores(), entity));
+        }
+        
+        return toDto(repository.save(entity));
+    }
+
     private void requireMandatoryFields(CertificateDto dto) {
         if (dto.getAssessmentId() == null) {
             throw new WhodasException("Assessment ID is required", "VALIDATION_ERROR");

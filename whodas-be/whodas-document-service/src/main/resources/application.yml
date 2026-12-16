@@ -15,8 +15,8 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
-    show-sql: true
+        format_sql: false
+    show-sql: false
   servlet:
     multipart:
       # I documenti WHODAS 2.0 scansionati possono essere pesanti: 20 MB per
@@ -76,5 +76,5 @@ logging:
   pattern:
     file: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n"
   level:
-    it.whodas.document: DEBUG
-    org.hibernate.SQL: DEBUG
+    it.whodas.document: INFO
+    org.hibernate.SQL: WARN

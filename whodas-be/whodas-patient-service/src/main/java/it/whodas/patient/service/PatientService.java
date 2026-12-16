@@ -90,6 +90,11 @@ public class PatientService {
         return list.stream().map(this::toDto).collect(Collectors.toList());
     }
 
+    public List<PatientDto> findByRegisteredUserUid(String registeredUserUid) {
+        List<Patient> list = repository.findAllByRegisteredUserUid(registeredUserUid);
+        return list.stream().map(this::toDto).collect(Collectors.toList());
+    }
+
     public List<PatientDto> findAll(String registeredUserUid) {
         List<Patient> list = StringUtils.hasText(registeredUserUid)
                 ? repository.findAllByRegisteredUserUid(registeredUserUid)

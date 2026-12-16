@@ -19,6 +19,13 @@ import com.itextpdf.forms.fields.TextFormFieldBuilder;
 import it.whodas.document.parser.WhodasItem;
 import it.whodas.document.parser.WhodasScale;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.itextpdf.io.image.ImageData;
+import com.itextpdf.io.image.ImageDataFactory;
+import com.itextpdf.kernel.pdf.xobject.PdfImageXObject;
+
 /**
  * Motore di impaginazione del modello: scrive il testo e colloca i campi modulo
  * nelle coordinate esatte della pagina.
@@ -32,12 +39,15 @@ class PdfLayout {
 
     private static final float MARGIN_LEFT = 36f;
     private static final float MARGIN_RIGHT = 36f;
-    private static final float MARGIN_TOP = 40f;
+    private static final float MARGIN_TOP = 10f;
     private static final float MARGIN_BOTTOM = 46f;
     private static final float FIELD_HEIGHT = 14f;
     private static final float FIELD_GAP = 6f;
-    private static final float FIELD_PADDING = 4f;
+    private static final float FIELD_PADDING = 8f;
     private static final float SCORE_FIELD_WIDTH = 132f;
+    private static final float HEADER_HEIGHT = 80f;
+
+    private static final Logger log = LoggerFactory.getLogger(PdfLayout.class);
 
     private final PdfDocument document;
     private final PdfFont regular;
@@ -60,16 +70,64 @@ class PdfLayout {
     void newPage() {
         page = document.addNewPage();
         canvas = new PdfCanvas(page);
-        cursor = MARGIN_TOP;
         pageNumber++;
+        drawHeaderImage();
         drawFooter();
+        cursor = MARGIN_TOP + HEADER_HEIGHT + 8f;
+    }
+
+    /** Disegna il logo dell'originale in alto a sinistra e avanza il cursore di layout. */
+    void drawLogo() {
+        try (var in = getClass().getResourceAsStream("/logo/whodas20.jpg")) {
+            if (in == null) {
+                return;
+            }
+            ImageData logoData = ImageDataFactory.create(in.readAllBytes());
+            float logoW = 55f;
+            float logoH = logoW * logoData.getHeight() / logoData.getWidth();
+            float logoX = MARGIN_LEFT;
+            float logoY = page.getPageSize().getHeight() - MARGIN_TOP - logoH;
+            canvas.addImageAt(logoData, logoX, logoY, true);
+            cursor += logoH + 6f;
+        } catch (Exception ex) {
+            log.debug("Impossibile disegnare il logo nell'intestazione PDF: {}", ex.getMessage());
+        }
+    }
+
+    /** Disegna l'immagine dell'header (whodas20_text.jpg) centrata nell'area header
+     *  di altezza fissa HEADER_HEIGHT, su ogni pagina. */
+    void drawHeaderImage() {
+        try (var in = getClass().getResourceAsStream("/logo/whodas20_text.jpg")) {
+            if (in == null) {
+                return;
+            }
+            ImageData imgData = ImageDataFactory.create(in.readAllBytes());
+            float imgW = contentWidth();
+            float imgH = imgW * imgData.getHeight() / imgData.getWidth();
+            float maxImgH = 75f;
+            if (imgH > maxImgH) {
+                imgH = maxImgH;
+                imgW = imgH * imgData.getWidth() / imgData.getHeight();
+            }
+            float headerTop = page.getPageSize().getHeight() - MARGIN_TOP;
+            float headerBottom = headerTop - HEADER_HEIGHT;
+            float imgX = MARGIN_LEFT;
+            float imgY = headerTop - imgH; // allineamento on top
+            PdfImageXObject xobj = new PdfImageXObject(imgData);
+            canvas.saveState();
+            canvas.concatMatrix(imgW / xobj.getWidth(), 0, 0, imgH / xobj.getHeight(), imgX, imgY);
+            canvas.addXObject(xobj);
+            canvas.restoreState();
+        } catch (Exception ex) {
+            log.debug("Impossibile disegnare l'immagine header nel PDF: {}", ex.getMessage());
+        }
     }
 
     private void drawFooter() {
         canvas.setStrokeColor(ColorConstants.LIGHT_GRAY).setLineWidth(0.5f)
                 .moveTo(MARGIN_LEFT, MARGIN_BOTTOM - 14f).lineTo(contentWidth(), MARGIN_BOTTOM - 14f).stroke();
         canvas.setFontAndSize(regular, 7.5f).setFillColor(ColorConstants.DARK_GRAY);
-        canvas.beginText().moveText(contentWidth(), MARGIN_BOTTOM - 24f)
+        canvas.beginText().moveText(MARGIN_LEFT, MARGIN_BOTTOM - 24f)
                 .showText("WHODAS 2.0 - documento generato dal sistema - pagina " + pageNumber)
                 .endText();
     }
@@ -123,26 +181,50 @@ class PdfLayout {
         cursor += 3f;
     }
 
-    /** Riga di campi di testo, suddivisa in colonne uguali. */
+    /** Riga di campi di testo, suddivisa in colonne uguali. Label e campo sono
+     *  affiancati sulla stessa riga orizzontale, con campi editabili più corti
+     *  rispetto alla larghezza della colonna. */
     void fieldRow(int columns, PdfField... fields) {
         float labelSize = 7.5f;
         float width = (contentWidth() - FIELD_GAP * (columns - 1)) / columns;
+        if (!canFit(labelSize + FIELD_HEIGHT + FIELD_PADDING)) {
+            newPage();
+        }
+        // Posiziona il campo leggermente sopra la label per un migliore allineamento visivo
+        float fieldBottom = page.getPageSize().getHeight() - cursor - FIELD_HEIGHT * 0.05f;
         for (int index = 0; index < fields.length && index < columns; index++) {
             float x = MARGIN_LEFT + index * (width + FIELD_GAP);
-            if (!canFit(labelSize + FIELD_HEIGHT + FIELD_PADDING)) {
-                newPage();
-            }
             PdfField field = fields[index];
-            label(field.label() == null ? "" : field.label(), x, baseline(labelSize), labelSize);
-            cursor += labelSize * 1.2f;
-            addTextField(field.name(), x, width, field.value() == null ? "" : field.value());
-            cursor += FIELD_HEIGHT + FIELD_PADDING;
+            String labelText = field.label() == null ? "" : field.label();
+            float labelW = regular.getWidth(labelText, labelSize);
+            float fieldX = x + labelW + 6f;
+            float fieldW = Math.min(width - labelW - 10f, width * 0.55f);
+            if (fieldW < 40f) fieldW = 40f;
+            float labelY = fieldBottom + FIELD_HEIGHT * 0.5f;
+            label(labelText, x, labelY, labelSize);
+            addTextFieldAt(field.name(), fieldX, fieldW, field.value() == null ? "" : field.value(), fieldBottom);
         }
+        cursor += FIELD_HEIGHT + FIELD_PADDING;
+    }
+
+    /** Campo testo posizionato a una y assoluta specifica (stessa linea del label). */
+    private void addTextFieldAt(String name, float x, float width, String value, float fieldBottom) {
+        PdfTextFormField field = new TextFormFieldBuilder(document, name)
+                .setWidgetRectangle(new Rectangle(x, fieldBottom, width, FIELD_HEIGHT))
+                .setPage(page)
+                .createText();
+        field.setFont(regular).setFontSize(9f);
+        field.setAlternativeName(name);
+        if (value != null && !value.isBlank()) {
+            field.setValue(value);
+        }
+        acroForm.addField(field);
     }
 
     /** Campo a tendina: le opzioni sono testo libero, il valore selezionato coincide
- *  con l'opzione mostrata, cosi' il campo resta leggibile in un secondo passaggio. */
-    void combo(String name, String[] options, String selected) {
+     *  con l'opzione mostrata, cosi' il campo resta leggibile in un secondo passaggio.
+     *  Se readonly e' true il campo non e' modificabile nel PDF compilabile. */
+    void combo(String name, String[] options, String selected, boolean readonly) {
         if (!canFit(FIELD_HEIGHT + FIELD_PADDING)) {
             newPage();
         }
@@ -157,6 +239,41 @@ class PdfLayout {
         combo.setAlternativeName(name);
         if (selected != null && !selected.isBlank()) {
             combo.setValue(selected);
+        }
+        if (readonly) {
+            combo.setReadOnly(true);
+        }
+        acroForm.addField(combo);
+        cursor += height + FIELD_PADDING;
+    }
+
+    /** Label e campo a tendina affiancati sulla stessa riga. Il valore e' in grassetto. */
+    void labelAndCombo(String labelText, String name, String[] options, String selected, boolean readonly) {
+        if (!canFit(FIELD_HEIGHT + FIELD_PADDING)) {
+            newPage();
+        }
+        float height = FIELD_HEIGHT + 3f;
+        float bottom = page.getPageSize().getHeight() - cursor - height;
+        float labelSize = 7.5f;
+        float labelW = regular.getWidth(labelText, labelSize);
+        float labelY = bottom + height * 0.5f;
+        canvas.setFontAndSize(regular, labelSize).setFillColor(ColorConstants.BLACK);
+        canvas.beginText().moveText(MARGIN_LEFT, labelY).showText(labelText).endText();
+        float fieldX = MARGIN_LEFT + labelW + 8f;
+        float fieldW = 260f - labelW - 8f;
+        if (fieldW < 40f) fieldW = 40f;
+        PdfChoiceFormField combo = new ChoiceFormFieldBuilder(document, name)
+                .setWidgetRectangle(new Rectangle(fieldX, bottom + 2f, fieldW, height))
+                .setPage(page)
+                .setOptions(options)
+                .createComboBox();
+        combo.setFont(bold).setFontSize(9f);
+        combo.setAlternativeName(name);
+        if (selected != null && !selected.isBlank()) {
+            combo.setValue(selected);
+        }
+        if (readonly) {
+            combo.setReadOnly(true);
         }
         acroForm.addField(combo);
         cursor += height + FIELD_PADDING;
@@ -207,7 +324,7 @@ class PdfLayout {
         note.setAlternativeName("Nota per l'item " + item.officialCode());
         acroForm.addField(note);
 
-        cursor += height + FIELD_PADDING + 3f;
+        cursor += height + FIELD_PADDING + 8f;
     }
 
     private void addTextField(String name, float x, float width, String value) {

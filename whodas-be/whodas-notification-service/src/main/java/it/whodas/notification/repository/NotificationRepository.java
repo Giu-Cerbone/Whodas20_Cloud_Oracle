@@ -1,5 +1,6 @@
 package it.whodas.notification.repository;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -23,6 +24,18 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
     List<Notification> findByUsernameAndDataLetturaIsNotNullAndDataEliminaIsNullOrderByDataSpedizioneDesc(String username);
 
     long countByUsernameAndDataLetturaIsNullAndDataEliminaIsNull(String username);
+
+    List<Notification> findByUsernameAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(String username, LocalDateTime dataSpedizione);
+
+    List<Notification> findByUsernameAndDataLetturaIsNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(String username, LocalDateTime dataSpedizione);
+
+    List<Notification> findByUsernameAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(String username, LocalDateTime dataSpedizione);
+
+    List<Notification> findByUsernameAndDataLetturaIsNotNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(String username, LocalDateTime dataSpedizione);
+
+    long countByUsernameAndDataLetturaIsNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqual(String username, LocalDateTime dataSpedizione);
+
+    List<Notification> findByStatoAndDataSpedizioneLessThanEqualOrderByDataSpedizioneAsc(String stato, LocalDateTime dataSpedizione);
 
     @Modifying
     @Transactional

@@ -1,0 +1,55 @@
+.notification-send-page {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.notification-send-panel {
+  width: 100%;
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.user-combobox {
+  position: relative;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  max-height: 260px;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+.user-dropdown .list-group-item-action {
+  cursor: pointer;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 6px 10px;
+  font-weight: 500;
+}
+
+.data-spedizione-input {
+  width: 170px;
+  max-width: 170px;
+}

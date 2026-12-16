@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS registered_users (
     ldap_uid         VARCHAR(100) NOT NULL UNIQUE,
     keycloak_user_id VARCHAR(100),
     registered_at    TIMESTAMP    NOT NULL DEFAULT now(),
-    modified_at      TIMESTAMP
+    modified_at      TIMESTAMP,
+    password_temporary BOOLEAN DEFAULT FALSE
 );
 
 -- Vincolo di integrita': stato ammesso

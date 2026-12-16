@@ -40,6 +40,8 @@
 }
 
 .notification-icon {
+  position: relative;
+  z-index: 10;
   width: 1.5rem;
   text-align: center;
 }

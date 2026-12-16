@@ -35,6 +35,12 @@ public class DocumentTemplateService {
     /** Unico modello supportato: la versione a 36 item del questionario WHODAS 2.0. */
     public static final String TEMPLATE_36 = "WHODAS2-36";
 
+    /** Modello breve a 12 item (domini COGNITION e MOBILITY). */
+    public static final String TEMPLATE_12 = "WHODAS2-12";
+
+    /** Modello esteso a 12+24 item (tutti e 36 gli item). */
+    public static final String TEMPLATE_12PLUS24 = "WHODAS2-12+24";
+
     private final WhodasTemplatePdfService pdfService;
     private final PatientServiceClient patientClient;
     private final AssessmentServiceClient assessmentClient;
@@ -51,27 +57,47 @@ public class DocumentTemplateService {
     }
 
     public List<DocumentTemplateDto> templates() {
-        return List.of(new DocumentTemplateDto(TEMPLATE_36,
-                "Versione a 36 item, autosomministrata",
-                "Modello ufficiale WHODAS 2.0 a 36 item, 6 domini: 36 caselle di risposta "
-                        + "(scala 0-4), campi per i dati del paziente, l'intervistatore e le note.",
-                36, "it"));
+        return List.of(
+                new DocumentTemplateDto(TEMPLATE_36,
+                        "WHODAS 2.0 - 36 item",
+                        "Versione completa a 36 item, 6 domini: 36 caselle di risposta (scala 0-4), campi per i dati del paziente, l'intervistatore e le note.",
+                        36, "it"),
+                new DocumentTemplateDto(TEMPLATE_12,
+                        "WHODAS 2.0 - 12 item",
+                        "Versione breve a 12 item (domini COGNITION e MOBILITY): 12 caselle di risposta, campi per i dati del paziente e l'intervistatore.",
+                        12, "it"),
+                new DocumentTemplateDto(TEMPLATE_12PLUS24,
+                        "WHODAS 2.0 - 12+24 item",
+                        "Versione estesa a 36 item (12 principali + 24 aggiuntive su funzionamento), 6 domini, campi per i dati del paziente, l'intervistatore e le note.",
+                        36, "it")
+        );
     }
 
-    public Resource generate(Long patientId, Long compileTypeId, String interviewer, LocalDate assessmentDate,
+    public Resource generate(Long patientId, Long compileTypeId, String templateCode, String compileTypeLabel, String interviewer, LocalDate assessmentDate,
                              boolean fillAnswers, Long assessmentId) {
         PatientDto patient = patientId == null ? null
                 : patientClient.findById(patientId).orElse(null);
         if (patientId != null && patient == null) {
             log.info("Paziente {} non trovato: il modello viene generato vuoto", patientId);
         }
-        String compileTypeLabel = questionnaireClient.compileTypeLabel(compileTypeId);
+        if (compileTypeLabel == null || compileTypeLabel.isBlank()) {
+            compileTypeLabel = questionnaireClient.compileTypeLabel(compileTypeId);
+        }
         Map<String, Integer> answers = fillAnswers
                 ? answersOf(patient, assessmentId)
                 : Map.of();
 
+        String version = switch (templateCode) {
+            case TEMPLATE_12 -> "12-ITEM";
+            case TEMPLATE_12PLUS24 -> "12+24-ITEM";
+            default -> "36-ITEM";
+        };
+        if (templateCode == null) {
+            templateCode = TEMPLATE_36;
+        }
+
         TemplateRequest request = new TemplateRequest(
-                TEMPLATE_36, "36-ITEM", "it", compileTypeId, compileTypeLabel,
+                templateCode, version, "it", compileTypeId, compileTypeLabel,
                 patient == null ? null : patient.getId(),
                 patient == null ? null : patient.getFirstName(),
                 patient == null ? null : patient.getLastName(),

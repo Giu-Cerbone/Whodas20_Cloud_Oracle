@@ -40,6 +40,8 @@ export interface DocumentTemplate {
 export interface DocumentTemplateParams {
   patientId?: number;
   compileTypeId?: number;
+  compileTypeLabel?: string;
+  templateCode?: string;
   interviewer?: string;
   assessmentDate?: string;
   fillAnswers?: boolean;
@@ -229,6 +231,12 @@ export class DocumentService {
     }
     if (params.compileTypeId !== undefined && params.compileTypeId !== null) {
       httpParams = httpParams.set('compileTypeId', String(params.compileTypeId));
+    }
+    if (params.templateCode) {
+      httpParams = httpParams.set('templateCode', params.templateCode);
+    }
+    if (params.compileTypeLabel) {
+      httpParams = httpParams.set('compileTypeLabel', params.compileTypeLabel);
     }
     if (params.interviewer) {
       httpParams = httpParams.set('interviewer', params.interviewer);

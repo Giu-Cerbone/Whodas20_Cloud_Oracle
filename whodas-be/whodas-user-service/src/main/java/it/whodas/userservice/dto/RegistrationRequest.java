@@ -34,21 +34,6 @@ public class RegistrationRequest {
     @Size(min = 16, max = 16)
     private String fiscalCode;
 
-    @Size(max = 255)
-    private String address;
-
-    @Size(max = 10)
-    private String postalCode;
-
-    @Size(max = 100)
-    private String comune;
-
-    @Size(max = 100)
-    private String city;
-
-    @Size(max = 20)
-    private String phone;
-
     @NotBlank
     @Email
     @Size(max = 255)

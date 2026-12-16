@@ -47,9 +47,10 @@ public class DocumentTemplateController {
      *
      * @param patientId     paziente da usare come riferimento per la testata
      * @param compileTypeId tipo di compilazione (tab_type_compile_quest)
+     * @param templateCode  codice del modello (WHODAS2-36, WHODAS2-12, WHODAS2-12+24)
      * @param interviewer   nome dell'intervistatore
      * @param assessmentDate data di compilazione da riportare sul modello
-     * @param fillAnswers   riporta sul modello le risposte gia' registrate
+     * @param fillAnswers   riporta sul modello le risposte giŕ registrate
      * @param assessmentId  assessment da cui prendere le risposte
      * @param disposition   attachment (scarica) oppure inline (anteprima)
      */
@@ -57,13 +58,15 @@ public class DocumentTemplateController {
     public ResponseEntity<Resource> templatePdf(
             @RequestParam(required = false) Long patientId,
             @RequestParam(required = false) Long compileTypeId,
+            @RequestParam(required = false) String templateCode,
+            @RequestParam(required = false) String compileTypeLabel,
             @RequestParam(required = false) String interviewer,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate assessmentDate,
             @RequestParam(required = false, defaultValue = "false") boolean fillAnswers,
             @RequestParam(required = false) Long assessmentId,
             @RequestParam(required = false, defaultValue = "attachment") String disposition) {
 
-        Resource pdf = templateService.generate(patientId, compileTypeId, interviewer, assessmentDate,
+        Resource pdf = templateService.generate(patientId, compileTypeId, templateCode, compileTypeLabel, interviewer, assessmentDate,
                 fillAnswers, assessmentId);
         String fileName = fileNameOf(patientId, compileTypeId, assessmentDate);
         boolean inline = "inline".equalsIgnoreCase(disposition);

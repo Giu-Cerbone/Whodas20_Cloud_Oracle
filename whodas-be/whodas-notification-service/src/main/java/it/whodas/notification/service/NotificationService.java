@@ -1,6 +1,7 @@
 package it.whodas.notification.service;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -29,6 +30,12 @@ public class NotificationService {
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
 
+    private static final ZoneId NOTIFICATION_ZONE = ZoneId.of("Europe/Rome");
+
+    private static LocalDateTime nowInNotificationZone() {
+        return LocalDateTime.now(NOTIFICATION_ZONE);
+    }
+
     private final NotificationRepository repository;
     private final SseEmitterRegistry registry;
 
@@ -42,33 +49,69 @@ public class NotificationService {
      * tramite SSE.
      */
     public NotificationDto create(NotificationDto dto) {
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = nowInNotificationZone();
+        LocalDateTime dataSpedizione = dto.getDataSpedizione() != null ? dto.getDataSpedizione() : now;
+        boolean programmata = dataSpedizione.isAfter(now);
 
         Notification entity = new Notification();
         entity.setTipoObj(dto.getTipoObj() != null ? dto.getTipoObj() : "notifiche");
         entity.setTypeMessage(dto.getTypeMessage() != null ? dto.getTypeMessage() : "Info");
+        entity.setPriorita(normalizePriorita(dto.getPriorita()));
         entity.setOggetto(dto.getOggetto());
         entity.setDescription(dto.getDescription());
-        entity.setDataSpedizione(dto.getDataSpedizione() != null ? dto.getDataSpedizione() : now);
+        entity.setDataSpedizione(dataSpedizione);
         entity.setDataLettura(dto.getDataLettura());
         entity.setDataElimina(dto.getDataElimina());
-        entity.setStato(dto.getStato() != null ? dto.getStato() : "SPEDITO");
+        entity.setStato(programmata ? "PROGRAMMATO"
+                : (dto.getStato() != null && !dto.getStato().isBlank() ? dto.getStato() : "SPEDITO"));
         entity.setUserId(dto.getUserId());
         entity.setUsername(dto.getUsername());
         entity.setCreatedAt(now);
         entity.setUpdatedAt(now);
 
         Notification saved = repository.save(entity);
-        log.info("Notifica creata: id={} username={} oggetto={} stato={}",
-                saved.getId(), saved.getUsername(), saved.getOggetto(), saved.getStato());
+        log.info("Notifica creata: id={} username={} oggetto={} priorita={} stato={}",
+                saved.getId(), saved.getUsername(), saved.getOggetto(), saved.getPriorita(), saved.getStato());
 
         NotificationDto result = toDto(saved);
 
-        if (saved.getUsername() != null && !saved.getUsername().isBlank()) {
+        if (!programmata && saved.getUsername() != null && !saved.getUsername().isBlank()) {
             registry.push(saved.getUsername(), result);
         }
 
         return result;
+    }
+
+    @Transactional
+    public List<NotificationDto> dispatchScheduledNotifications() {
+        LocalDateTime now = nowInNotificationZone();
+        List<Notification> due = repository.findByStatoAndDataSpedizioneLessThanEqualOrderByDataSpedizioneAsc("PROGRAMMATO", now);
+        List<NotificationDto> dispatched = new java.util.ArrayList<>();
+        for (Notification entity : due) {
+            entity.setStato("SPEDITO");
+            entity.setUpdatedAt(now);
+            Notification saved = repository.saveAndFlush(entity);
+            NotificationDto dto = toDto(saved);
+            dispatched.add(dto);
+            if (saved.getUsername() != null && !saved.getUsername().isBlank()) {
+                registry.push(saved.getUsername(), dto);
+            }
+        }
+        if (!dispatched.isEmpty()) {
+            log.info("Spedite {} notifiche programmate scadute", dispatched.size());
+        }
+        return dispatched;
+    }
+
+    static String normalizePriorita(String priorita) {
+        if (priorita == null || priorita.isBlank()) {
+            return "MEDIA";
+        }
+        String normalized = priorita.trim().toUpperCase(java.util.Locale.ROOT);
+        return switch (normalized) {
+            case "BASSA", "MEDIA", "ALTA", "URGENTE" -> normalized;
+            default -> "MEDIA";
+        };
     }
 
     @Transactional(readOnly = true)
@@ -76,7 +119,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return List.of();
         }
-        return repository.findByUsernameOrderByDataSpedizioneDesc(username).stream()
+        return repository.findByUsernameAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(username, nowInNotificationZone()).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
@@ -86,7 +129,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return List.of();
         }
-        return repository.findByUsernameAndDataLetturaIsNullAndDataEliminaIsNullOrderByDataSpedizioneDesc(username).stream()
+        return repository.findByUsernameAndDataLetturaIsNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(username, nowInNotificationZone()).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
@@ -96,7 +139,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return 0;
         }
-        return repository.countByUsernameAndDataLetturaIsNullAndDataEliminaIsNull(username);
+        return repository.countByUsernameAndDataLetturaIsNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqual(username, nowInNotificationZone());
     }
 
     @Transactional(readOnly = true)
@@ -104,7 +147,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return List.of();
         }
-        return repository.findByUsernameAndDataLetturaIsNotNullAndDataEliminaIsNullOrderByDataSpedizioneDesc(username).stream()
+        return repository.findByUsernameAndDataLetturaIsNotNullAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(username, nowInNotificationZone()).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
@@ -114,7 +157,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return List.of();
         }
-        return repository.findByUsernameAndDataEliminaIsNullOrderByDataSpedizioneDesc(username).stream()
+        return repository.findByUsernameAndDataEliminaIsNullAndDataSpedizioneLessThanEqualOrderByDataSpedizioneDesc(username, nowInNotificationZone()).stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
     }
@@ -130,7 +173,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             throw new WhodasException("Username is required", "VALIDATION_ERROR");
         }
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = nowInNotificationZone();
         int updated = repository.markAsRead(id, username, now);
         if (updated == 0) {
             throw new WhodasException("Notification not found or not owned by user: " + id, "NOTIFICATION_NOT_FOUND");
@@ -144,7 +187,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             throw new WhodasException("Username is required", "VALIDATION_ERROR");
         }
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = nowInNotificationZone();
         int updated = repository.deleteLogical(id, username, now);
         if (updated == 0) {
             throw new WhodasException("Notification not found or not owned by user: " + id, "NOTIFICATION_NOT_FOUND");
@@ -158,7 +201,7 @@ public class NotificationService {
         if (username == null || username.isBlank()) {
             return;
         }
-        LocalDateTime now = LocalDateTime.now();
+        LocalDateTime now = nowInNotificationZone();
         int count = repository.markAllAsRead(username, now);
         log.info("Segnate lette {} notifiche per username={}", count, username);
     }
@@ -168,6 +211,7 @@ public class NotificationService {
         dto.setId(entity.getId());
         dto.setTipoObj(entity.getTipoObj());
         dto.setTypeMessage(entity.getTypeMessage());
+        dto.setPriorita(entity.getPriorita());
         dto.setOggetto(entity.getOggetto());
         dto.setDescription(entity.getDescription());
         dto.setDataSpedizione(entity.getDataSpedizione());

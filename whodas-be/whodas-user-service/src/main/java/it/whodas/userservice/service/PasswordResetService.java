@@ -163,7 +163,6 @@ public class PasswordResetService {
                 .build();
     }
 
-
     @Transactional
     public TemporaryPasswordResponse confirmTemporaryPassword(String token, String temporaryPassword) {
         Optional<PasswordResetToken> tokenOpt = tokenRepository.findByToken(token);

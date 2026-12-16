@@ -180,6 +180,9 @@ export class DocumentDownloadComponent implements OnInit {
     if (raw.compileTypeId) {
       params.compileTypeId = Number(raw.compileTypeId);
     }
+    if (raw.templateCode) {
+      params.templateCode = raw.templateCode;
+    }
     if (raw.interviewer && raw.interviewer.trim()) {
       params.interviewer = raw.interviewer.trim();
     }

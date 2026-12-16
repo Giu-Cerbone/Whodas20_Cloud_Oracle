@@ -156,6 +156,26 @@ public enum WhodasItem {
         return new ArrayList<>(Arrays.asList(values()));
     }
 
+    /**
+     * Restituisce gli item del modello richiesto:
+     * - WHODAS2-12: i primi 12 item (D1S1..D1S12, domini COGNITION e MOBILITY)
+     * - WHODAS2-36 o WHODAS2-12+24: tutti e 36 gli item
+     */
+    public static List<WhodasItem> itemsForTemplate(String templateCode) {
+        if (templateCode == null) {
+            return all();
+        }
+        switch (templateCode) {
+            case "WHODAS2-12":
+                return all().subList(0, 12);
+            case "WHODAS2-12+24":
+                return all();
+            case "WHODAS2-36":
+            default:
+                return all();
+        }
+    }
+
     public String code() {
         return name();
     }

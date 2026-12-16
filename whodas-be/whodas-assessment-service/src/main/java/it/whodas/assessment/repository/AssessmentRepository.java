@@ -4,7 +4,10 @@ import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import it.whodas.assessment.domain.Assessment;
 
@@ -17,4 +20,9 @@ public interface AssessmentRepository extends JpaRepository<Assessment, Long> {
     Optional<Assessment> findByIdAndRegisteredUserUid(Long id, String registeredUserUid);
     List<Assessment> findByPatientIdAndRegisteredUserUid(String patientId, String registeredUserUid);
     boolean existsByIdAndRegisteredUserUid(Long id, String registeredUserUid);
+
+    @Modifying
+    @Transactional
+    @Query(value = "DELETE FROM item_responses WHERE assessment_id = ?1", nativeQuery = true)
+    void deleteItemResponsesByAssessmentId(Long assessmentId);
 }
