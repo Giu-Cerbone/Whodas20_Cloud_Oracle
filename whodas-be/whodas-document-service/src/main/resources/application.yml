@@ -33,6 +33,7 @@ whodas:
       patient-url: ${PATIENT_SERVICE_URL:http://localhost:7002}
       questionnaire-url: ${QUESTIONNAIRE_SERVICE_URL:http://localhost:7003}
       assessment-url: ${ASSESSMENT_SERVICE_URL:http://localhost:7004}
+      user-url: ${USER_SERVICE_URL:http://localhost:7001}
       connect-timeout-ms: 3000
       read-timeout-ms: 15000
     ocr:

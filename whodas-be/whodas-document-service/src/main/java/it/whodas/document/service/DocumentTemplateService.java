@@ -19,6 +19,7 @@ import it.whodas.common.dto.TypeCompileQuestDto;
 import it.whodas.document.service.client.AssessmentServiceClient;
 import it.whodas.document.service.client.PatientServiceClient;
 import it.whodas.document.service.client.QuestionnaireServiceClient;
+import it.whodas.document.service.client.UserServiceClient;
 import it.whodas.document.service.pdf.TemplateRequest;
 import it.whodas.document.service.pdf.WhodasTemplatePdfService;
 
@@ -43,15 +44,18 @@ public class DocumentTemplateService {
 
     private final WhodasTemplatePdfService pdfService;
     private final PatientServiceClient patientClient;
+    private final UserServiceClient userServiceClient;
     private final AssessmentServiceClient assessmentClient;
     private final QuestionnaireServiceClient questionnaireClient;
 
     public DocumentTemplateService(WhodasTemplatePdfService pdfService,
                                    PatientServiceClient patientClient,
+                                   UserServiceClient userServiceClient,
                                    AssessmentServiceClient assessmentClient,
                                    QuestionnaireServiceClient questionnaireClient) {
         this.pdfService = pdfService;
         this.patientClient = patientClient;
+        this.userServiceClient = userServiceClient;
         this.assessmentClient = assessmentClient;
         this.questionnaireClient = questionnaireClient;
     }
@@ -74,7 +78,7 @@ public class DocumentTemplateService {
     }
 
     public Resource generate(Long patientId, Long compileTypeId, String templateCode, String compileTypeLabel, String interviewer, LocalDate assessmentDate,
-                             boolean fillAnswers, Long assessmentId) {
+                             boolean fillAnswers, Long assessmentId, String xUsername) {
         PatientDto patient = patientId == null ? null
                 : patientClient.findById(patientId).orElse(null);
         if (patientId != null && patient == null) {
@@ -96,14 +100,25 @@ public class DocumentTemplateService {
             templateCode = TEMPLATE_36;
         }
 
+        // Il codice fiscale del paziente, se presente. Quando non c'è paziente
+        // (modello vuoto) o il paziente non ha CF, si usa il CF dell'utente
+        // autenticato (header X-Username) come valore precompilato.
+        String fiscalCode = patient == null ? null : patient.getFiscalCode();
+        if (fiscalCode == null && xUsername != null) {
+            fiscalCode = userServiceClient.getFiscalCodeByUid(xUsername).orElse(null);
+        }
+
+        String birthDate = patient == null ? null : patient.getBirthDate();
+        String gender = patient == null ? null : patient.getGender();
+
         TemplateRequest request = new TemplateRequest(
                 templateCode, version, "it", compileTypeId, compileTypeLabel,
                 patient == null ? null : patient.getId(),
                 patient == null ? null : patient.getFirstName(),
                 patient == null ? null : patient.getLastName(),
-                patient == null ? null : patient.getFiscalCode(),
-                patient == null ? null : patient.getBirthDate(),
-                patient == null ? null : patient.getGender(),
+                fiscalCode,
+                birthDate,
+                gender,
                 interviewer,
                 assessmentDate == null ? LocalDate.now() : assessmentDate,
                 null,

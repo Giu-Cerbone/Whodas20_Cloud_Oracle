@@ -30,6 +30,11 @@ public class RestClientConfig {
         return build(builder, properties.getClients().getAssessmentUrl(), properties);
     }
 
+    @Bean
+    public RestClient userRestClient(RestClient.Builder builder, DocumentServiceProperties properties) {
+        return build(builder, properties.getClients().getUserUrl(), properties);
+    }
+
     private RestClient build(RestClient.Builder builder, String baseUrl, DocumentServiceProperties properties) {
         DocumentServiceProperties.Clients clients = properties.getClients();
         ClientHttpRequestFactorySettings settings = ClientHttpRequestFactorySettings.defaults()

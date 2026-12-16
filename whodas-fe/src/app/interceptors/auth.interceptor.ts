@@ -21,8 +21,10 @@ export class AuthInterceptor implements HttpInterceptor {
     if (credential) {
       headers['Authorization'] = `Basic ${credential}`;
     }
-    // Only send X-Username for UTENTE_AUTONOMO to scope data visibility
-    if (currentUser?.username && currentUser?.userType === 'UTENTE_AUTONOMO') {
+    // Invia X-Username per ogni utente autenticato: il backend lo usa per
+    // recuperare il codice fiscale dell'utente (modello vuoto) e per filtrare
+    // i dati per utente quando applicabile.
+    if (currentUser?.username) {
       headers['X-Username'] = currentUser.username;
     }
     if (Object.keys(headers).length > 0) {

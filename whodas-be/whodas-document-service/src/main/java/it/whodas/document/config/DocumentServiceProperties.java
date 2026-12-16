@@ -35,6 +35,7 @@ public class DocumentServiceProperties {
         private String patientUrl = "http://localhost:7002";
         private String questionnaireUrl = "http://localhost:7003";
         private String assessmentUrl = "http://localhost:7004";
+        private String userUrl = "http://localhost:7001";
         private int connectTimeoutMs = 3000;
         private int readTimeoutMs = 15000;
 
@@ -60,6 +61,14 @@ public class DocumentServiceProperties {
 
         public void setAssessmentUrl(String assessmentUrl) {
             this.assessmentUrl = assessmentUrl;
+        }
+
+        public String getUserUrl() {
+            return userUrl;
+        }
+
+        public void setUserUrl(String userUrl) {
+            this.userUrl = userUrl;
         }
 
         public int getConnectTimeoutMs() {

@@ -13,6 +13,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -64,10 +65,11 @@ public class DocumentTemplateController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate assessmentDate,
             @RequestParam(required = false, defaultValue = "false") boolean fillAnswers,
             @RequestParam(required = false) Long assessmentId,
+            @RequestHeader(name = "X-Username", required = false) String xUsername,
             @RequestParam(required = false, defaultValue = "attachment") String disposition) {
 
         Resource pdf = templateService.generate(patientId, compileTypeId, templateCode, compileTypeLabel, interviewer, assessmentDate,
-                fillAnswers, assessmentId);
+                fillAnswers, assessmentId, xUsername);
         String fileName = fileNameOf(patientId, compileTypeId, assessmentDate);
         boolean inline = "inline".equalsIgnoreCase(disposition);
 
